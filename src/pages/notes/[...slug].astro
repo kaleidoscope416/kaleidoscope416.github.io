@@ -2,9 +2,10 @@
 import { render } from 'astro:content';
 import NoteLayout from '@/layouts/NoteLayout.astro';
 import { getNoteBilingualTitle, getNotes, getNoteTranslations } from '@/lib/notes';
+import TernDocsIndex from '@/components/TernDocsIndex.astro';
 
 export async function getStaticPaths() {
-  const notes = await getNotes();
+  const notes = await getNotes({ includeTernSubdocs: true });
   const translations = await getNoteTranslations();
   return notes.map((note, i) => ({
     params: { slug: note.id },
@@ -50,4 +51,5 @@ const renderedEn = hasPair && pair?.en ? await render(pair.en) : null;
   ) : (
     renderedMain && <renderedMain.Content />
   )}
+  {note.id === 'tern' && <TernDocsIndex />}
 </NoteLayout>

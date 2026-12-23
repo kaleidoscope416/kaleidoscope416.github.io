@@ -1,0 +1,88 @@
+---
+import {
+  getNoteBilingualTitle,
+  getNotes,
+  getNoteTranslations,
+  type NoteEntry,
+} from '@/lib/notes';
+
+const docs = (await getNotes({ includeTernSubdocs: true }))
+  .filter((note) => note.id.startsWith('tern/'))
+  .sort((a, b) => a.id.localeCompare(b.id));
+const translations = await getNoteTranslations();
+
+const sections = new Map<string, NoteEntry[]>();
+for (const doc of docs) {
+  const section = doc.id.split('/')[1] ?? 'other';
+  const entries = sections.get(section) ?? [];
+  entries.push(doc);
+  sections.set(section, entries);
+}
+---
+
+<section class="tern-docs-index">
+  <h2>
+    <span data-lang-only="zh">全部文档</span>
+    <span data-lang-only="en">All documentation</span>
+  </h2>
+  {
+    [...sections.entries()].map(([section, entries]) => (
+      <div class="tern-docs-section">
+        <h3>{section}</h3>
+        <ul>
+          {entries.map((entry) => {
+            const titles = getNoteBilingualTitle(entry, translations);
+            return (
+              <li>
+                <a href={`/notes/${entry.id}/`}>
+                  {titles ? (
+                    <>
+                      <span data-lang-only="zh">{titles.zh}</span>
+                      <span data-lang-only="en">{titles.en}</span>
+                    </>
+                  ) : (
+                    entry.data.title
+                  )}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    ))
+  }
+</section>
+
+<style>
+  .tern-docs-index {
+    margin-top: 3em;
+    padding-top: 1.5em;
+    border-top: 1px solid var(--theme-code-block);
+  }
+
+  .tern-docs-index h2 {
+    margin-block: 1em 0.75em;
+    font-size: 1.1em;
+    font-weight: 400;
+    color: var(--theme-sub-text);
+  }
+
+  .tern-docs-section {
+    margin-bottom: 1.5em;
+  }
+
+  .tern-docs-section h3 {
+    margin-block: 1em 0.35em;
+    font-size: 1em;
+    font-weight: 400;
+    color: var(--theme-sub-text);
+  }
+
+  .tern-docs-section ul {
+    display: grid;
+    gap: 0.35em;
+    margin: 0;
+    padding-inline-start: 1.6em;
+    list-style: disc;
+  }
+</style>
