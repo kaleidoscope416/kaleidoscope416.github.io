@@ -609,7 +609,7 @@ tern.chrome.widget("context", {
 
 ##### 卡片图表
 
-行的 `chart` 用相同的序列画出[        元素](/notes/tern/elements/motion/#chart)的 `bars` 或 `spark`：
+行的 `chart` 用相同的序列画出[`chart` 元素](/notes/tern/elements/motion/#chart)的 `bars` 或 `spark`：
 
 | 图表字段 | 含义 |
 | --- | --- |
@@ -620,7 +620,7 @@ tern.chrome.widget("context", {
 
 ##### 卡片滑块
 
-行的 `slider` 是 Tern 的滑块，作用于由步进构成的轨道，如同视图的[         元素](/notes/tern/elements/input/#slider)所接受的那样，值的文本在轨道旁边：
+行的 `slider` 是 Tern 的滑块，作用于由步进构成的轨道，如同视图的[`slider` 元素](/notes/tern/elements/input/#slider)所接受的那样，值的文本在轨道旁边：
 
 | 滑块字段 | 含义 |
 | --- | --- |
@@ -1165,7 +1165,7 @@ fetch 回调。`cx` 只在收到它的那次调用期间有效；之后使用
 点击会把 Tern 带到前面、本窗口在前，当 `pane` 仍
 打开时在其上（切换标签页与会话），然后以
 `{id, pane?}` 运行插件的
-[                     ](/notes/tern/reference/events/#notification_action) 处理函数。Tern 活跃时
+[`notification_action`](/notes/tern/reference/events/#notification_action) 处理函数。Tern 活跃时
 不发布任何东西，使一个事件不会通知两次：插件的
 窗口视图已经显示了它。
 
@@ -1382,14 +1382,14 @@ type CanvasResized = { pane: number, owner: string, node: string, sizes: { numbe
 
 发送 `action` 事件的点击与拖动松开到达
 该窗口中的所有者。用
-`tern.on("canvas_action", function(ev, cx) ... end)` 注册 [               ](/notes/tern/reference/events/#canvas_action)。第一个真值
+`tern.on("canvas_action", function(ev, cx) ... end)` 注册 [`canvas_action`](/notes/tern/reference/events/#canvas_action)。第一个真值
 返回消费该动作；没有处理函数或全为假值返回会
 toast `Nothing handles “<act>” here`。切换与选择是本地的。
 `cx.session:event(pane, {ev = "action", id = node, act = name})`
 在调用处理函数返回之后、无需指针地
 传递同一动作，例如从测试命令。
 
-画布中的[       ](/notes/tern/elements/layout/#split) 跟随用户的
+画布中的[`split`](/notes/tern/elements/layout/#split) 跟随用户的
 拖动。当他们松开移动过的手柄（或双击把它
 恢复到 `sizes`），画布把新的份额保留为该 split 的 `sizes`，
 在每个窗口中：`get` 读取它们，画布
@@ -1801,12 +1801,12 @@ type NoteSpec = {
 设置它们的插件：面板关闭或插件重载或
 关闭时它们消失，因此保留它们的插件在 `window_start`
 中从自己的存储再次设置
-（[         ](/notes/tern/reference/api-shared/#ternkv)）。Carly 不能设置
+（[`tern.kv`](/notes/tern/reference/api-shared/#ternkv)）。Carly 不能设置
 笔记。
 
 对笔记文本的普通点击（没有选中任何东西的那种）或对其
 徽章的点击，以及指针进入或离开它，向插件的
-窗口半部传递 [            ](/notes/tern/reference/events/#annotation)：
+窗口半部传递 [`annotation`](/notes/tern/reference/events/#annotation)：
 `{pane, id, act}`，`act` 为 `"click"`、`"enter"` 或 `"leave"`。
 
 ```lua
@@ -2134,7 +2134,7 @@ cx.sessions:switch(session.id)
 
 `:send(host, data, {timeout_ms?})` 将 `data`（任何 JSON 能容纳的
 东西）发送到本插件在 `host`（nil：当前主机）上的主机半部，其
-[          钩子](/notes/tern/reference/api-host/#messages-from-the-window-half)回答它，
+[`message` 钩子](/notes/tern/reference/api-host/#messages-from-the-window-half)回答它，
 并返回该答案的 `Awaitable`。这样，窗口插件
 通过它自己的主机半部在它连接的每个主机上运行命令
 或询问任何东西，而主机半部运行在该主机的面板与进程所在之处；
@@ -2376,7 +2376,7 @@ left or up)``。`move` 拒绝（返回 `false`）把面板移到另一
 其大小尚无法计算（窗口尚未布局，或没有
 终端测量过其单元格）时，`float` 返回 `true` 及大小未
 应用的原因。对浮窗调用
-`float(pane, nil, nil, {size = …})` 原地调整其大小。[             ](/notes/tern/reference/events/#float_moved)
+`float(pane, nil, nil, {size = …})` 原地调整其大小。[`float_moved`](/notes/tern/reference/events/#float_moved)
 事件说明用户把拖动的浮窗放在哪里。
 
 `park` 把块从其标签页取出放入其会话的停驻面板

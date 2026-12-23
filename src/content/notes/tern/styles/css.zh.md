@@ -430,7 +430,7 @@ Stencil 增加的原生滤镜函数：
 | `object-position` | `<position>` | `50% 50%` | 否 | 是 |
 | `image-rendering` | `auto` `smooth` `high-quality` `pixelated` `crisp-edges` | `auto` | 是 | 否 |
 
-`object-fit` 决定[        节点](/notes/tern/elements/data/#image)的像素在其盒子中如何定尺寸；`object-position` 把
+`object-fit` 决定[`image` 节点](/notes/tern/elements/data/#image)的像素在其盒子中如何定尺寸；`object-position` 把
 适配后的图像在该盒子内对齐。Tern 的样式表把 `contain` 设为图像默认值。
 `image-rendering: pixelated` 和 `crisp-edges` 会以最近像素缩放图像（包括 `url()` 背景，硬边的像素风）；
 其余值平滑缩放。

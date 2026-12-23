@@ -119,7 +119,7 @@ exit.
 Fires when the host changes its active language tag, not on startup.
 `ev.locale` is the new tag, `ev.prev` the previous tag, and `ev.dir` the
 new reading direction (`"ltr"` or `"rtl"`). Calls to
-[           ](/notes/tern/reference/api-shared/#localization) already use the new locale inside
+[`tern.i18n`](/notes/tern/reference/api-shared/#localization) already use the new locale inside
 the handler. The host rerenders the plugin's widgets and open blocks after
 delivering the event.
 
@@ -524,7 +524,7 @@ and the split keeps them when the canvas is recreated.
 
 A click on a button of a row of one of this plugin's widget cards, or the
 value a row's slider was let go at
-([                    ](/notes/tern/reference/api-window/#widget-cards)), in either half. It
+([`tern.chrome.widget`](/notes/tern/reference/api-window/#widget-cards)), in either half. It
 reaches the half that offers the widget: the window half in the clicking
 window when it offers the widget, else the host half on the host whose view
 the card shows (the focused pane's host when it offers the widget, else the
@@ -549,7 +549,7 @@ sliders their sliders.
 ### `annotation`
 
 The reader acted on one of the plugin's notes
-([                     ](/notes/tern/reference/api-window/#annotations)) in this window: a plain
+([`cx.session:annotate`](/notes/tern/reference/api-window/#annotations)) in this window: a plain
 click on its text (one that selected nothing) or on its badge, or the
 pointer coming onto it or leaving it. Only that plugin's handlers run, in
 registration order; the first truthy return stops the rest.
@@ -563,7 +563,7 @@ registration order; the first truthy return stops the rest.
 ### `notification_action`
 
 A click on one of this plugin's system notifications
-([           ](/notes/tern/reference/api-window/#system-notifications)), in the window that
+([`cx:notify`](/notes/tern/reference/api-window/#system-notifications)), in the window that
 posted it. Tern has come forward by then, on the notification's `pane` when
 that is still open. Only that plugin's handlers run, in registration order.
 

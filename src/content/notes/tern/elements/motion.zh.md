@@ -84,7 +84,7 @@ Tern 给每个区域加上状态类（`.sf-main`、`.sf-dock`、`.sf-layer`）�
 | Prop | 类型 | 默认 | 含义 |
 | --- | --- | --- | --- |
 | `style` | `"braille"` \| `"dots"` \| `"starburst"` \| `"orbit"` \| `"mark"` | `"braille"` | 指示器。未知值绘制 `braille` |
-| `label` | Spans（字符串或 span 列表） | 无 | 指示器后的文本。Span 标记和 `fx` 的用法同 [      ](/notes/tern/elements/text/) |
+| `label` | Spans（字符串或 span 列表） | 无 | 指示器后的文本。Span 标记和 `fx` 的用法同 [`text`](/notes/tern/elements/text/) |
 | `tone` | Tone | accent | 指示器颜色（`[data-tone]`） |
 | `aria` | string | 标签文本或 `"Working"` | 可访问名称。设置它会同时去掉自动的 `role="img"` |
 
@@ -228,14 +228,14 @@ return ui.node("shimmer", {
 尚未到达的内容的形状：在文本、头像、表格行或统计瓷砖将要出现的位置放柔和的占位块。当某个视图的数据还在
 路上时，用它替代该视图，并按视图的大小来定尺寸，这样数据到达时不会跳动：给它视图的 `key`，并在同一位置
 把节点换成真实视图。对于有名字的工作（"Fetching services…"），[`shimmer`](#shimmer) 或
-[`spinner`](#spinner) 表达的信息更多；对于 `picker` 内的列表，使用其 [                   ](/notes/tern/elements/lists/#picker)。
+[`spinner`](#spinner) 表达的信息更多；对于 `picker` 内的列表，使用其 [`state = "loading"`](/notes/tern/elements/lists/#picker)。
 
 `shape` 选择它代表什么：
 
 - `text`（默认）：`lines` 条参差的线条，每条一个文本行高，最后一条较短。
 - `avatar`：一个 32px 圆盘，旁边一个名字线条，其下一条更短的线。
 - `rows`：`rows` 个类似表格的行：一个圆点、一个条和一个右缘的短值，行间有发丝线。
-- `card`：`tiles` 个并排的统计瓷砖（标签、值、子行），如同 [       ](/notes/tern/elements/data/#stats) 所绘制；它们换行
+- `card`：`tiles` 个并排的统计瓷砖（标签、值、子行），如同 [`stats`](/notes/tern/elements/data/#stats) 所绘制；它们换行
   而不是被挤压。
 - `block`：一个填满节点的圆角矩形（图片、图表、编辑器）：高 72px，除非公共的 `min` / `max` 为其定尺寸
   （`min = { h = "8lines" }`）。
@@ -580,7 +580,7 @@ return ui.col({
 | `at` | number 0–1 | 轨道上的位置，钳制到 0–1。没有 `at` 的刻度被丢弃 |
 | `tone` | Tone | 刻度颜色（刻度上的 `data-tone`） |
 | `title` | string | 工具提示（仅条形刻度） |
-| `icon` | icon 名称 | 仅条形。在轨道上绘制图标，并把轨道与填充在其周围断开，宽 `--sf-mt-gap`（默认 14 px）。图标名称见 [Data 中的       ](/notes/tern/elements/data/) |
+| `icon` | icon 名称 | 仅条形。在轨道上绘制图标，并把轨道与填充在其周围断开，宽 `--sf-mt-gap`（默认 14 px）。图标名称见 [Data 中的 `icon`](/notes/tern/elements/data/) |
 | `act` | string | 仅条形。点击该刻度会为 meter 发送 `{ev:"action", id, act}`，而不是它自己的 `click` 动作（该刻度获得 `role="button"` 和类 `sf-act`） |
 
 在圆环上，marks 是短的径向刻度。块状网格忽略 marks。在块状网格中，parts 按顺序填满单元格。每个部分获得

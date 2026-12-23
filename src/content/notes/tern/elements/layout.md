@@ -226,8 +226,8 @@ icon, `0 12px 10px` without one (class `noic`; omp's own cards keep their insets
 card; see [Designing Views](/notes/tern/guides/design/#cards) for what goes where.
 
 **Head controls.** `end` names one of the card's own children (by id, as `head` does); Tern draws it at the right of
-the head instead of in the body: a `row` of [        ](/notes/tern/elements/input/#button)s, a segmented [      ](/notes/tern/elements/lists/#tabs), a
-[       ](/notes/tern/elements/data/#badge). A click on it never folds a collapsible card. `meta` is text drawn after the head content
+the head instead of in the body: a `row` of [`button`](/notes/tern/elements/input/#button)s, a segmented [`tabs`](/notes/tern/elements/lists/#tabs), a
+[`badge`](/notes/tern/elements/data/#badge). A click on it never folds a collapsible card. `meta` is text drawn after the head content
 in `--t3` (12.5px sans in a sans region), 8px from it: counts, a version, "updated 2 min ago".
 
 `end` is a Luau keyword, so the prop is written `["end"] = …`. The SDKs take a node for `end` (and for `head`): they
@@ -281,7 +281,7 @@ icon takes the tone color (`--t3` for neutral or untoned cards).
 
 **Status chip.** `status` is one of `pending` (clock, "Pending"), `running` (a pulsing dot, "Running"), `done`
 (check, "Done"), `error` (cross, "Failed") or `cancelled` (stop, "Canceled"). Other values show no chip. The card
-draws no timer of its own: put an [         ](/notes/tern/elements/motion/#elapsed) node in the head for one.
+draws no timer of its own: put an [`elapsed`](/notes/tern/elements/motion/#elapsed) node in the head for one.
 
 Every tone, with a status on some:
 
@@ -354,7 +354,7 @@ the starting state; once the user flips it, the local state wins until your view
 value, which resets it (sending the same value again changes nothing). The program hears a `toggle` event.
 
 **Previews inside.** Kinds with their own `preview` (`ansi`, `code`) apply it only while collapsed: inside an open
-collapsible card, section or [      ](/notes/tern/elements/work/#tool) (the nearest one up the tree) their previews give way and they
+collapsible card, section or [`tool`](/notes/tern/elements/work/#tool) (the nearest one up the tree) their previews give way and they
 show in full, and they clamp again once it folds (by a click or the program's `collapsed`). While that disclosure is
 folded, their buttons read "Expand" in place of "N more lines" / "N earlier lines" and open it (the `toggle` event,
 as a head click) rather than expanding only their own block.
@@ -557,7 +557,7 @@ return { main = ui.col({ env("env", false), env("env2", true) }) }
 Panes the user resizes: each child is a pane, and between two panes sits a handle the pointer drags. Reach for it
 when two or three views share the room and the user should decide how much each gets: a file list beside the file,
 a query over its results, a conversation beside its details. For a fixed arrangement use a `row` or `col` with
-`basis`; for one view at a time, [      ](/notes/tern/elements/lists/#tabs).
+`basis`; for one view at a time, [`tabs`](/notes/tern/elements/lists/#tabs).
 
 Three looks. `hairline` (the default) is one framed box with a 1px divider between the panes; hovering the divider
 tints it and shows a grip pill, and a held divider turns accent with a glass tip giving both panes' shares.
@@ -639,7 +639,7 @@ The panes follow the pointer at once, and the split keeps the user's fractions, 
 one opened with `listen = false` (see [Surfaces](/notes/tern/protocol/surfaces/#open-and-close)) draws its handles but does
 not move and sends nothing. In a [canvas](/notes/tern/reference/api-window/#canvas-cx) Tern keeps `value` as the split's
 `sizes` itself and tells the owning window plugin with
-[                ](/notes/tern/reference/events/#canvas_resized).
+[`canvas_resized`](/notes/tern/reference/events/#canvas_resized).
 
 ```lua
 -- event(state, ev, cx)
@@ -798,7 +798,7 @@ if ev.ev == "scroll" and ev.id == "main.chat" and ev.value.top < 200 and not sta
 end
 ```
 
-**Keyboard:** nodes never take focus. The program scrolls the box with the [         op](/notes/tern/protocol/documents/#frame-ops)
+**Keyboard:** nodes never take focus. The program scrolls the box with the [`scroll` op](/notes/tern/protocol/documents/#frame-ops)
 on its id (or any node inside it): `"page-up"`, `"page-down"`, `"line-up"`, `"line-down"`, `"start"`, `"end"`. From a
 block, `cx:frame({ { "scroll", "main.log", "page-up" } })`. `"end"` pins a stuck view again (do that when the user
 sends a message). `pinned` sets the pin outright.
@@ -840,7 +840,7 @@ from assistive technology while they are not shown; the bar is decorative.
 
 What a pane, card, list or drop target shows when it has nothing yet. It says what is missing in a title, why (or
 what to do) in one muted line, and holds the actions that fill it as its children, usually one
-[        ](/notes/tern/elements/input/#button). Reach for it in place of the view whose data is missing, not beside it; keep the view's
+[`button`](/notes/tern/elements/input/#button). Reach for it in place of the view whose data is missing, not beside it; keep the view's
 key, so the empty state and the content take turns in one place.
 
 It is one of [the four states](/notes/tern/guides/design/#the-four-states) every view has (loading, empty, error, success):

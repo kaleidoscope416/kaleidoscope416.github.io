@@ -68,7 +68,7 @@ tern.secrets.set("api.token", token):next(function(_, err, cx)
 end)
 ```
 
-主机半没有它。见 [              ](/notes/tern/reference/api-window/#ternsecrets)。
+主机半没有它。见 [`tern.secrets`](/notes/tern/reference/api-window/#ternsecrets)。
 
 ## 进程：`tern.process.run`
 
@@ -105,7 +105,7 @@ tern.process.run(argv, opts?) -> Awaitable<ProcessResult>
 
 回调与任何处理器一样在上下文自己的线程上运行，带该上下文的预算，作为钩子 `process`（awaitable 的 `:next` 回调作为钩子 `await`）：窗口回调得到一个全新的 `cx` 和 50 毫秒；主机回调没有 `cx`，有 2 秒。
 
-进程活得比一次重新加载久。被重新加载丢弃的 VM 的回调永远不会运行；进程继续运行（它的 `timeout_ms` 也是），而当它结束时，插件的新 VM 会听到 [               事件](/notes/tern/reference/events/#unload-and-process_exit)，带着它的 pid、status 和每个流的最后 64 KiB。在 Unix 上，守护进程原位升级时也一样：新守护进程接管主机半的进程。监督某个程序的插件应在 `tern.on("unload")` 处理器里停掉它，否则每次重新加载后它都会再启动一个副本。
+进程活得比一次重新加载久。被重新加载丢弃的 VM 的回调永远不会运行；进程继续运行（它的 `timeout_ms` 也是），而当它结束时，插件的新 VM 会听到 [`process_exit` 事件](/notes/tern/reference/events/#unload-and-process_exit)，带着它的 pid、status 和每个流的最后 64 KiB。在 Unix 上，守护进程原位升级时也一样：新守护进程接管主机半的进程。监督某个程序的插件应在 `tern.on("unload")` 处理器里停掉它，否则每次重新加载后它都会再启动一个副本。
 
 iOS 上没有进程：`tern.process.run` 会引发 `tern.process is not available on iOS`。窗口半若也要在 iPad 上工作，要检查 `tern.runtime.os`。
 
@@ -190,7 +190,7 @@ end)
 
 回调像 `run` 的那样运行，在上下文的线程上作为钩子 `process`，按输出到达的顺序。至多 16 MiB 的输出等着它们：超过这个量 Tern 停止读取，于是子进程的写入会阻塞，直到你的回调追上来。被暂停的 `process` 钩子以同样的方式挡住输出。stdin 一直开着，直到 `close_stdin` 或 VM 的终结，所以读到输入尽头的子进程（`cat`、`sort`）只有在 `close_stdin` 之后才结束。
 
-当 VM 消失时（重新加载、插件被关闭、守护进程原位升级），子进程的 stdin 在已排队内容之后关闭，它的回调随 VM 一起消失，而它继续运行：其输出被读走并丢弃，它的结束会以 [               事件](/notes/tern/reference/events/#unload-and-process_exit)到达插件的新 VM。在输入尽头自然结束的子进程到那时自己就停了；其他任何子进程都继续运行，与重新加载后的插件启动的副本并行。在 `tern.on("unload")` 处理器里用 `child:kill()` 停掉你监督的子进程，如上。守护进程原位升级时 `unload` 不会运行：新守护进程接管这些子进程，只有它们的结束到达新 VM。
+当 VM 消失时（重新加载、插件被关闭、守护进程原位升级），子进程的 stdin 在已排队内容之后关闭，它的回调随 VM 一起消失，而它继续运行：其输出被读走并丢弃，它的结束会以 [`process_exit` 事件](/notes/tern/reference/events/#unload-and-process_exit)到达插件的新 VM。在输入尽头自然结束的子进程到那时自己就停了；其他任何子进程都继续运行，与重新加载后的插件启动的副本并行。在 `tern.on("unload")` 处理器里用 `child:kill()` 停掉你监督的子进程，如上。守护进程原位升级时 `unload` 不会运行：新守护进程接管这些子进程，只有它们的结束到达新 VM。
 
 `tern.process.spawn` 在 `run` 会引发错误的地方引发错误（空 `argv`、启动不了的程序、iOS），以及在坏的 `split` 或 `kill` 信号时，还有 Carly 的 `lua` 工具里。
 

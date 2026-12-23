@@ -44,72 +44,72 @@ dock         key legend (and a confirm strip while one is open)
 
 1. **头部行**，不是卡片：一条直接放在 `main` 里、带 `justify: "between"` 和 `align: "center"` 的 `row`。左边是一个 `text`，应用的名称用 `title` 标记，其后是弱化的元信息（它监视的地址、运行时长、上次更新时间）；右边是状态徽章和页面的全局控件（Refresh）。不需要图标。
 2. **统计条带**：页面所围绕的那几个数字，至多四块瓦片，紧挨头部行之下、直接放在 `main` 里。`stats` 节点没有自己的盒子；绝不要把它放进卡片。没有可汇总内容的页面可以省去它。
-3. 超过两个面板时用**标签页**：在头部和统计之下放一条 [      ](/notes/tern/elements/lists/#tabs) 条带（默认的下划线变体），每个视图一个标签，标注视图名称，并在有帮助时加弱化计数（`Steps 1,240`、`Alerts 2`）。一次显示一个视图，全宽，你的程序只渲染活动的那一个。Tab 和 ⇧Tab（或 `[` 和 `]`）切换视图；按键说明会写明这一点。两个面板可以直接堆叠。
+3. 超过两个面板时用**标签页**：在头部和统计之下放一条 [`tabs`](/notes/tern/elements/lists/#tabs) 条带（默认的下划线变体），每个视图一个标签，标注视图名称，并在有帮助时加弱化计数（`Steps 1,240`、`Alerts 2`）。一次显示一个视图，全宽，你的程序只渲染活动的那一个。Tab 和 ⇧Tab（或 `[` 和 `]`）切换视图；按键说明会写明这一点。两个面板可以直接堆叠。
 4. **一个视图**就是它的数据，直接放在页面上：一张四周没有卡片的全宽 `table`，可选地在上方放一条工具栏 `row`（左边是弱化描述，右边是分段 `tabs` 或按钮），以及选中项的卡片在旁边。主从两区放在一条带 `align: "stretch"` 和 `gap: "lg"` 的 `row` 里：表格放在带 `grow: 1` 和 `basis: 0` 的 `col` 里，卡片带 `min: { w: '44ch' }` 和 `max: { w: '56ch' }`。并排只用于主从布局，绝不用于两个互不相关的面板。
 5. **卡片是对象**：选中项的详情、一条确认条带、一个错误、同类中的一个实体（用量页上的一个 provider）。绝不是包住表格、`stats` 条带或另一张卡片的框。
-6. **dock** 容纳停留在底部的东西：一条打开中的确认条带，以及一条按键说明（带 `key` span 的弱化 `text`）或一条 [        ](/notes/tern/elements/chrome/#status) 栏。
+6. **dock** 容纳停留在底部的东西：一条打开中的确认条带，以及一条按键说明（带 `key` span 的弱化 `text`）或一条 [`status`](/notes/tern/elements/chrome/#status) 栏。
 
 ## 该用什么
 
 | 你想要 | 用 | 而不是 |
 | --- | --- | --- |
 | 页面的名称和状态 | 一条头部 `row`：一个用 `title` 标记的 `text` 加弱化元信息；徽章和全局按钮放右边 | 一张装下所有东西的头部卡片 |
-| 几个头条数字 | 直接放在头部行之下的 [       ](/notes/tern/elements/data/#stats) | 卡片里的统计；一排 `text` 和徽章 |
-| 多个面板 | 头部之下的 [      ](/notes/tern/elements/lists/#tabs)，一次一个视图 | 所有面板同时显示；卡片网格 |
-| 应用的顶级分区，其中一些含几个子页面 | [     ](/notes/tern/elements/lists/#nav)（工具栏里的药丸、页面头部下的链接）；每个分区都是单一平面视图时用 `tabs` | 一排切换视图的 `button` |
-| 应用命令按 Mac 应用菜单栏的方式分组（File、Edit、View） | [         ](/notes/tern/elements/lists/#menubar)：头部行或 dock 里的 `strip`，带自己标记的应用上方浮动的 `pill` | 一排里每个组一个 `menu` 按钮；超过五六个 `button` 的工具栏 |
-| 共享列的行；挑一行 | 带 `selectable`、`selected`、在页面上全宽的 [       ](/notes/tern/elements/data/#table) | 卡片里的表格；带样式表的 `html.table` |
+| 几个头条数字 | 直接放在头部行之下的 [`stats`](/notes/tern/elements/data/#stats) | 卡片里的统计；一排 `text` 和徽章 |
+| 多个面板 | 头部之下的 [`tabs`](/notes/tern/elements/lists/#tabs)，一次一个视图 | 所有面板同时显示；卡片网格 |
+| 应用的顶级分区，其中一些含几个子页面 | [`nav`](/notes/tern/elements/lists/#nav)（工具栏里的药丸、页面头部下的链接）；每个分区都是单一平面视图时用 `tabs` | 一排切换视图的 `button` |
+| 应用命令按 Mac 应用菜单栏的方式分组（File、Edit、View） | [`menubar`](/notes/tern/elements/lists/#menubar)：头部行或 dock 里的 `strip`，带自己标记的应用上方浮动的 `pill` | 一排里每个组一个 `menu` 按钮；超过五六个 `button` 的工具栏 |
+| 共享列的行；挑一行 | 带 `selectable`、`selected`、在页面上全宽的 [`table`](/notes/tern/elements/data/#table) | 卡片里的表格；带样式表的 `html.table` |
 | 一次对多行操作（重启、删除、导出） | 带 `multi: true` 和 `bar` 动作的 `table`；复选框会挤满密集、键盘驱动的表格时用 `variant: "bar"` | 每行一个 `el` 复选框；每行一个按钮 |
-| 一次一页的长表格或列表 | 它下面的 [       ](/notes/tern/elements/lists/#pager)：表格脚里用 `range`，人们会跳转时用 `pages`，会增长的流用 `more` | Prev/Next `button` 和一条 "Page 3" `text` |
-| 选中行的事实和操作 | 表格旁边的详情 [      ](/notes/tern/elements/layout/#card)：一个 `kv`，头部 `end` 里放主要操作 | 每行一个按钮 |
-| 用户调大小的两三个并排视图（列表及其详情、查询及其结果） | [       ](/notes/tern/elements/layout/#split)：一个带框盒子里的 `hairline`，分开的卡片用 `tiles` | 固定 `basis` 的 `card` 组成的 `row`；一次一个视图够用时用 `tabs` |
-| 同类中的一个对象、一次确认、一个错误 | 带 `icon`、`head`、`meta`、`end` 的 [      ](/notes/tern/elements/layout/#card) | 包住表格、统计或卡片的卡片 |
-| 少量带标签的事实 | [    ](/notes/tern/elements/data/#kv) | `el` 的 `dl` 网格 |
-| 一列供挑选的东西（标签、详情、值） | 由 `item` 组成的 [      ](/notes/tern/elements/lists/#list) | 单列表格 |
-| 固定高度里的长列表、日志或聊天 | 带 `max.h` 的 [        ](/notes/tern/elements/layout/#scroll)；增长的输出用 `stick: "end"` | `col` 上的 `max.h`，会把超出部分切掉 |
-| 一个动作 | [        ](/notes/tern/elements/input/#button) | 带样式表的 `html.button` |
-| 两到五个相关动作或开关（Undo/Redo、视图切换、动作及其菜单、窗格的工具条带） | `button` 节点周围的 [         ](/notes/tern/elements/input/#buttons) | `row` 里松散的 `button` |
-| 超出工具栏容量的命令；排序或视图菜单 | [      ](/notes/tern/elements/lists/#menu)：动作用 `default`，排序/筛选组用 `dense`，少数重量级选择用 `detail` 行；右键用 `actions.menu` | 一排 `button`；一个 `picker`（那是用来查找的，不是命令） |
+| 一次一页的长表格或列表 | 它下面的 [`pager`](/notes/tern/elements/lists/#pager)：表格脚里用 `range`，人们会跳转时用 `pages`，会增长的流用 `more` | Prev/Next `button` 和一条 "Page 3" `text` |
+| 选中行的事实和操作 | 表格旁边的详情 [`card`](/notes/tern/elements/layout/#card)：一个 `kv`，头部 `end` 里放主要操作 | 每行一个按钮 |
+| 用户调大小的两三个并排视图（列表及其详情、查询及其结果） | [`split`](/notes/tern/elements/layout/#split)：一个带框盒子里的 `hairline`，分开的卡片用 `tiles` | 固定 `basis` 的 `card` 组成的 `row`；一次一个视图够用时用 `tabs` |
+| 同类中的一个对象、一次确认、一个错误 | 带 `icon`、`head`、`meta`、`end` 的 [`card`](/notes/tern/elements/layout/#card) | 包住表格、统计或卡片的卡片 |
+| 少量带标签的事实 | [`kv`](/notes/tern/elements/data/#kv) | `el` 的 `dl` 网格 |
+| 一列供挑选的东西（标签、详情、值） | 由 `item` 组成的 [`list`](/notes/tern/elements/lists/#list) | 单列表格 |
+| 固定高度里的长列表、日志或聊天 | 带 `max.h` 的 [`scroll`](/notes/tern/elements/layout/#scroll)；增长的输出用 `stick: "end"` | `col` 上的 `max.h`，会把超出部分切掉 |
+| 一个动作 | [`button`](/notes/tern/elements/input/#button) | 带样式表的 `html.button` |
+| 两到五个相关动作或开关（Undo/Redo、视图切换、动作及其菜单、窗格的工具条带） | `button` 节点周围的 [`buttons`](/notes/tern/elements/input/#buttons) | `row` 里松散的 `button` |
+| 超出工具栏容量的命令；排序或视图菜单 | [`menu`](/notes/tern/elements/lists/#menu)：动作用 `default`，排序/筛选组用 `dense`，少数重量级选择用 `detail` 行；右键用 `actions.menu` | 一排 `button`；一个 `picker`（那是用来查找的，不是命令） |
 | 栏里的开关 | 带 `on` 的 `button` | 表单之外的复选框 |
-| 开或关的设置 | [        ](/notes/tern/elements/input/#switch)：设置里用带 `label` 和 `hint` 的 `default`，密集列表里用 `compact` | `el` 复选框；栏外带 `on` 的 `button` |
+| 开或关的设置 | [`switch`](/notes/tern/elements/input/#switch)：设置里用带 `label` 和 `hint` 的 `default`，密集列表里用 `compact` | `el` 复选框；栏外带 `on` 的 `button` |
 | 筛选器或视图的模式 | 视图工具栏行里 `variant: "segmented"` 的 `tabs` | 画成分段的单选钮；第二条下划线条带 |
-| 一组值里的一个（模型、区域、分支） | [        ](/notes/tern/elements/input/#select)：表单里用 `field`，头部和栏里用 `quiet`，超过十几个选项用 `search` | 由按钮打开的 `list`；一排按钮；超过三个选项的 `el` 单选钮 |
-| 一个状态词 | 带 `tone` 的 [       ](/notes/tern/elements/data/#badge)、表格文字单元格的 `dot`，或其色调的 span 标记里的词 | 你自己的颜色类 |
-| 谁做的、谁在负责、哪个模型或仓库 | 名字旁的 [        ](/notes/tern/elements/data/#avatar)；多个人（评审者、关注者）用 [         ](/notes/tern/elements/data/#avatars)，`max` 3–5 | `badge` 里的首字母；一排 `image` |
+| 一组值里的一个（模型、区域、分支） | [`select`](/notes/tern/elements/input/#select)：表单里用 `field`，头部和栏里用 `quiet`，超过十几个选项用 `search` | 由按钮打开的 `list`；一排按钮；超过三个选项的 `el` 单选钮 |
+| 一个状态词 | 带 `tone` 的 [`badge`](/notes/tern/elements/data/#badge)、表格文字单元格的 `dot`，或其色调的 span 标记里的词 | 你自己的颜色类 |
+| 谁做的、谁在负责、哪个模型或仓库 | 名字旁的 [`avatar`](/notes/tern/elements/data/#avatar)；多个人（评审者、关注者）用 [`avatars`](/notes/tern/elements/data/#avatars)，`max` 3–5 | `badge` 里的首字母；一排 `image` |
 | 一个按键提示 | `button` 上的 `keys`；页面的其他按键放在 `dock` 的按键说明里 | 文字形式的 `[r] refresh` |
-| 一条走势 | 表格的 [spark 单元格](/notes/tern/elements/data/#table)，或 `kind: "spark"` 的 [       ](/notes/tern/elements/motion/#chart) | `▁▂▃▅` 字形 |
+| 一条走势 | 表格的 [spark 单元格](/notes/tern/elements/data/#table)，或 `kind: "spark"` 的 [`chart`](/notes/tern/elements/motion/#chart) | `▁▂▃▅` 字形 |
 | 带最新读数的随时间变化的值，或同一时间段上的多条序列（p50/p95/p99） | `chart` `kind: "line"`；多条序列用 `values` 和 `labels` | 数字组成的 `table`；拉高的 `spark`；每条序列一张图叠起来 |
-| 某物的一份 | [       ](/notes/tern/elements/motion/#meter)、表格 meter 单元格、[          ](/notes/tern/elements/motion/#progress) | 只有一个文字百分比 |
+| 某物的一份 | [`meter`](/notes/tern/elements/motion/#meter)、表格 meter 单元格、[`progress`](/notes/tern/elements/motion/#progress) | 只有一个文字百分比 |
 | 整体如何分成部分 | 带 `caption` 的 `chart` `kind: "donut"` | 带手制图例的多个部分的 `meter` |
-| 进行中的工作 | 点名这项工作的 [         ](/notes/tern/elements/motion/#spinner) 或 [         ](/notes/tern/elements/motion/#shimmer)，[         ](/notes/tern/elements/motion/#elapsed)（表格之外） | "Loading…" |
-| 数据还在路上的视图 | 在视图的位置放 [          ](/notes/tern/elements/motion/#skeleton)，形状是即将到来的东西（表格用 `rows`，统计瓦片用 `card`），并带视图的 `key` | 空窗格里的裸 spinner，"Loading…" |
-| 还没有内容的视图、列表或区域 | 在视图的位置放 [       ](/notes/tern/elements/layout/#empty)：缺什么、为什么，以及能修好它的那一个 `button` | 空框子、孤零零的 "No data" `text` |
-| 一个对话框或抽屉式面板 | `foot` 放按钮的 [         ](/notes/tern/elements/chrome/#overlay) | `main` 里的一张卡片 |
-| 视图旁边显示选中项的详情或设置 | `side: "right"` 的 [         ](/notes/tern/elements/chrome/#sheets-and-drawers)（检查器面板），Apply 放 `foot` | 居中的对话框盖在它所描述的东西上 |
+| 进行中的工作 | 点名这项工作的 [`spinner`](/notes/tern/elements/motion/#spinner) 或 [`shimmer`](/notes/tern/elements/motion/#shimmer)，[`elapsed`](/notes/tern/elements/motion/#elapsed)（表格之外） | "Loading…" |
+| 数据还在路上的视图 | 在视图的位置放 [`skeleton`](/notes/tern/elements/motion/#skeleton)，形状是即将到来的东西（表格用 `rows`，统计瓦片用 `card`），并带视图的 `key` | 空窗格里的裸 spinner，"Loading…" |
+| 还没有内容的视图、列表或区域 | 在视图的位置放 [`empty`](/notes/tern/elements/layout/#empty)：缺什么、为什么，以及能修好它的那一个 `button` | 空框子、孤零零的 "No data" `text` |
+| 一个对话框或抽屉式面板 | `foot` 放按钮的 [`overlay`](/notes/tern/elements/chrome/#overlay) | `main` 里的一张卡片 |
+| 视图旁边显示选中项的详情或设置 | `side: "right"` 的 [`overlay`](/notes/tern/elements/chrome/#sheets-and-drawers)（检查器面板），Apply 放 `foot` | 居中的对话框盖在它所描述的东西上 |
 | 从底部升起的日志、终端或预览 | `side: "bottom"` 的 `overlay`（一个 drawer） | 替换页面的第二个视图 |
-| 一闪而过的确认 | [       ](/notes/tern/elements/chrome/#toast)（块里是 `cx:toast`） | 一直留着的行 |
-| 底部沿边的事实 | `dock` 里带 `seg` 的 [        ](/notes/tern/elements/chrome/#status) | `text` 页脚 |
-| 散文、日志、代码 | [    ](/notes/tern/elements/text/#md)、[      ](/notes/tern/elements/text/#ansi)、[      ](/notes/tern/elements/text/#code) | 带手制换行的 `text` |
-| 说出来源的回答 | 带 `cite` 的 [      ](/notes/tern/elements/text/#text) span；长文阅读用带来源列表的 `cite: "note"` | 裸 URL；打进文字里的 `[1]` |
-| 一段对话（agent 聊天、团队线程、对更改的评论） | `col` 里的 [         ](/notes/tern/elements/work/#message) 节点，agent 聊天用 `variant: "auto"`，人用 `"flat"`；正文用 `md` 和 `code` 子节点 | 每条消息一张 `card`；用 `el` 拼自己的气泡 |
-| 消息携带或输入器将发送的文件 | [            ](/notes/tern/elements/data/#attachment)：消息里用 `chip`，图片用 `tile`，输入器托盘用 `pill` | 每个文件一张 `card` 或 `badge`；非图片的文件用 `image` |
-| 用户翻看的几张图片或面板（截图、渲染图、备选方案） | 由 `image`（或任意）幻灯片组成的 [          ](/notes/tern/elements/data/#carousel) | 全尺寸图片组成的 `col`；图片用 `tabs` |
-| 给出接下来可以问 agent 的问题 | 最后一个回答之下的 [             ](/notes/tern/elements/work/#suggestions)：几个短提示用 chips，程序绑定了 1–9 时用带数字键的 `rows`，每个都需要理由时用 `cards` | 一排 `button`；项目符号式的提示 `md` 列表 |
-| 向用户问一个或多个选择题并等待 | [           ](/notes/tern/elements/work/#questions)（流程中的一个快速问题用 `inline`） | `md` 里的编号选项和打字回答 |
-| agent 逐步做了什么，或它带来源的推理 | [       ](/notes/tern/elements/work/#trace)：实时日志用 `rail`，尘埃落定后用 `summary`，推理用 `card` | 一个 `checklist`（那是计划，不是日志）；一列带 emoji 的 `text` 行 |
-| 在危险步骤运行前询问（删除、push、花钱） | 带 `status: "ask"` 和 `confirm` 的 [      ](/notes/tern/elements/work/#tool) | Allow 和 Deny `button` 组成的一张 `card` |
-| 带堆栈的异常或崩溃 | [            ](/notes/tern/elements/work/#stacktrace)：transcript 里用 `frames`，有源代码时用 `split`，紧凑可复制的日志用 `mono` | 原始 trace 的 `code` 块；着色行的 `ansi` |
-| 运行中的 shell 命令 | 带共享呈现的 [       ](/notes/tern/elements/text/#shell)：紧凑的 Raw/Pseudo 切换、源码交叉链接和检查器回放；只有执行中的部分保持高亮 | `lang: bash` 的 `code` 而看不出运行了什么；只有输出的 `ansi` |
-| 在 transcript 或日志中标记一个时刻（可恢复的检查点、有人加入、上下文被压缩） | `variant: "note"` 或 `"pin"` 的 [      ](/notes/tern/elements/layout/#rule)，Restore 按钮作为它的 `end` 子节点 | 每个事件一张 `card`；一行加粗的 `text` |
-| 一个文本框 | [       ](/notes/tern/elements/input/#input)、[        ](/notes/tern/elements/input/#editor) | — |
-| 带快捷键的搜索或筛选框 | `icon: "search"`、`keys`、`clear` 的 [       ](/notes/tern/elements/input/#addons) | 图标、`input` 和 `button` 组成的一条 `row` |
+| 一闪而过的确认 | [`toast`](/notes/tern/elements/chrome/#toast)（块里是 `cx:toast`） | 一直留着的行 |
+| 底部沿边的事实 | `dock` 里带 `seg` 的 [`status`](/notes/tern/elements/chrome/#status) | `text` 页脚 |
+| 散文、日志、代码 | [`md`](/notes/tern/elements/text/#md)、[`ansi`](/notes/tern/elements/text/#ansi)、[`code`](/notes/tern/elements/text/#code) | 带手制换行的 `text` |
+| 说出来源的回答 | 带 `cite` 的 [`text`](/notes/tern/elements/text/#text) span；长文阅读用带来源列表的 `cite: "note"` | 裸 URL；打进文字里的 `[1]` |
+| 一段对话（agent 聊天、团队线程、对更改的评论） | `col` 里的 [`message`](/notes/tern/elements/work/#message) 节点，agent 聊天用 `variant: "auto"`，人用 `"flat"`；正文用 `md` 和 `code` 子节点 | 每条消息一张 `card`；用 `el` 拼自己的气泡 |
+| 消息携带或输入器将发送的文件 | [`attachment`](/notes/tern/elements/data/#attachment)：消息里用 `chip`，图片用 `tile`，输入器托盘用 `pill` | 每个文件一张 `card` 或 `badge`；非图片的文件用 `image` |
+| 用户翻看的几张图片或面板（截图、渲染图、备选方案） | 由 `image`（或任意）幻灯片组成的 [`carousel`](/notes/tern/elements/data/#carousel) | 全尺寸图片组成的 `col`；图片用 `tabs` |
+| 给出接下来可以问 agent 的问题 | 最后一个回答之下的 [`suggestions`](/notes/tern/elements/work/#suggestions)：几个短提示用 chips，程序绑定了 1–9 时用带数字键的 `rows`，每个都需要理由时用 `cards` | 一排 `button`；项目符号式的提示 `md` 列表 |
+| 向用户问一个或多个选择题并等待 | [`questions`](/notes/tern/elements/work/#questions)（流程中的一个快速问题用 `inline`） | `md` 里的编号选项和打字回答 |
+| agent 逐步做了什么，或它带来源的推理 | [`trace`](/notes/tern/elements/work/#trace)：实时日志用 `rail`，尘埃落定后用 `summary`，推理用 `card` | 一个 `checklist`（那是计划，不是日志）；一列带 emoji 的 `text` 行 |
+| 在危险步骤运行前询问（删除、push、花钱） | 带 `status: "ask"` 和 `confirm` 的 [`tool`](/notes/tern/elements/work/#tool) | Allow 和 Deny `button` 组成的一张 `card` |
+| 带堆栈的异常或崩溃 | [`stacktrace`](/notes/tern/elements/work/#stacktrace)：transcript 里用 `frames`，有源代码时用 `split`，紧凑可复制的日志用 `mono` | 原始 trace 的 `code` 块；着色行的 `ansi` |
+| 运行中的 shell 命令 | 带共享呈现的 [`shell`](/notes/tern/elements/text/#shell)：紧凑的 Raw/Pseudo 切换、源码交叉链接和检查器回放；只有执行中的部分保持高亮 | `lang: bash` 的 `code` 而看不出运行了什么；只有输出的 `ansi` |
+| 在 transcript 或日志中标记一个时刻（可恢复的检查点、有人加入、上下文被压缩） | `variant: "note"` 或 `"pin"` 的 [`rule`](/notes/tern/elements/layout/#rule)，Restore 按钮作为它的 `end` 子节点 | 每个事件一张 `card`；一行加粗的 `text` |
+| 一个文本框 | [`input`](/notes/tern/elements/input/#input)、[`editor`](/notes/tern/elements/input/#editor) | — |
+| 带快捷键的搜索或筛选框 | `icon: "search"`、`keys`、`clear` 的 [`input`](/notes/tern/elements/input/#addons) | 图标、`input` 和 `button` 组成的一条 `row` |
 | URL、尺寸、带单位的数量 | `prefix`/`suffix` 或 `stepper` + `unit` 的 `input` | 字段旁边的文字；它旁边的 `+`/`-` 按钮 |
 | 带 Send 按钮的消息框 | 带 `buttons`（其中一个 `primary`）的 `input`（或 `editor`） | 一个字段加单独一行按钮 |
 | 令牌或密码 | 带 `secret`（和一个 `copy` 按钮）的 `input` | 自己画 `•` |
-| 验证码或一次性代码 | [     ](/notes/tern/elements/input/#otp)：你的程序接收按键并设置 `text` | 带 `______` 之类占位符的 `input`；六个 `input` |
-| 用户凭手感设置的数字（不透明度、尺寸、温度、时间窗口） | [        ](/notes/tern/elements/input/#slider)，范围用 `[lo, hi]` 的 `value` | 让用户敲数字的 `input`；`+`/`−` 按钮 |
-| 用户挑选的一天或日期范围 | 表单里的 [      ](/notes/tern/elements/input/#date)；月份本身就是视图时用 [          ](/notes/tern/elements/input/#calendar) | 解析 `2026-10-30` 的 `input`；天组成的 `table` |
-| 表单或设置：带标签、帮助和错误的控件 | 每个控件外包 [       ](/notes/tern/elements/input/#field)（表单里 `stacked`，设置里 `row`，对话框里 `grid`） | 控件上方自己的标签 `text` 和其下的红色 `text` |
+| 验证码或一次性代码 | [`otp`](/notes/tern/elements/input/#otp)：你的程序接收按键并设置 `text` | 带 `______` 之类占位符的 `input`；六个 `input` |
+| 用户凭手感设置的数字（不透明度、尺寸、温度、时间窗口） | [`slider`](/notes/tern/elements/input/#slider)，范围用 `[lo, hi]` 的 `value` | 让用户敲数字的 `input`；`+`/`−` 按钮 |
+| 用户挑选的一天或日期范围 | 表单里的 [`date`](/notes/tern/elements/input/#date)；月份本身就是视图时用 [`calendar`](/notes/tern/elements/input/#calendar) | 解析 `2026-10-30` 的 `input`；天组成的 `table` |
+| 表单或设置：带标签、帮助和错误的控件 | 每个控件外包 [`field`](/notes/tern/elements/input/#field)（表单里 `stacked`，设置里 `row`，对话框里 `grid`） | 控件上方自己的标签 `text` 和其下的红色 `text` |
 | 由选项组成的表单 | 由带标签的单选钮和复选框组成的 `el` `form`（[HTML Elements](/notes/tern/elements/el/#controls)），由一个 `button` 提交 | — |
 
 ## 排版
@@ -128,7 +128,7 @@ tern.block.define("deploys", {
 })
 ```
 
-在一个 sans 表面（[      ](/notes/tern/protocol/surfaces/#open-and-close)）里，文字是 13px 的 Geist，标识符也包括在内；只有代码和终端输出用等宽：
+在一个 sans 表面（[`font`](/notes/tern/protocol/surfaces/#open-and-close)）里，文字是 13px 的 Geist，标识符也包括在内；只有代码和终端输出用等宽：
 
 - span 标记 `mono`、`num`、`path` 和 `key` 保持 Geist，其中 `mono` 和 `num` 用等宽数字：id、哈希、版本、大小、时间、`+12 −3`；
 - 带 `mono: true` 的表格列以等宽数字绘制其单元格；
@@ -177,7 +177,7 @@ tern.block.define("deploys", {
 
 ## 按钮
 
-[        ](/notes/tern/elements/input/#button) 类型绘制 Tern 的按钮：
+[`button`](/notes/tern/elements/input/#button) 类型绘制 Tern 的按钮：
 
 | `variant` | 用途 | 屏幕上 |
 | --- | --- | --- |
@@ -214,7 +214,7 @@ ui.row({
 
 ## 表格
 
-一张 [       ](/notes/tern/elements/data/#table) 自行为列定尺寸，变窄时隐藏最不重要的列，只挂载屏幕上的行，作为文本复制，并对辅助技术读作表格。带 `selectable` 时，它的行就是原生应用里可挑选的行：
+一张 [`table`](/notes/tern/elements/data/#table) 自行为列定尺寸，变窄时隐藏最不重要的列，只挂载屏幕上的行，作为文本复制，并对辅助技术读作表格。带 `selectable` 时，它的行就是原生应用里可挑选的行：
 
 - `selectable` 让行可点击：单击发送 `select`，以行的 id 作为 `item`；双击发送 `activate`。选择由你保存：把它作为 `selected` 发回去，它会画出中性的选择底板（绝不是 accent 着色或前置竖条）。在按键处理器（↑/↓、j/k）里移动它的方式相同。
 - `selected` 变化时，只要表格还在屏幕上，就会把它的行滚动到可见处。滚出视野的表格则不被打扰，因此从别处设置的选择不会把页面拉回它那里。
@@ -226,13 +226,13 @@ ui.row({
 - `empty` 是没有行时显示的那一行。
 - **动作。** 表格旁有详情卡片时，选中项的动作就是卡片头部里的 `primary` 按钮，带它的按键，行上不带按钮：等待该动作的行在一个带 `pending` 圆点的文字单元格中说明这一点。没有详情卡片时，行的动作是一个 `sm` 按钮单元格，只有**选中的**行是 `primary`，带它的按键（`keys: ['a']`）；其余每行是 `default`。无论哪种方式，屏幕上只有一个 primary，而且它跟随选择。
 - **长度。** 在屏幕应用里，表格不需要 `max.h`：页面滚动。详情卡片里的列表显示几行（最后十个步骤）：切数据，而不是限高度。`max.h` 在一个高度处切，而不是在行或段落处切，所以它切掉的部分会淡出；把它留给会说明其余部分在哪的预览（一个打开全部的 Enter）。
-- 没有 elapsed 单元格。把时长写成文字（`4m 12s`），并随它增长重新渲染：视图 diff 只修补变化的单元格。[         ](/notes/tern/elements/motion/#elapsed) 类型是给表格之外用的。
+- 没有 elapsed 单元格。把时长写成文字（`4m 12s`），并随它增长重新渲染：视图 diff 只修补变化的单元格。[`elapsed`](/notes/tern/elements/motion/#elapsed) 类型是给表格之外用的。
 
 绝不要用 `html.table` 装数据：它没有上述任何一点，而且没有一张与每个主题作对的样式表，它的行就不可能看起来像 Tern 的。
 
 ## 卡片
 
-一张 [      ](/notes/tern/elements/layout/#card) 是一个对象：选中项的详情、一条确认条带、一个错误、同类中的一个实体（用量页上的一个 provider）。它的头部就是对象的标题栏：
+一张 [`card`](/notes/tern/elements/layout/#card) 是一个对象：选中项的详情、一条确认条带、一个错误、同类中的一个实体（用量页上的一个 provider）。它的头部就是对象的标题栏：
 
 - `icon`：它是什么（`server`、`branch`、`activity`），在有帮助之处。
 - `head`：它的名字（`search`、`step-41`、"Couldn't fetch services"）。
@@ -712,7 +712,7 @@ local function legend()
 end
 ```
 
-底部沿边要显示事实（分支、时钟）的程序改用一条 [        ](/notes/tern/elements/chrome/#status) 栏，按键提示放在一个 segment 里。
+底部沿边要显示事实（分支、时钟）的程序改用一条 [`status`](/notes/tern/elements/chrome/#status) 栏，按键提示放在一个 segment 里。
 
 ### 确认条带
 
@@ -772,7 +772,7 @@ ui.card("Roll back " .. c.service .. " to " .. c.to .. "?", {
 </card>
 ```
 
-把条带放进 `dock`，在按键说明之上，这样页面滚动时它仍在视野内。按钮放在 `foot` 里的模态 [         ](/notes/tern/elements/chrome/#overlay) 留给需要超过一句话的决策。
+把条带放进 `dock`，在按键说明之上，这样页面滚动时它仍在视野内。按钮放在 `foot` 里的模态 [`overlay`](/notes/tern/elements/chrome/#overlay) 留给需要超过一句话的决策。
 
 <figure class="tn-figure">
 <img class="tn-light" loading="lazy" decoding="async" src="../figures/guides-design-confirm.light.png" srcset="../figures/guides-design-confirm.light.png 2x" alt="一张带红色描边和 history 图标的卡片，询问 Roll back api-gateway to 2.3.0?，头部右侧有一个带 esc 键帽的 quiet Cancel 按钮和一个带 return 键帽的红色调 Roll back 按钮，其下是一句弱化的话，版本用 mono">
@@ -786,8 +786,8 @@ ui.card("Roll back " .. c.service .. " to " .. c.to .. "?", {
 
 | 状态 | 显示 | 不要 |
 | --- | --- | --- |
-| Loading | 页面未来的样子：一个形状与视图一致、放在其数据位置上的 [          ](/notes/tern/elements/motion/#skeleton)，或点名这项工作的 `shimmer` 或 `spinner`（"Fetching services…"） | 空窗格里的裸 spinner，"Loading…" |
-| Empty | 表格的 `empty` 行，或在视图的位置放一个 [       ](/notes/tern/elements/layout/#empty)：缺什么、为什么，以及能修好它的那一个 `button` | 空框子、缺失的视图 |
+| Loading | 页面未来的样子：一个形状与视图一致、放在其数据位置上的 [`skeleton`](/notes/tern/elements/motion/#skeleton)，或点名这项工作的 `shimmer` 或 `spinner`（"Fetching services…"） | 空窗格里的裸 spinner，"Loading…" |
+| Empty | 表格的 `empty` 行，或在视图的位置放一个 [`empty`](/notes/tern/elements/layout/#empty)：缺什么、为什么，以及能修好它的那一个 `button` | 空框子、缺失的视图 |
 | Error | 在视图的位置放一张 `tone: "error"` 的 `card`：头部说明什么失败了，工具自己的消息放在 `code` 里，外加一个 Retry `button` | 一条会滚走的红行、给持久失败用的 toast |
 | Success | 变化本身：行的状态翻转，计数跳动。效果在视野之外时才用 `toast` | 对话框、一直留着的横幅 |
 
@@ -840,7 +840,7 @@ end
 
 ## 指针
 
-Tern 在视图中一切可点击之物上显示指向手：按钮、可选中行、标签页、列表项、可折叠头部、链接、带 `click` 动作的节点，以及 `el` 的标签、复选框和单选钮。禁用和忙碌的控件显示箭头（[         ](/notes/tern/styles/#on-node-elements)）。绝不要自己设 `cursor`：一行带 `cursor: pointer` 而旁边的按钮没有，正是这些类型要避免的不一致。
+Tern 在视图中一切可点击之物上显示指向手：按钮、可选中行、标签页、列表项、可折叠头部、链接、带 `click` 动作的节点，以及 `el` 的标签、复选框和单选钮。禁用和忙碌的控件显示箭头（[`.sf-act`](/notes/tern/styles/#on-node-elements)）。绝不要自己设 `cursor`：一行带 `cursor: pointer` 而旁边的按钮没有，正是这些类型要避免的不一致。
 
 ## 什么时候写 CSS
 

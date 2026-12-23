@@ -39,7 +39,7 @@ is inner and may change between versions. See [Styling views](/notes/tern/styles
 
 `text`, `md`, `doc`, `code`, `ansi` and `math` are *text kinds*: their primary text is the `text` prop, and the
 `text` and `splice` ops of the protocol address it (so do `editor`, `input`, `shimmer` and `el`; see
-[Inputs](/notes/tern/elements/input/), [Motion](/notes/tern/elements/motion/) and [    ](/notes/tern/elements/el/)). `shell`, `diff` and `rows` are not text kinds.
+[Inputs](/notes/tern/elements/input/), [Motion](/notes/tern/elements/motion/) and [`el`](/notes/tern/elements/el/)). `shell`, `diff` and `rows` are not text kinds.
 
 | Op | Effect |
 | --- | --- |
@@ -155,7 +155,7 @@ Each semantic token draws as class `.sf-t-<token>` on the span:
 | `icon` | A Nerd Font glyph at icon metrics (1.2em wide, the Nerd-patched mono face, `aria-hidden`). When the next non-empty span does not start with whitespace, it also gets `.gap-after` (a small right margin); when the text before it does not end with whitespace, `.gap-before` (a small left margin) |
 | `hide` | Not drawn (`display: none`), still in the text |
 
-In a region of a surface opened with [              ](/notes/tern/protocol/surfaces/#open-and-close), `code` spans (and
+In a region of a surface opened with [`font: "sans"`](/notes/tern/protocol/surfaces/#open-and-close), `code` spans (and
 Markdown inline code) draw in the terminal's mono face at 12.5px: code stays mono among sans text. `mono`, `num`,
 `path` and `key` spans keep the sans face (`mono` and `num` with tabular figures). A `title` span draws in the sans
 face whatever the region.
@@ -295,7 +295,7 @@ The same in TSX, as footnotes with the sources list:
 
 ### Effects
 
-`fx = "shimmer"` sweeps one band of light across the span, as the [         ](/notes/tern/elements/motion/#shimmer) kind does
+`fx = "shimmer"` sweeps one band of light across the span, as the [`shimmer`](/notes/tern/elements/motion/#shimmer) kind does
 (`--sh-lo`, `--sh-hi`, `--sh-mid` set the three colors, defaulting to `--t3`, `--t1`, `--t2`). `fx = "pulse"`
 adds `.sf-fx-pulse` (opacity 1 → 0.45 → 1 over 1.6s). Both carry `.sf-fx-<fx>` and keep the document clock's
 phase across redraws. Under reduced motion (`.sf-still`) and while the pane is hidden (`.sf-paused`) they stop;
@@ -735,7 +735,7 @@ fold's lines are not drawn). A find match inside a closed fold opens it. Each fo
 by its first line across updates of `text` or `folds`; `open = true` only opens a fold not drawn before (none
 earlier started at that line). Folds that overlap an earlier one or fall outside the text are dropped.
 `tone = "error"` tints the row; any tone colors the note. `hovercard` is a node tree shown as a card while the
-pointer rests on the folded row, as the common [           ](/notes/tern/elements/) prop.
+pointer rests on the folded row, as the common [`hovercard`](/notes/tern/elements/) prop.
 
 **Overview.** `overview = true` draws a strip (`.sf-code-map`) above the lines: one bar per line, its height the
 line's mark `heat` and its color the mark's tone; a band under it over the lines outside folds; and a bracket over

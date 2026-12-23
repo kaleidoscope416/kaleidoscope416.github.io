@@ -129,7 +129,7 @@ return ui.col({ retry, details }) -- lens view; for a block wrap in { main = ...
 | `activate` | 由你的代码决定（双击） | `{ev = "activate", id, item}` |
 | 任何其他名字 | 由你的代码决定 | `{ev = "action", id, act, value?, item?, mods?, checked?}` |
 
-对 `list` 中某一项的 `select` 和 `activate`，`id` 是列表，`item` 是该项；对 `selectable` 表格中某一行，`id` 是表格，`item` 是该行的 `id`；其他地方两者都是该节点。表格的按钮单元格和行菜单发送 `action`，且 `item` 为该行（见 [数据](/notes/tern/elements/data/#table)）。[        ](/notes/tern/elements/input/#button) 发送 `action`，带上其 `actions.click`；没有时为 `act = "click"`。
+对 `list` 中某一项的 `select` 和 `activate`，`id` 是列表，`item` 是该项；对 `selectable` 表格中某一行，`id` 是表格，`item` 是该行的 `id`；其他地方两者都是该节点。表格的按钮单元格和行菜单发送 `action`，且 `item` 为该行（见 [数据](/notes/tern/elements/data/#table)）。[`button`](/notes/tern/elements/input/#button) 发送 `action`，带上其 `actions.click`；没有时为 `act = "click"`。
 
 当 `toggle`、`copy`、`open` 或 `zoom` 没有可作用的对象（不可折叠的节点、没有可复制的文本或 `href`、没有 `href` 或 `path`、不是 `image`）时，Tern 会像任何其他名字一样把它作为 `{ev = "action", id, act}` 发送。
 
@@ -145,7 +145,7 @@ p.actions = { click = "sort=name" }
 - `mods` 列出按下的修饰键（`"shift"`、`"ctrl"`、`"alt"`、`"meta"`），没有时缺省。
 - `id` 是节点的 id：在 block 中，是 worker 给它的 id；在 lens 中，是 Tern 为该视图造的 id。
 
-`menu` 按顺序列出右键提供的内容，后面跟着 Tern 的复制，除非列表点名了 `copy`（`{ id = "copy", hidden = true }` 可将其去掉；否则当菜单有图标、按键或分隔符时，Copy 出现在一个分隔符之后）。字符串是一个以其名字标注标签的动作（`open-file` 读作 Open file），`"-"` 是分隔符，`{ header = "…" }` 是变暗的分组标题。条目对象接受 [      ](/notes/tern/elements/lists/#menu) 行的字段：`id`（动作）、`label`、`icon`、`keys`（仅显示；由你绑定）、`detail`（此处为它的提示）、勾选行的 `checked`、单选行的 `radio`（命名一个组）、`disabled`（字符串是原因）、`danger`、`hidden`（被省略），以及子菜单的 `items`。
+`menu` 按顺序列出右键提供的内容，后面跟着 Tern 的复制，除非列表点名了 `copy`（`{ id = "copy", hidden = true }` 可将其去掉；否则当菜单有图标、按键或分隔符时，Copy 出现在一个分隔符之后）。字符串是一个以其名字标注标签的动作（`open-file` 读作 Open file），`"-"` 是分隔符，`{ header = "…" }` 是变暗的分组标题。条目对象接受 [`menu`](/notes/tern/elements/lists/#menu) 行的字段：`id`（动作）、`label`、`icon`、`keys`（仅显示；由你绑定）、`detail`（此处为它的提示）、勾选行的 `checked`、单选行的 `radio`（命名一个组）、`disabled`（字符串是原因）、`danger`、`hidden`（被省略），以及子菜单的 `items`。
 选择一行会像点击那样运行其 `id`，不带 `mods`；勾选或单选行的事件还携带 `checked`，即该行的新状态。
 
 ```lua
@@ -249,7 +249,7 @@ event = function(state, ev, _cx)
 end,
 ```
 
-`el` 表单内节点发出的每个 `action`、`select`、`activate` 和 `change` 事件都携带 `values`：那一刻表单中启用的、有名字的控件。单选组给出其选中的 `value`（没有选中时为 nil），单个复选框给出布尔值，共享一个名字的多个复选框给出选中者值的数组。因此按钮的处理器可以读取整个表单，而不必逐个跟踪 `change`。[        ](/notes/tern/elements/input/#button) kind 也是表单之外的动作：Tern 的外观、键帽、`busy` 和 `disabled` 原因，无需 CSS（见 [设计视图](/notes/tern/guides/design/#buttons)）。单选钮按 `name` 在其表单内分组。点击 `label` 会翻转其中的第一个控件。在你的视图中设置 `checked` 会覆盖用户的选择；保持不变则保留它。
+`el` 表单内节点发出的每个 `action`、`select`、`activate` 和 `change` 事件都携带 `values`：那一刻表单中启用的、有名字的控件。单选组给出其选中的 `value`（没有选中时为 nil），单个复选框给出布尔值，共享一个名字的多个复选框给出选中者值的数组。因此按钮的处理器可以读取整个表单，而不必逐个跟踪 `change`。[`button`](/notes/tern/elements/input/#button) kind 也是表单之外的动作：Tern 的外观、键帽、`busy` 和 `disabled` 原因，无需 CSS（见 [设计视图](/notes/tern/guides/design/#buttons)）。单选钮按 `name` 在其表单内分组。点击 `label` 会翻转其中的第一个控件。在你的视图中设置 `checked` 会覆盖用户的选择；保持不变则保留它。
 
 从清单的 `styles`，用 block 的表面和你自己的类为表单设置样式；选中的控件匹配 `:checked`，禁用的匹配 `:disabled`：
 

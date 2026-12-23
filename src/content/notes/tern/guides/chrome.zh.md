@@ -115,7 +115,7 @@ tern.chrome.widget("reviews", {
 | --- | --- | --- |
 | `name` | 是 | 编辑器画廊里小部件的名字。 |
 | `description` | 否 | 画廊里名字下面的一行。 |
-| `icon` | 否 | 一个 Tern 图标名，或包自己的一个（[         ](/notes/tern/reference/manifest/#icons)），后者优先，画在小部件之前；未知的名字会引发错误。 |
+| `icon` | 否 | 一个 Tern 图标名，或包自己的一个（[`[icons]`](/notes/tern/reference/manifest/#icons)），后者优先，画在小部件之前；未知的名字会引发错误。 |
 | `styles` | 否 | 用户可以挑的样式，默认的排第一：`text`、`bar`、`ring`、`graph`。默认 `{ "text" }`；未知的词会引发错误。 |
 | `render` | 是 | `(pane: StatusPaneInfo?) -> WidgetView?`：小部件为聚焦窗格显示什么（没有聚焦的窗格时为 `nil`），是一个[格式化器](#formatters)。 |
 

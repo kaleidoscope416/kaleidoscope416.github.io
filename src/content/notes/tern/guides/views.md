@@ -161,7 +161,7 @@ For `select` and `activate` on an item of a `list`, `id` is the list and
 `item` the item; on a row of a `selectable` table, `id` is the table and
 `item` the row's `id`; elsewhere both are the node. A table's button cells
 and row menus send `action` with `item` the row (see
-[Data](/notes/tern/elements/data/#table)). A [        ](/notes/tern/elements/input/#button)
+[Data](/notes/tern/elements/data/#table)). A [`button`](/notes/tern/elements/input/#button)
 sends `action` with its `actions.click`, or `act = "click"` without one.
 
 When `toggle`, `copy`, `open` or `zoom` has nothing to act on (a node that
@@ -190,7 +190,7 @@ out; otherwise Copy comes after a separator when the menu has icons,
 keys or separators). A string is an action labeled from its name
 (`open-file` reads Open file), `"-"` a separator and `{ header = "…" }` a
 dim section title. An item object takes the fields of a
-[      ](/notes/tern/elements/lists/#menu) row: `id` (the action), `label`,
+[`menu`](/notes/tern/elements/lists/#menu) row: `id` (the action), `label`,
 `icon`, `keys` (only shown; you bind them), `detail` (its tooltip here),
 `checked` for a check row, `radio` naming a group for a radio row,
 `disabled` (a string is the reason), `danger`, `hidden` (left out), and
@@ -341,7 +341,7 @@ Every `action`, `select`, `activate` and `change` event from a node inside an
 A radio group gives its checked `value` (nil when none is checked), a lone
 checkbox a boolean, and several checkboxes sharing a name an array of the
 checked ones' values. So the button's handler reads the whole form without
-tracking each `change`. The [        ](/notes/tern/elements/input/#button) kind is
+tracking each `change`. The [`button`](/notes/tern/elements/input/#button) kind is
 the action outside forms too: Tern's look, keycaps, `busy` and `disabled`
 reasons, with no CSS (see [Designing Views](/notes/tern/guides/design/#buttons)). Radios are
 grouped by `name` within their form. A

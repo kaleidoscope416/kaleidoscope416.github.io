@@ -134,7 +134,7 @@ tern.ui.card({ tern.ui.span("Build", "strong"), tern.ui.span(" "), tern.ui.span(
 })
 ```
 
-一个头部带图标、meta 和控件的卡片（`end` 按 id 指名一个子节点；参见 [      ](/notes/tern/elements/layout/#card)）：
+一个头部带图标、meta 和控件的卡片（`end` 按 id 指名一个子节点；参见 [`card`](/notes/tern/elements/layout/#card)）：
 
 ```lua
 tern.ui.card("Services", {
@@ -197,7 +197,7 @@ tern.ui.stats: (items: { StatItem }) -> Node
 type StatItem = { label: Spans, value: Spans, sub: Spans?, tone: string?, title: string? }
 ```
 
-一排平铺的统计瓦片，用于紧贴页头行之下（绝不放进卡片）。输出 `{k = "stats", p = {items}}`。参见 [       ](/notes/tern/elements/data/#stats)。
+一排平铺的统计瓦片，用于紧贴页头行之下（绝不放进卡片）。输出 `{k = "stats", p = {items}}`。参见 [`stats`](/notes/tern/elements/data/#stats)。
 
 ```lua
 tern.ui.stats({
@@ -292,7 +292,7 @@ type ButtonCell = {
 type SparkCell = { spark: { values: { number }, tone: string?, min: number?, max: number?, title: string? } }
 ```
 
-一行是单元格的列表，或一个自带 `id`（可选中表格需要）的 `TableRow`。两种情况下 `cells[j]` 都是 `cols[j]` 的单元格；多余的单元格被忽略，缺失的为空。单元格表按书写原样传递；参见 [       ](/notes/tern/elements/data/#table) 了解每种绘制什么，以及可选中行、按钮单元格和行菜单发送的事件。
+一行是单元格的列表，或一个自带 `id`（可选中表格需要）的 `TableRow`。两种情况下 `cells[j]` 都是 `cols[j]` 的单元格；多余的单元格被忽略，缺失的为空。单元格表按书写原样传递；参见 [`table`](/notes/tern/elements/data/#table) 了解每种绘制什么，以及可选中行、按钮单元格和行菜单发送的事件。
 
 | 列字段 | 默认 | 含义 |
 | --- | --- | --- |
@@ -422,7 +422,7 @@ tern.ui.list({
 | --- | --- | --- |
 | `code` | `(text: string, lang: string?, start: number?) -> Node` | `{k = "code", p = {text, lang?, start?, numbers?}}`：以 `lang`（文件扩展名或语言名）高亮的代码；给出 `start` 时，行号从它开始显示 |
 | `diff` | `(text: string, path: string?) -> Node` | `{k = "diff", p = {text, path?}}`：一个 unified diff，`path` 选择语法 |
-| `md` | `(text: string, opts: MdOpts?) -> Node` | `{k = "md", p = {text, cwd?, run?, icons?, head?}}`：Markdown；`opts` 设置文本的文件夹，其相对图片、路径链接和路径 span 相对它解析，其代码块的 Run 也在其中运行（`cwd`、`~` 和相对路径相对窗格的文件夹解析）、关闭 Run（`run = false`）、绘制图标头（`icons = true`）并让头部保持显示（`head = "always"`）；参见 [    ](/notes/tern/elements/text/#md) |
+| `md` | `(text: string, opts: MdOpts?) -> Node` | `{k = "md", p = {text, cwd?, run?, icons?, head?}}`：Markdown；`opts` 设置文本的文件夹，其相对图片、路径链接和路径 span 相对它解析，其代码块的 Run 也在其中运行（`cwd`、`~` 和相对路径相对窗格的文件夹解析）、关闭 Run（`run = false`）、绘制图标头（`icons = true`）并让头部保持显示（`head = "always"`）；参见 [`md`](/notes/tern/elements/text/#md) |
 | `ansi` | `(text: string) -> Node` | `{k = "ansi", p = {text}}`：一个渲染 ANSI 转义序列的迷你终端 |
 
 `text`、`md`、`code` 和 `ansi` 是文本类 kind，`math`、`editor`、`input`、`shimmer` 和 `el` 也是（参见[元素](/notes/tern/elements/#every-kind)）：在 block 中，按后缀增长的 `text` prop 会作为追加发送。参见[Host API](/notes/tern/reference/api-host/#view-model)。
@@ -505,7 +505,7 @@ return {
 }
 ```
 
-所需的 [                      ](/notes/tern/elements/text/#shell) 由 host 计算并与 ANSI 共享：仅 Raw/Pseudo，五层，原始来源拆分/交叉链接，实际保留历史的重放，以及最新赋值代码旁的淡色变量注释。渲染的是 `row.annotations`；权威的 `watches` 数据集不是单独的一条。重新赋值/重放会把作用域变量的注释在赋值行之间移动；拆分的原始来源不加注释。类 Python 的 Pseudo 是默认；解析跟随编译单元的公告，绝不做开头的整段脚本预解析。未编译的源码保持原样。不活跃的代码以更低的不透明度保留其语法颜色，执行中的可视部分上有一个播放头。所有源码范围都是外层脚本的 UTF-16 偏移。原生控件发送 `action {id = shellId, act = "shell-viz", value = "view:pseudo"}`（或 `play`、`pause`、`step`、`reset`、`live`、`speed:2`、`seek:42`、`select:31`、`expand:31`）；然后更新偏好并重发 presentation。成功的命令没有标记；`×` 标记失败的可执行部分，包括成功管道/列表内部的失败。没有头部：一个 Raw/Pseudo 开关位于第一行代码上，重放只在显式的检查器中，没有事件计数器。`preview: {lines}` 在折叠时钳制 Expand 下的命令，`stream` 期间窗口跟随写入头，然后跟随播放头，外层作用域的头保持固定。普通代码的点击/拖动正常选择文本，没有 AST 动作或源码下划线。实际的 `executionSeq`/`executedAtNs` 身份尾随恰好 500ms，且不会因 patch 重启。`inspector` 揭示重放/边栏控件，`replayEpoch` 重新基准化显式 seek，`liveOrigin` 只为目睹了真实执行的挂载设置，绝不因历史加载而设置。
+所需的 [`ShellVizPresentation`](/notes/tern/elements/text/#shell) 由 host 计算并与 ANSI 共享：仅 Raw/Pseudo，五层，原始来源拆分/交叉链接，实际保留历史的重放，以及最新赋值代码旁的淡色变量注释。渲染的是 `row.annotations`；权威的 `watches` 数据集不是单独的一条。重新赋值/重放会把作用域变量的注释在赋值行之间移动；拆分的原始来源不加注释。类 Python 的 Pseudo 是默认；解析跟随编译单元的公告，绝不做开头的整段脚本预解析。未编译的源码保持原样。不活跃的代码以更低的不透明度保留其语法颜色，执行中的可视部分上有一个播放头。所有源码范围都是外层脚本的 UTF-16 偏移。原生控件发送 `action {id = shellId, act = "shell-viz", value = "view:pseudo"}`（或 `play`、`pause`、`step`、`reset`、`live`、`speed:2`、`seek:42`、`select:31`、`expand:31`）；然后更新偏好并重发 presentation。成功的命令没有标记；`×` 标记失败的可执行部分，包括成功管道/列表内部的失败。没有头部：一个 Raw/Pseudo 开关位于第一行代码上，重放只在显式的检查器中，没有事件计数器。`preview: {lines}` 在折叠时钳制 Expand 下的命令，`stream` 期间窗口跟随写入头，然后跟随播放头，外层作用域的头保持固定。普通代码的点击/拖动正常选择文本，没有 AST 动作或源码下划线。实际的 `executionSeq`/`executedAtNs` 身份尾随恰好 500ms，且不会因 patch 重启。`inspector` 揭示重放/边栏控件，`replayEpoch` 重新基准化显式 seek，`liveOrigin` 只为目睹了真实执行的挂载设置，绝不因历史加载而设置。
 
 ### `el`
 

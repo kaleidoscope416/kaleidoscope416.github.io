@@ -322,7 +322,7 @@ plugin's other grammars still load.
 
 Translation files are named `<locale>.toml` or `<locale>.json` (for example,
 `ja.toml` or `fr-CA.json`). The VM loads them into
-[           ](/notes/tern/reference/api-shared/#localization). `locales` is relative to the
+[`tern.i18n`](/notes/tern/reference/api-shared/#localization). `locales` is relative to the
 package root and defaults to `locales/` when it exists. `default_locale`
 is a language tag, used as a fallback for messages in `tern.i18n`.
 
@@ -352,7 +352,7 @@ files or a Lua VM to look them up.
 
 Each table declares one block type, kind `<plugin>.<id>`. The host entry
 must define it with
-[                   ](/notes/tern/reference/api-host/#ternblockdefine); the declaration is what
+[`tern.block.define`](/notes/tern/reference/api-host/#ternblockdefine); the declaration is what
 the palette, "Open with" menus and route decisions see on every replica.
 
 | Key | Type | Required | Default | Rule and meaning |
@@ -397,7 +397,7 @@ The plugin's entry must agree with the declarations; these fail the plugin
 
 Each table declares one command lens, id `plugin.<plugin>.<id>`, and the
 globs over command lines it claims. The host entry must define it with
-[                  ](/notes/tern/reference/api-host/#ternlensdefine).
+[`tern.lens.define`](/notes/tern/reference/api-host/#ternlensdefine).
 
 | Key | Type | Required | Default | Rule and meaning |
 | --- | --- | --- | --- | --- |

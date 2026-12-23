@@ -9,8 +9,8 @@ Four libraries speak TSP for you, in Rust, Python, Go and TypeScript. They
 live in the [`sdk/`](https://github.com/stencil-hq/tern/tree/main/sdk) folder
 of the stencil-hq/tern repository and agree byte for byte on the wire.
 
-Every SDK builds every kind with typed props: [        ](/notes/tern/elements/input/#button),
-[       ](/notes/tern/elements/data/#stats), selectable [       ](/notes/tern/elements/data/#table)s with
+Every SDK builds every kind with typed props: [`button`](/notes/tern/elements/input/#button),
+[`stats`](/notes/tern/elements/data/#stats), selectable [`table`](/notes/tern/elements/data/#table)s with
 text, badge, button and sparkline cells, `card` heads with controls, segmented
 `tabs`, and the `font` option of `open`. Read [Designing Views](/notes/tern/guides/design/)
 before you build an app with them: it says which to reach for, so your program

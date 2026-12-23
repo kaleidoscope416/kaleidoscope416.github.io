@@ -61,10 +61,10 @@ terminal on the pty's output, `←` terminal to program on its input):
 ```
 
 The hello reply comes before the DA1 answer, so the CLI knows to speak TSP.
-It opens a [       surface](/notes/tern/protocol/surfaces/), which sits at the cursor row among
+It opens a [`flow` surface](/notes/tern/protocol/surfaces/), which sits at the cursor row among
 its output, in the UI face (`font`), then adds the `main` region's root,
 whose parent is the surface id. The question is a `card` in an `el` `form`:
-labelled radios in a `row` and a primary [        ](/notes/tern/elements/input/#button).
+labelled radios in a `row` and a primary [`button`](/notes/tern/elements/input/#button).
 No stylesheet: the kinds draw Tern's look (the node is one line on the wire):
 
 ```json

@@ -77,7 +77,7 @@ dock         key legend (and a confirm strip while one is open)
    tiles, right under the head row and directly in `main`. A `stats` node has
    no box of its own; never put it in a card. A page with nothing to sum up
    skips it.
-3. **Tabs** for more than two panels: one [      ](/notes/tern/elements/lists/#tabs)
+3. **Tabs** for more than two panels: one [`tabs`](/notes/tern/elements/lists/#tabs)
    strip (the default underline variant) under the head and stats, a tab per
    view, labeled with the view's name and a muted count where it helps
    (`Steps 1,240`, `Alerts 2`). One view shows at a time, at full width, and
@@ -96,69 +96,69 @@ dock         key legend (and a confirm strip while one is open)
    frame around a table, a `stats` strip or another card.
 6. **The dock** holds what stays at the bottom: a confirm strip while one
    is open, and a key legend (a muted `text` with `key` spans) or a
-   [        ](/notes/tern/elements/chrome/#status) bar.
+   [`status`](/notes/tern/elements/chrome/#status) bar.
 
 ## What to reach for
 
 | You want | Use | Not |
 | --- | --- | --- |
 | The page's name and status | A head `row`: a `text` with the `title` token and muted meta; badges and global buttons at the right | A head card holding everything |
-| A few headline numbers | [       ](/notes/tern/elements/data/#stats) directly under the head row | Stats in a card; a row of `text` and badges |
-| Several panels | [      ](/notes/tern/elements/lists/#tabs) under the head, one view at a time | Every panel at once; a grid of cards |
-| An app's top-level sections, some holding a few sub-pages | [     ](/notes/tern/elements/lists/#nav) (pills in a toolbar, links under a page head); `tabs` when every section is one flat view | A row of `button`s that swap the view |
-| An app's commands grouped the way a Mac app's menu bar groups them (File, Edit, View) | [         ](/notes/tern/elements/lists/#menubar): `strip` in a head row or the dock, `pill` floating over an app with its mark | One `menu` button per group in a row; a toolbar of `button`s past five or six |
-| Rows that share columns; pick one | [       ](/notes/tern/elements/data/#table) with `selectable`, `selected`, full width on the page | A table in a card; `html.table` with a stylesheet |
+| A few headline numbers | [`stats`](/notes/tern/elements/data/#stats) directly under the head row | Stats in a card; a row of `text` and badges |
+| Several panels | [`tabs`](/notes/tern/elements/lists/#tabs) under the head, one view at a time | Every panel at once; a grid of cards |
+| An app's top-level sections, some holding a few sub-pages | [`nav`](/notes/tern/elements/lists/#nav) (pills in a toolbar, links under a page head); `tabs` when every section is one flat view | A row of `button`s that swap the view |
+| An app's commands grouped the way a Mac app's menu bar groups them (File, Edit, View) | [`menubar`](/notes/tern/elements/lists/#menubar): `strip` in a head row or the dock, `pill` floating over an app with its mark | One `menu` button per group in a row; a toolbar of `button`s past five or six |
+| Rows that share columns; pick one | [`table`](/notes/tern/elements/data/#table) with `selectable`, `selected`, full width on the page | A table in a card; `html.table` with a stylesheet |
 | Act on several rows at once (restart, delete, export) | `table` with `multi: true` and `bar` actions; `variant: "bar"` when checkboxes would crowd a dense, keyboard-driven table | An `el` checkbox in every row; a button on every row |
-| A long table or list, one page at a time | [       ](/notes/tern/elements/lists/#pager) under it: `range` in a table's foot, `pages` when people jump around, `more` for a feed that grows | Prev/Next `button`s and a "Page 3" `text` |
-| The selected row's facts and actions | A detail [      ](/notes/tern/elements/layout/#card) beside the table: a `kv`, the primary action in its head's `end` | A button on every row |
-| Two or three views at once the user sizes (a list and its detail, a query and its results) | [       ](/notes/tern/elements/layout/#split): `hairline` in one framed box, `tiles` for separate cards | A `row` of `card`s with fixed `basis`; `tabs` when one view at a time is enough |
-| One object among siblings, a confirm, an error | [      ](/notes/tern/elements/layout/#card) with `icon`, `head`, `meta`, `end` | A card around a table, stats or cards |
-| A handful of labeled facts | [    ](/notes/tern/elements/data/#kv) | An `el` `dl` grid |
-| A column of things to pick from (label, detail, value) | [      ](/notes/tern/elements/lists/#list) of `item`s | A table of one column |
-| A long list, log or chat in a fixed height | [        ](/notes/tern/elements/layout/#scroll) with `max.h`; `stick: "end"` for output that grows | `max.h` on a `col`, which cuts what runs past it |
-| An action | [        ](/notes/tern/elements/input/#button) | `html.button` with a stylesheet |
-| Two to five related actions or toggles (Undo/Redo, a view switch, an action and its menu, a pane's tool strip) | [         ](/notes/tern/elements/input/#buttons) around `button` nodes | Loose `button`s in a `row` |
-| More commands than a toolbar holds; a sort or view menu | [      ](/notes/tern/elements/lists/#menu): `default` for actions, `dense` for sort/filter groups, `detail` rows for a few weighty choices; `actions.menu` for right-click | A row of `button`s; a `picker` (that is for finding, not commands) |
+| A long table or list, one page at a time | [`pager`](/notes/tern/elements/lists/#pager) under it: `range` in a table's foot, `pages` when people jump around, `more` for a feed that grows | Prev/Next `button`s and a "Page 3" `text` |
+| The selected row's facts and actions | A detail [`card`](/notes/tern/elements/layout/#card) beside the table: a `kv`, the primary action in its head's `end` | A button on every row |
+| Two or three views at once the user sizes (a list and its detail, a query and its results) | [`split`](/notes/tern/elements/layout/#split): `hairline` in one framed box, `tiles` for separate cards | A `row` of `card`s with fixed `basis`; `tabs` when one view at a time is enough |
+| One object among siblings, a confirm, an error | [`card`](/notes/tern/elements/layout/#card) with `icon`, `head`, `meta`, `end` | A card around a table, stats or cards |
+| A handful of labeled facts | [`kv`](/notes/tern/elements/data/#kv) | An `el` `dl` grid |
+| A column of things to pick from (label, detail, value) | [`list`](/notes/tern/elements/lists/#list) of `item`s | A table of one column |
+| A long list, log or chat in a fixed height | [`scroll`](/notes/tern/elements/layout/#scroll) with `max.h`; `stick: "end"` for output that grows | `max.h` on a `col`, which cuts what runs past it |
+| An action | [`button`](/notes/tern/elements/input/#button) | `html.button` with a stylesheet |
+| Two to five related actions or toggles (Undo/Redo, a view switch, an action and its menu, a pane's tool strip) | [`buttons`](/notes/tern/elements/input/#buttons) around `button` nodes | Loose `button`s in a `row` |
+| More commands than a toolbar holds; a sort or view menu | [`menu`](/notes/tern/elements/lists/#menu): `default` for actions, `dense` for sort/filter groups, `detail` rows for a few weighty choices; `actions.menu` for right-click | A row of `button`s; a `picker` (that is for finding, not commands) |
 | An on/off toggle in a bar | `button` with `on` | A checkbox outside a form |
-| A setting that is on or off | [        ](/notes/tern/elements/input/#switch): `default` with `label` and `hint` in settings, `compact` in dense lists | An `el` checkbox; a `button` with `on` outside a bar |
+| A setting that is on or off | [`switch`](/notes/tern/elements/input/#switch): `default` with `label` and `hint` in settings, `compact` in dense lists | An `el` checkbox; a `button` with `on` outside a bar |
 | A filter or a view's mode | `tabs` with `variant: "segmented"` in the view's toolbar row | Radios drawn as segments; a second underline strip |
-| One value out of a set (a model, a region, a branch) | [        ](/notes/tern/elements/input/#select): `field` in forms, `quiet` in heads and bars, `search` past a dozen options | A `list` that opens on a button; a row of buttons; `el` radios for more than three choices |
-| A status word | [       ](/notes/tern/elements/data/#badge) with a `tone`, a table text cell's `dot`, or the word in its tone's span token | A color class of your own |
-| Who did it, who is on it, which model or repo | [        ](/notes/tern/elements/data/#avatar) beside the name; [         ](/notes/tern/elements/data/#avatars) for several people (reviewers, watchers), `max` 3–5 | Initials in a `badge`; a row of `image`s |
+| One value out of a set (a model, a region, a branch) | [`select`](/notes/tern/elements/input/#select): `field` in forms, `quiet` in heads and bars, `search` past a dozen options | A `list` that opens on a button; a row of buttons; `el` radios for more than three choices |
+| A status word | [`badge`](/notes/tern/elements/data/#badge) with a `tone`, a table text cell's `dot`, or the word in its tone's span token | A color class of your own |
+| Who did it, who is on it, which model or repo | [`avatar`](/notes/tern/elements/data/#avatar) beside the name; [`avatars`](/notes/tern/elements/data/#avatars) for several people (reviewers, watchers), `max` 3–5 | Initials in a `badge`; a row of `image`s |
 | A key hint | `keys` on a `button`; the page's other keys in a key legend in the `dock` | `[r] refresh` as text |
-| A trend | a table [spark cell](/notes/tern/elements/data/#table), or [       ](/notes/tern/elements/motion/#chart) `kind: "spark"` | `▁▂▃▅` glyphs |
+| A trend | a table [spark cell](/notes/tern/elements/data/#table), or [`chart`](/notes/tern/elements/motion/#chart) `kind: "spark"` | `▁▂▃▅` glyphs |
 | A value over time with its latest reading, or several series over the same time (p50/p95/p99) | `chart` `kind: "line"`; `values` series and `labels` for several | A `table` of numbers; a `spark` stretched tall; one chart per series stacked up |
-| A share of something | [       ](/notes/tern/elements/motion/#meter), a table meter cell, [          ](/notes/tern/elements/motion/#progress) | A text percentage alone |
+| A share of something | [`meter`](/notes/tern/elements/motion/#meter), a table meter cell, [`progress`](/notes/tern/elements/motion/#progress) | A text percentage alone |
 | How a whole splits into parts | `chart` `kind: "donut"` with a `caption` | A `meter` of many parts with a hand-made legend |
-| Work in progress | [         ](/notes/tern/elements/motion/#spinner) or [         ](/notes/tern/elements/motion/#shimmer) naming the work, [         ](/notes/tern/elements/motion/#elapsed) (outside tables) | "Loading…" |
-| A view whose data is on its way | [          ](/notes/tern/elements/motion/#skeleton) in the view's place, the shape of what will arrive (`rows` for a table, `card` for stat tiles), with the view's `key` | A bare spinner in an empty pane, "Loading…" |
-| A view, list or zone with nothing in it yet | [       ](/notes/tern/elements/layout/#empty) in the view's place: what is missing, why, and the one `button` that fixes it | An empty frame, a lone "No data" `text` |
-| A dialog or sheet | [         ](/notes/tern/elements/chrome/#overlay) with `foot` for its buttons | A card in `main` |
-| Details or settings for the selection beside the view | [         ](/notes/tern/elements/chrome/#sheets-and-drawers) with `side: "right"` (an inspector sheet), `foot` for Apply | A centered dialog over what it describes |
+| Work in progress | [`spinner`](/notes/tern/elements/motion/#spinner) or [`shimmer`](/notes/tern/elements/motion/#shimmer) naming the work, [`elapsed`](/notes/tern/elements/motion/#elapsed) (outside tables) | "Loading…" |
+| A view whose data is on its way | [`skeleton`](/notes/tern/elements/motion/#skeleton) in the view's place, the shape of what will arrive (`rows` for a table, `card` for stat tiles), with the view's `key` | A bare spinner in an empty pane, "Loading…" |
+| A view, list or zone with nothing in it yet | [`empty`](/notes/tern/elements/layout/#empty) in the view's place: what is missing, why, and the one `button` that fixes it | An empty frame, a lone "No data" `text` |
+| A dialog or sheet | [`overlay`](/notes/tern/elements/chrome/#overlay) with `foot` for its buttons | A card in `main` |
+| Details or settings for the selection beside the view | [`overlay`](/notes/tern/elements/chrome/#sheets-and-drawers) with `side: "right"` (an inspector sheet), `foot` for Apply | A centered dialog over what it describes |
 | Logs, a terminal or a preview that rises from the bottom | `overlay` with `side: "bottom"` (a drawer) | A second view replacing the page |
-| A fleeting confirmation | [       ](/notes/tern/elements/chrome/#toast) (`cx:toast` in a block) | A line that stays |
-| Facts along the bottom | [        ](/notes/tern/elements/chrome/#status) with `seg`s in `dock` | A `text` footer |
-| Prose, logs, code | [    ](/notes/tern/elements/text/#md), [      ](/notes/tern/elements/text/#ansi), [      ](/notes/tern/elements/text/#code) | `text` with hand-made wrapping |
-| An answer that names its sources | [      ](/notes/tern/elements/text/#text) spans with `cite`; `cite: "note"` with the sources list for long reads | Bare URLs; `[1]` typed into the text |
-| A conversation (an agent chat, a team thread, comments on a change) | [         ](/notes/tern/elements/work/#message) nodes in a `col`, `variant: "auto"` for agent chats, `"flat"` for people; `md` and `code` children as the body | A `card` per message; your own bubbles out of `el`s |
-| Files a message carries or a composer will send | [            ](/notes/tern/elements/data/#attachment): `chip` in messages, `tile` for images, `pill` in a composer tray | A `card` or `badge` per file; an `image` for a file that is not a picture |
-| A handful of pictures or panels the user flips through (screenshots, renders, alternatives) | [          ](/notes/tern/elements/data/#carousel) of `image` (or any) slides | A `col` of full-size images; `tabs` for pictures |
-| Offering the next things to ask an agent | [             ](/notes/tern/elements/work/#suggestions) under the last answer: chips for a few short prompts, `rows` with number keys when the program binds 1–9, `cards` when each needs a reason | A row of `button`s, a bulleted `md` list of prompts |
-| Ask the user one or more multiple-choice questions and wait | [           ](/notes/tern/elements/work/#questions) (`inline` for one quick question in the flow) | Numbered choices in `md` and a typed answer |
-| What an agent did, step by step, or its reasoning with sources | [       ](/notes/tern/elements/work/#trace): `rail` for a live log, `summary` once it settled, `card` for reasoning | A `checklist` (a plan, not a log); a column of `text` rows with emoji |
-| Ask before a risky step runs (delete, push, spend) | [      ](/notes/tern/elements/work/#tool) with `status: "ask"` and `confirm` | A `card` of Allow and Deny `button`s |
-| An exception or crash with its stack | [            ](/notes/tern/elements/work/#stacktrace): `frames` in a transcript, `split` when you have the source, `mono` for a compact copyable log | A `code` block of the raw trace; `ansi` with colored lines |
-| A shell command while it runs | [       ](/notes/tern/elements/text/#shell) with its shared presentation: a compact Raw/Pseudo toggle, source crosslinks and inspector replay; only the executing part stays bright | `code` with `lang: bash` and no sign of what ran; `ansi` of the output alone |
-| Mark a moment in a transcript or log (a checkpoint to restore, someone joined, context compacted) | [      ](/notes/tern/elements/layout/#rule) with `variant: "note"` or `"pin"`, a Restore button as its `end` child | A `card` per event; a bold `text` line |
-| A text field | [       ](/notes/tern/elements/input/#input), [        ](/notes/tern/elements/input/#editor) | — |
-| A search or filter box with its shortcut | [       ](/notes/tern/elements/input/#addons) with `icon: "search"`, `keys`, `clear` | A `row` of an icon, an `input` and a `button` |
+| A fleeting confirmation | [`toast`](/notes/tern/elements/chrome/#toast) (`cx:toast` in a block) | A line that stays |
+| Facts along the bottom | [`status`](/notes/tern/elements/chrome/#status) with `seg`s in `dock` | A `text` footer |
+| Prose, logs, code | [`md`](/notes/tern/elements/text/#md), [`ansi`](/notes/tern/elements/text/#ansi), [`code`](/notes/tern/elements/text/#code) | `text` with hand-made wrapping |
+| An answer that names its sources | [`text`](/notes/tern/elements/text/#text) spans with `cite`; `cite: "note"` with the sources list for long reads | Bare URLs; `[1]` typed into the text |
+| A conversation (an agent chat, a team thread, comments on a change) | [`message`](/notes/tern/elements/work/#message) nodes in a `col`, `variant: "auto"` for agent chats, `"flat"` for people; `md` and `code` children as the body | A `card` per message; your own bubbles out of `el`s |
+| Files a message carries or a composer will send | [`attachment`](/notes/tern/elements/data/#attachment): `chip` in messages, `tile` for images, `pill` in a composer tray | A `card` or `badge` per file; an `image` for a file that is not a picture |
+| A handful of pictures or panels the user flips through (screenshots, renders, alternatives) | [`carousel`](/notes/tern/elements/data/#carousel) of `image` (or any) slides | A `col` of full-size images; `tabs` for pictures |
+| Offering the next things to ask an agent | [`suggestions`](/notes/tern/elements/work/#suggestions) under the last answer: chips for a few short prompts, `rows` with number keys when the program binds 1–9, `cards` when each needs a reason | A row of `button`s, a bulleted `md` list of prompts |
+| Ask the user one or more multiple-choice questions and wait | [`questions`](/notes/tern/elements/work/#questions) (`inline` for one quick question in the flow) | Numbered choices in `md` and a typed answer |
+| What an agent did, step by step, or its reasoning with sources | [`trace`](/notes/tern/elements/work/#trace): `rail` for a live log, `summary` once it settled, `card` for reasoning | A `checklist` (a plan, not a log); a column of `text` rows with emoji |
+| Ask before a risky step runs (delete, push, spend) | [`tool`](/notes/tern/elements/work/#tool) with `status: "ask"` and `confirm` | A `card` of Allow and Deny `button`s |
+| An exception or crash with its stack | [`stacktrace`](/notes/tern/elements/work/#stacktrace): `frames` in a transcript, `split` when you have the source, `mono` for a compact copyable log | A `code` block of the raw trace; `ansi` with colored lines |
+| A shell command while it runs | [`shell`](/notes/tern/elements/text/#shell) with its shared presentation: a compact Raw/Pseudo toggle, source crosslinks and inspector replay; only the executing part stays bright | `code` with `lang: bash` and no sign of what ran; `ansi` of the output alone |
+| Mark a moment in a transcript or log (a checkpoint to restore, someone joined, context compacted) | [`rule`](/notes/tern/elements/layout/#rule) with `variant: "note"` or `"pin"`, a Restore button as its `end` child | A `card` per event; a bold `text` line |
+| A text field | [`input`](/notes/tern/elements/input/#input), [`editor`](/notes/tern/elements/input/#editor) | — |
+| A search or filter box with its shortcut | [`input`](/notes/tern/elements/input/#addons) with `icon: "search"`, `keys`, `clear` | A `row` of an icon, an `input` and a `button` |
 | A URL, a size, an amount with its unit | `input` with `prefix`/`suffix` or `stepper` + `unit` | Text beside the field; `+`/`-` buttons beside it |
 | A message box with its Send button | `input` (or `editor`) with `buttons`, one `primary` | A field and a separate button row |
 | A token or password | `input` with `secret` (and a `copy` button) | Drawing `•` yourself |
-| A verification or one-time code | [     ](/notes/tern/elements/input/#otp): your program takes the keys and sets `text` | An `input` with a placeholder like `______`; six `input`s |
-| A number the user sets by feel (opacity, a size, a temperature, a time window) | [        ](/notes/tern/elements/input/#slider), a `[lo, hi]` `value` for a range | An `input` the user types digits into; `+`/`−` buttons |
-| A day or a date range the user picks | [      ](/notes/tern/elements/input/#date) in a form; [          ](/notes/tern/elements/input/#calendar) when the month itself is the view | An `input` that parses `2026-10-30`; a `table` of days |
-| A form or settings: a control with its label, help and error | [       ](/notes/tern/elements/input/#field) around each control (`stacked` in a form, `row` for settings, `grid` in a dialog) | Your own label `text` over the control and a red `text` under it |
+| A verification or one-time code | [`otp`](/notes/tern/elements/input/#otp): your program takes the keys and sets `text` | An `input` with a placeholder like `______`; six `input`s |
+| A number the user sets by feel (opacity, a size, a temperature, a time window) | [`slider`](/notes/tern/elements/input/#slider), a `[lo, hi]` `value` for a range | An `input` the user types digits into; `+`/`−` buttons |
+| A day or a date range the user picks | [`date`](/notes/tern/elements/input/#date) in a form; [`calendar`](/notes/tern/elements/input/#calendar) when the month itself is the view | An `input` that parses `2026-10-30`; a `table` of days |
+| A form or settings: a control with its label, help and error | [`field`](/notes/tern/elements/input/#field) around each control (`stacked` in a form, `row` for settings, `grid` in a dialog) | Your own label `text` over the control and a red `text` under it |
 | A form of choices | an `el` `form` of labelled radios and checkboxes ([HTML Elements](/notes/tern/elements/el/#controls)), submitted by a `button` | — |
 
 ## Typography
@@ -180,7 +180,7 @@ tern.block.define("deploys", {
 })
 ```
 
-In a sans surface ([      ](/notes/tern/protocol/surfaces/#open-and-close)) text is
+In a sans surface ([`font`](/notes/tern/protocol/surfaces/#open-and-close)) text is
 13px Geist, identifiers included; only code and terminal output draw mono:
 
 - span tokens `mono`, `num`, `path` and `key` stay in Geist, `mono` and `num`
@@ -254,7 +254,7 @@ Two tiers, as in macOS:
 
 ## Buttons
 
-The [        ](/notes/tern/elements/input/#button) kind draws Tern's buttons:
+The [`button`](/notes/tern/elements/input/#button) kind draws Tern's buttons:
 
 | `variant` | For | On screen |
 | --- | --- | --- |
@@ -296,7 +296,7 @@ ui.row({
 
 ## Tables
 
-A [       ](/notes/tern/elements/data/#table) sizes its columns, hides the least
+A [`table`](/notes/tern/elements/data/#table) sizes its columns, hides the least
 important ones when narrow, mounts only the rows on screen, copies as text and
 reads as a table to assistive technology. With `selectable` its rows are the
 pickable rows of a native app:
@@ -342,14 +342,14 @@ pickable rows of a native app:
   where the rest is (an Enter that opens the whole thing).
 - There is no elapsed cell. Write a duration as text (`4m 12s`) and render
   again as it grows: the view diff patches only the cells that changed. The
-  [         ](/notes/tern/elements/motion/#elapsed) kind is for outside tables.
+  [`elapsed`](/notes/tern/elements/motion/#elapsed) kind is for outside tables.
 
 Never `html.table` for data: it has none of the above, and its rows can't
 look like Tern's without a stylesheet that fights every theme.
 
 ## Cards
 
-A [      ](/notes/tern/elements/layout/#card) is one object: the selected item's
+A [`card`](/notes/tern/elements/layout/#card) is one object: the selected item's
 detail, a confirm strip, an error, one entity among siblings (a provider on a
 usage page). Its head is the object's title bar:
 
@@ -862,7 +862,7 @@ end
 ```
 
 A program with facts to show along the bottom (a branch, a clock) uses a
-[        ](/notes/tern/elements/chrome/#status) bar instead, its key hints in a
+[`status`](/notes/tern/elements/chrome/#status) bar instead, its key hints in a
 segment.
 
 ### A confirm strip
@@ -932,7 +932,7 @@ The consequential kind, in TSX:
 ```
 
 Put the strip in the `dock`, above the key legend, so it stays in sight while
-the page scrolls. A modal [         ](/notes/tern/elements/chrome/#overlay) with the
+the page scrolls. A modal [`overlay`](/notes/tern/elements/chrome/#overlay) with the
 buttons in its `foot` is for decisions that need more than a sentence.
 
 <figure class="tn-figure">
@@ -947,8 +947,8 @@ Design each one; none is an afterthought.
 
 | State | Show | Not |
 | --- | --- | --- |
-| Loading | The page as it will be: a [          ](/notes/tern/elements/motion/#skeleton) shaped like the view where its data goes, or a `shimmer` or `spinner` naming the work ("Fetching services…") | A bare spinner in an empty pane, "Loading…" |
-| Empty | The table's `empty` line, or an [       ](/notes/tern/elements/layout/#empty) in the view's place: what is missing, why, and the one `button` that fixes it | An empty frame, a missing view |
+| Loading | The page as it will be: a [`skeleton`](/notes/tern/elements/motion/#skeleton) shaped like the view where its data goes, or a `shimmer` or `spinner` naming the work ("Fetching services…") | A bare spinner in an empty pane, "Loading…" |
+| Empty | The table's `empty` line, or an [`empty`](/notes/tern/elements/layout/#empty) in the view's place: what is missing, why, and the one `button` that fixes it | An empty frame, a missing view |
 | Error | A `card` with `tone: "error"` in place of the view: what failed in its head, the tool's own message in `code`, and a Retry `button` | A red line that scrolls away, a toast for a lasting failure |
 | Success | The change itself: the row's state turns, the count ticks. A `toast` only when the effect is out of sight | A dialog, a banner that stays |
 
@@ -1015,7 +1015,7 @@ Every action reachable by pointer is reachable by key, and the keys show.
 Tern shows the pointing hand on everything clickable in a view: buttons,
 selectable rows, tabs, list items, foldable heads, links, nodes with a
 `click` action, and `el` labels, checkboxes and radios. Disabled and busy
-controls show the arrow ([         ](/notes/tern/styles/#on-node-elements)).
+controls show the arrow ([`.sf-act`](/notes/tern/styles/#on-node-elements)).
 Never set `cursor` yourself: a row with `cursor: pointer` beside a button
 without it is the inconsistency the kinds avoid.
 

@@ -30,7 +30,7 @@ the script's 20-second timeout.
 | `canvas draw <x,y> <x,y> …` | Presses at the first point and drags through the rest with the current tool. |
 | `canvas rect <x> <y> <w> <h>` | Draws a rectangle (the rectangle tool, then a drag). |
 | `canvas text <x> <y> "<text>"` | Clicks with the text tool and types the text. |
-| `canvas key <chord>` | Runs a canvas chord by its id (`undo`, `group`, `copy`, `zoom_to_fit`; see [          ](/notes/tern/reference/actions/#canvas-blocks-canvas)) or presses a key the canvas takes itself: `escape`, `delete`, `enter`, `space`, `tab`, `left`, `right`, `up`, `down`. |
+| `canvas key <chord>` | Runs a canvas chord by its id (`undo`, `group`, `copy`, `zoom_to_fit`; see [`canvas.*`](/notes/tern/reference/actions/#canvas-blocks-canvas)) or presses a key the canvas takes itself: `escape`, `delete`, `enter`, `space`, `tab`, `left`, `right`, `up`, `down`. |
 | `canvas select-all` | Selects every shape. |
 | `canvas look clean\|mono\|sketch` | Sets the canvas's look. |
 

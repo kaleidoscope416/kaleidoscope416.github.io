@@ -148,7 +148,7 @@ tern.ui.card({ tern.ui.span("Build", "strong"), tern.ui.span(" "), tern.ui.span(
 ```
 
 A panel with an icon, meta and controls in its head (`end` names a child by
-id; see [      ](/notes/tern/elements/layout/#card)):
+id; see [`card`](/notes/tern/elements/layout/#card)):
 
 ```lua
 tern.ui.card("Services", {
@@ -188,7 +188,7 @@ type ButtonProps = {
 A button. Output `{k = "button", p = {text, …props}}`. A wrong prop raises
 with its path (`tern.ui.button: props.variant: expected one of default,
 primary, quiet, danger, got "big"`). See
-[        ](/notes/tern/elements/input/#button).
+[`button`](/notes/tern/elements/input/#button).
 
 ```lua
 tern.ui.button("Deploy", { variant = "primary", keys = { "cmd", "enter" }, actions = { click = "deploy" } })
@@ -217,7 +217,7 @@ type StatItem = { label: Spans, value: Spans, sub: Spans?, tone: string?, title:
 
 A flat strip of stat tiles, for directly under a page's head row (never in a
 card). Output `{k = "stats", p = {items}}`. See
-[       ](/notes/tern/elements/data/#stats).
+[`stats`](/notes/tern/elements/data/#stats).
 
 ```lua
 tern.ui.stats({
@@ -321,7 +321,7 @@ type SparkCell = { spark: { values: { number }, tone: string?, min: number?, max
 A row is a list of cells, or a `TableRow` with its own `id` (what a
 selectable table needs). Either way `cells[j]` is the cell of `cols[j]`;
 extra cells are ignored, missing ones are empty. Cell tables are passed
-through as written; see [       ](/notes/tern/elements/data/#table) for what each
+through as written; see [`table`](/notes/tern/elements/data/#table) for what each
 draws and the events selectable rows, button cells and row menus send.
 
 | Column field | Default | Meaning |
@@ -466,7 +466,7 @@ tern.ui.list({
 | --- | --- | --- |
 | `code` | `(text: string, lang: string?, start: number?) -> Node` | `{k = "code", p = {text, lang?, start?, numbers?}}`: highlighted code in `lang` (a file extension or language name); with `start`, line numbers show from it |
 | `diff` | `(text: string, path: string?) -> Node` | `{k = "diff", p = {text, path?}}`: a unified diff, `path` picking the grammar |
-| `md` | `(text: string, opts: MdOpts?) -> Node` | `{k = "md", p = {text, cwd?, run?, icons?, head?}}`: Markdown; `opts` set the text's folder, which its relative images, path links and path spans resolve against and its code blocks' Run runs in (`cwd`, `~` and relative paths resolved against the pane's folder), turn Run off (`run = false`), draw icon heads (`icons = true`) and keep heads shown (`head = "always"`); see [    ](/notes/tern/elements/text/#md) |
+| `md` | `(text: string, opts: MdOpts?) -> Node` | `{k = "md", p = {text, cwd?, run?, icons?, head?}}`: Markdown; `opts` set the text's folder, which its relative images, path links and path spans resolve against and its code blocks' Run runs in (`cwd`, `~` and relative paths resolved against the pane's folder), turn Run off (`run = false`), draw icon heads (`icons = true`) and keep heads shown (`head = "always"`); see [`md`](/notes/tern/elements/text/#md) |
 | `ansi` | `(text: string) -> Node` | `{k = "ansi", p = {text}}`: a mini terminal rendering ANSI escape sequences |
 
 `text`, `md`, `code` and `ansi` are text kinds, as are `math`, `editor`,
@@ -558,7 +558,7 @@ return {
 }
 ```
 
-The required [                      ](/notes/tern/elements/text/#shell) is computed by
+The required [`ShellVizPresentation`](/notes/tern/elements/text/#shell) is computed by
 the host and shared with ANSI: Raw/Pseudo only, five layers, original-source split/crosslinks,
 actual retained-history replay and faint variable annotations beside their latest
 setter code. `row.annotations` is rendered; the canonical `watches` dataset is not

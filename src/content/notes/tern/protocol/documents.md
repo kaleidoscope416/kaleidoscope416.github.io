@@ -98,7 +98,7 @@ A transcript in `main` may opt into Tern's chat behaviours the same way. Set
 
 Boolean `interrupted` on a reply says it stopped short, such as when the user
 interrupted it: it answers nothing, so the work fold leaves the work before it
-open (see [      ](/notes/tern/elements/work/#tool)).
+open (see [`tool`](/notes/tern/elements/work/#tool)).
 
 Boolean `live` on a thought says it still streams. A live thought joins no
 chain until `live` goes, and *Fold thinking* off leaves its head (a spinner and
@@ -106,7 +106,7 @@ a timer, say) in place. A live thought sent `collapsed` stays folded with
 *Fold thinking* off: hiding thoughts while they stream is the program's choice.
 
 With Tern's *Fold work* switch on (it is on by default), the work fold groups `tool` nodes
-and thought-only replies (see [      ](/notes/tern/elements/work/#tool)). Tern adds
+and thought-only replies (see [`tool`](/notes/tern/elements/work/#tool)). Tern adds
 `data-chat-part` (and `data-live` on a live thought) to the element, so your
 sheets can style the parts.
 
@@ -140,7 +140,7 @@ Tern doesn't check the order of `s`; it echoes it in `ack` and `error`.
 | `del` | `["del", id]` | Remove a subtree. Focus inside it goes with it. |
 | `settle` | `["settle", id]` | A hint that the subtree is unlikely to change soon. Tern may flatten it and free its view state. Any later op on it, at any depth, brings it back. `settle` restricts no op, but under its [retention budget](/notes/tern/protocol/operations/#retention) Tern drops the oldest children of `main` while they are settled, with a `gone` event. |
 | `focus` | `["focus", id\|null]` | The `editor` or `input` that owns the caret and IME, or none ([Input and Events](/notes/tern/protocol/input/#keys)). A node the focus moves to inside a scroll container of `dock` or `layer` scrolls into view, as `reveal` to `nearest`. Each op that leaves no field focused (`null`, or a node of another kind), even an unchanged focus, ends the user's typing in the pane: a touch keyboard goes down ([Ending typing on a touch screen](/notes/tern/protocol/input/#ending-typing-on-a-touch-screen)). |
-| `reveal` | `["reveal", id, "start"\|"end"\|"nearest"]` | Scroll a node into view (a selected list item, a search hit). A `list` the node sits in scrolls to it. A node in `main` scrolls the pane (a screen surface's own `main`), the work fold first showing the step it sits in ([      ](/notes/tern/elements/work/#tool)); one in `dock` or `layer` scrolls only the containers it sits in. `start` honors the scroller's `scroll-padding`; any other position reads as `nearest`. Only the latest `reveal` applies. |
+| `reveal` | `["reveal", id, "start"\|"end"\|"nearest"]` | Scroll a node into view (a selected list item, a search hit). A `list` the node sits in scrolls to it. A node in `main` scrolls the pane (a screen surface's own `main`), the work fold first showing the step it sits in ([`tool`](/notes/tern/elements/work/#tool)); one in `dock` or `layer` scrolls only the containers it sits in. `start` honors the scroller's `scroll-padding`; any other position reads as `nearest`. Only the latest `reveal` applies. |
 | `scroll` | `["scroll", id, "line-up"\|"line-down"\|"page-up"\|"page-down"\|"start"\|"end"]` | Keyboard scrolling you forward (PgUp, PgDn and End reach the program): moves the nearest scroll container at or above the node (an `ansi` block with `max.h`, a `list`, a picker pane, a screen surface's `main`) by a line, a viewport less a line, or to an end. Scrolling a following `ansi` away from its tail stops the follow; `end` resumes it. An inline surface's `main` scrolls with the pane and ignores it. Feature `scroll`. |
 | `suspend`, `resume` | `["suspend"]`, `["resume"]` | Hand the pane back to the grid and take it again ([Surfaces](/notes/tern/protocol/surfaces/#open-and-close)). |
 

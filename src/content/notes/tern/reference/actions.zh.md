@@ -6,7 +6,7 @@ translationOf: "tern/reference/actions"
 published: true
 ---
 
-窗口插件可以传给 [               ](/notes/tern/reference/api-window/#ternoverride)、[            ](/notes/tern/reference/api-window/#window-cx) 和 [           ](/notes/tern/reference/api-window/#ternbind) 的所有名称。命令（command）是命令面板中的行；动作（action）是键位映射所能运行的更广的一组名称，其中包含全部命令。
+窗口插件可以传给 [`tern.override`](/notes/tern/reference/api-window/#ternoverride)、[`cx:command`](/notes/tern/reference/api-window/#window-cx) 和 [`tern.bind`](/notes/tern/reference/api-window/#ternbind) 的所有名称。命令（command）是命令面板中的行；动作（action）是键位映射所能运行的更广的一组名称，其中包含全部命令。
 
 ## 名称一览
 
@@ -923,7 +923,7 @@ tern.bind("ctrl+a>%", "split_right")
 
 ## 插件动作
 
-插件 `hello` 中 id 为 `say_hi` 的窗口插件 [              ](/notes/tern/reference/api-window/#terncommand) 会成为动作 `plugin.hello.say_hi`。命令面板以它的 `title` 显示它，归入它的 `group`（默认：插件名）。该动作名称可由任意插件用 `tern.bind` 绑定，也可在 `settings.json` 的 `keybinds` 中绑定，并可由状态栏分段的 `command` 指定。它不是内置命令，因此 `tern.override` 和 `cx:command` 会拒绝它。
+插件 `hello` 中 id 为 `say_hi` 的窗口插件 [`tern.command`](/notes/tern/reference/api-window/#terncommand) 会成为动作 `plugin.hello.say_hi`。命令面板以它的 `title` 显示它，归入它的 `group`（默认：插件名）。该动作名称可由任意插件用 `tern.bind` 绑定，也可在 `settings.json` 的 `keybinds` 中绑定，并可由状态栏分段的 `command` 指定。它不是内置命令，因此 `tern.override` 和 `cx:command` 会拒绝它。
 
 传给 `tern.bind` 的函数会获得动作名 `plugin.<plugin>.bind.<n>`，`n` 从 0 起为该插件的函数绑定计数。这就是命令 id 不允许叫 `bind` 的原因。
 

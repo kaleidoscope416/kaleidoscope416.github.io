@@ -96,7 +96,7 @@ widget_action, message, unload, locale)`。
 
 ### `locale`
 
-在 host 更改其活动语言标签时触发，不在启动时触发。`ev.locale` 是新标签，`ev.prev` 是之前的标签，`ev.dir` 是新的阅读方向（`"ltr"` 或 `"rtl"`）。处理器内部对 [           ](/notes/tern/reference/api-shared/#localization) 的调用已在使用新语言。投递完该事件后，host 会重渲染该插件的小部件和打开的 block。
+在 host 更改其活动语言标签时触发，不在启动时触发。`ev.locale` 是新标签，`ev.prev` 是之前的标签，`ev.dir` 是新的阅读方向（`"ltr"` 或 `"rtl"`）。处理器内部对 [`tern.i18n`](/notes/tern/reference/api-shared/#localization) 的调用已在使用新语言。投递完该事件后，host 会重渲染该插件的小部件和打开的 block。
 
 ### 投递与顺序
 
@@ -370,7 +370,7 @@ end)
 
 ### `widget_action`
 
-点击本插件某个小部件卡片某行上的按钮，或某行的滑块被放手时的值（[                    ](/notes/tern/reference/api-window/#widget-cards)），发生在任一半边。它到达提供该小部件的那一半边：提供该小部件时是点击窗口中的 window 半边，否则是卡片所显示视图所属 host 上的 host 半边（提供该小部件时是焦点面板的 host，否则是第一个提供它的 host）。只有该插件的处理器运行，按注册顺序。在 window 半边，第一个真值返回取得该点击，都没有时窗口弹出 `Nothing handles “<act>” here`。在 host 半边，每个处理器都运行；它的 `cx` 效果发往点击的窗口，host 知道时会用 `ev.window` 点名那个窗口的键。
+点击本插件某个小部件卡片某行上的按钮，或某行的滑块被放手时的值（[`tern.chrome.widget`](/notes/tern/reference/api-window/#widget-cards)），发生在任一半边。它到达提供该小部件的那一半边：提供该小部件时是点击窗口中的 window 半边，否则是卡片所显示视图所属 host 上的 host 半边（提供该小部件时是焦点面板的 host，否则是第一个提供它的 host）。只有该插件的处理器运行，按注册顺序。在 window 半边，第一个真值返回取得该点击，都没有时窗口弹出 `Nothing handles “<act>” here`。在 host 半边，每个处理器都运行；它的 `cx` 效果发往点击的窗口，host 知道时会用 `ev.window` 点名那个窗口的键。
 
 | 字段 | 含义 |
 | --- | --- |
@@ -384,7 +384,7 @@ end)
 
 ### `annotation`
 
-阅读器在本窗口中对本插件的某条笔记（[                     ](/notes/tern/reference/api-window/#annotations)）做了动作：在它的文本上一次未选中任何东西的普通点击，或在其徽标上，或指针进入或离开它。只有该插件的处理器运行，按注册顺序；第一个真值返回会停止其余的。
+阅读器在本窗口中对本插件的某条笔记（[`cx.session:annotate`](/notes/tern/reference/api-window/#annotations)）做了动作：在它的文本上一次未选中任何东西的普通点击，或在其徽标上，或指针进入或离开它。只有该插件的处理器运行，按注册顺序；第一个真值返回会停止其余的。
 
 | 字段 | 含义 |
 | --- | --- |
@@ -394,7 +394,7 @@ end)
 
 ### `notification_action`
 
-点击本插件的某条系统通知（[           ](/notes/tern/reference/api-window/#system-notifications)），发生在发布它的窗口。此时 Tern 已经回到前台，如果该通知的 `pane` 仍开着就在那个面板上。只有该插件的处理器运行，按注册顺序。
+点击本插件的某条系统通知（[`cx:notify`](/notes/tern/reference/api-window/#system-notifications)），发生在发布它的窗口。此时 Tern 已经回到前台，如果该通知的 `pane` 仍开着就在那个面板上。只有该插件的处理器运行，按注册顺序。
 
 | 字段 | 含义 |
 | --- | --- |

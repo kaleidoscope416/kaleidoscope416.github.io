@@ -42,7 +42,7 @@ Tern Surface 协议（TSP）让终端面板里的程序把自己的 UI 描述成
 → ESC _ tsp;x;{"id":"pick","keep":true} ESC \
 ```
 
-hello 应答先于 DA1 应答到达，于是 CLI 知道该说 TSP。它打开一个 [       surface](/notes/tern/protocol/surfaces/)，后者停在自己输出之间的光标行上，使用 UI 字形（`font`），然后添加 `main` 区域的根节点，其父节点就是 surface 的 id。问题是一个 `el` `form` 中的 `card`：一个 `row` 里带标签的单选钮，以及一个主 [        ](/notes/tern/elements/input/#button)。没有样式表：这些 kind 自带 Tern 的外观（该节点在传输线上只有一行）：
+hello 应答先于 DA1 应答到达，于是 CLI 知道该说 TSP。它打开一个 [`flow` surface](/notes/tern/protocol/surfaces/)，后者停在自己输出之间的光标行上，使用 UI 字形（`font`），然后添加 `main` 区域的根节点，其父节点就是 surface 的 id。问题是一个 `el` `form` 中的 `card`：一个 `row` 里带标签的单选钮，以及一个主 [`button`](/notes/tern/elements/input/#button)。没有样式表：这些 kind 自带 Tern 的外观（该节点在传输线上只有一行）：
 
 ```json
 {"id":"main","k":"col","c":[

@@ -451,7 +451,7 @@ cascade decides which wins.
 | `object-position` | `<position>` | `50% 50%` | no | yes |
 | `image-rendering` | `auto` `smooth` `high-quality` `pixelated` `crisp-edges` | `auto` | yes | no |
 
-`object-fit` sizes the pixels of an [        node](/notes/tern/elements/data/#image) in its box; `object-position` aligns
+`object-fit` sizes the pixels of an [`image` node](/notes/tern/elements/data/#image) in its box; `object-position` aligns
 the fitted image within that box. Tern's sheet makes `contain` the image default.
 `image-rendering: pixelated` and `crisp-edges` scale images, `url()` backgrounds included, with the nearest
 pixel (hard pixel-art edges); the other values scale smoothly.

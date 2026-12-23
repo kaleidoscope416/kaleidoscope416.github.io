@@ -162,7 +162,7 @@ See [Packages and Manifests](/notes/tern/concepts/packages/#settings).
 - Keep secrets out of `tern.kv` and the data folder, which are plain files:
   store them with `tern.secrets` (window halves), which keeps each plugin's
   secrets in the system keychain under accounts of its own. See
-  [              ](/notes/tern/reference/api-window/#ternsecrets).
+  [`tern.secrets`](/notes/tern/reference/api-window/#ternsecrets).
 - Say in your README which programs the plugin runs, which servers it
   contacts and which files it writes, so users can review it quickly.
 

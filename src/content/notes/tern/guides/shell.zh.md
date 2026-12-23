@@ -82,7 +82,7 @@ fi
 
 ### 询问终端
 
-要确切知道，就用表面协议的 [       ](/notes/tern/protocol/handshake/) 直接问终端：Tern 在回复每个终端都会回应的 `ESC [ c` 之前以 `"term":"tern"` 回答它，因此不是 Tern 的终端也只需付出那一次回复的代价。对 POSIX shell：
+要确切知道，就用表面协议的 [`hello`](/notes/tern/protocol/handshake/) 直接问终端：Tern 在回复每个终端都会回应的 `ESC [ c` 之前以 `"term":"tern"` 回答它，因此不是 Tern 的终端也只需付出那一次回复的代价。对 POSIX shell：
 
 ```sh
 in_tern() {

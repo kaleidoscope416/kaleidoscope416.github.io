@@ -34,7 +34,7 @@ through a bound chord, clicked as a status segment, or named in the user's
 | `id` | yes | ASCII letters, digits, `_` and `-`; not `bind`. The action name is `plugin.<plugin>.<id>`. |
 | `title` | yes | The label in the palette and Settings › Keyboard. |
 | `description` | no | A hint under the command in Settings › Keyboard. |
-| `icon` | no | A Tern icon name (`file`, `terminal`, `sparkle`, `branch`, …), or one of the package's own ([         ](/notes/tern/reference/manifest/#icons)), which wins. Absent or unknown: `puzzle`. |
+| `icon` | no | A Tern icon name (`file`, `terminal`, `sparkle`, `branch`, …), or one of the package's own ([`[icons]`](/notes/tern/reference/manifest/#icons)), which wins. Absent or unknown: `puzzle`. |
 | `group` | no | The group in the palette and Settings › Keyboard. Default: the localized manifest `name`. |
 | `keys` | no | Default chords, added to the plugin bind layer exactly as `tern.bind` adds them. |
 | `available` | no | `fn(cx) -> boolean`: whether the row shows now. |

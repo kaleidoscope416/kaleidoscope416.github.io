@@ -2,10 +2,10 @@
 import { render } from 'astro:content';
 import NoteLayout from '@/layouts/NoteLayout.astro';
 import { getNoteBilingualTitle, getNotes, getNoteTranslations } from '@/lib/notes';
-import TernDocsSidebar from '@/components/TernDocsSidebar.astro';
+import NoteDocsSidebar from '@/components/NoteDocsSidebar.astro';
 
 export async function getStaticPaths() {
-  const notes = await getNotes({ includeTernSubdocs: true });
+  const notes = await getNotes({ includeSubdocs: true });
   const translations = await getNoteTranslations();
   return notes.map((note, i) => ({
     params: { slug: note.id },
@@ -21,7 +21,9 @@ export async function getStaticPaths() {
 
 const { note, pair, bilingualTitle, prev, next } = Astro.props;
 const ogImage = /[^\x00-\x7F]/.test(note.data.title) ? '/og/index.png' : `/og/${note.id}.png`;
-const isTernDoc = note.id === 'tern' || note.id.startsWith('tern/');
+const docRoot = ['tern', 'omp'].find(
+  (root) => note.id === root || note.id.startsWith(`${root}/`),
+);
 
 const hasPair = Boolean(pair?.zh && pair?.en);
 const renderedMain = hasPair ? null : await render(note);
@@ -40,7 +42,7 @@ const renderedEn = hasPair && pair?.en ? await render(pair.en) : null;
   {prev}
   {next}
 >
-  {isTernDoc && <TernDocsSidebar slot='sidebar' currentId={note.id} />}
+  {docRoot && <NoteDocsSidebar slot='sidebar' currentId={note.id} />}
   {hasPair && renderedZh && renderedEn ? (
     <>
       <div data-lang-only="zh">

@@ -52,11 +52,11 @@ composer 里一次普通的 Return 会把视图带回活端，如同聊天那样
 | `"welcome"` | `main` 的一个 `card` | 空转录打开时的内容。当 `main` 只装着它、间距器、toast、无角色的 `text` 和通知时，悬浮聊天样式的 composer 就座在卡片之上。 |
 | `"notice"` | `main` 的一个 block | 一条通知，不是一个回合：它保住空转录的 composer 座位。 |
 
-回复上的布尔值 `interrupted` 表示它中途停止了，例如被用户打断：它什么也没回答，所以工作折叠会保持它之前的工作展开（见 [      ](/notes/tern/elements/work/#tool)）。
+回复上的布尔值 `interrupted` 表示它中途停止了，例如被用户打断：它什么也没回答，所以工作折叠会保持它之前的工作展开（见 [`tool`](/notes/tern/elements/work/#tool)）。
 
 思考上的布尔值 `live` 表示它仍在流入。活的思考不加入任何链条，直到 `live` 消失，且*折叠思考*关闭时它的头（一个 spinner 和一个计时器之类）留在原地。收到 `collapsed` 的活的思考在*折叠思考*关闭时保持折叠：在思考流入时隐藏它们是程序的选择。
 
-在 Tern 的*折叠工作*开关开启时（默认开启），工作折叠把 `tool` 节点和只有思考的回复分组（见 [      ](/notes/tern/elements/work/#tool)）。Tern 在元素上添加 `data-chat-part`（活的思考上还有 `data-live`），所以你的样式表可以给这些部件设样式。
+在 Tern 的*折叠工作*开关开启时（默认开启），工作折叠把 `tool` 节点和只有思考的回复分组（见 [`tool`](/notes/tern/elements/work/#tool)）。Tern 在元素上添加 `data-chat-part`（活的思考上还有 `data-live`），所以你的样式表可以给这些部件设样式。
 
 用户选择的聊天样式会为以 `chat: true` 打开的 surface 绘制（[Surfaces](/notes/tern/protocol/surfaces/)）。没有它这些部件也能工作；它们只是保持你的 kind 和样式表给它们的外观。
 
@@ -78,7 +78,7 @@ omp 的角色词汇表（`omp.user`、`omp.assistant`、`omp.thinking…`、`omp
 | `del` | `["del", id]` | 移除一个子树。其中的焦点随之消失。 |
 | `settle` | `["settle", id]` | 一个提示：该子树短期内不太会变。Tern 可以把它摊平并释放其视图状态。此后任何深度上对它的任何 op 都会把它唤回。`settle` 不限制任何 op，但在其[保留预算](/notes/tern/protocol/operations/#retention)之下，Tern 在 `main` 的子节点处于已稳定状态时丢弃最老的。 |
 | `focus` | `["focus", id\|null]` | 拥有插入符和 IME 的 `editor` 或 `input`，或无（[Input and Events](/notes/tern/protocol/input/#keys)）。焦点移进 `dock` 或 `layer` 的滚动容器内某个节点时，该节点滚入视野，如 `reveal` 到 `nearest`。每一个不留下被聚焦字段的 op（`null`，或另一个 kind 的节点），即使焦点未变，都会结束用户在面板里的输入：触摸键盘落下（[在触摸屏上结束输入](/notes/tern/protocol/input/#ending-typing-on-a-touch-screen)）。 |
-| `reveal` | `["reveal", id, "start"\|"end"\|"nearest"]` | 把一个节点滚入视野（选中的列表项、一个搜索命中）。节点所在的 `list` 滚到它。`main` 中的节点滚动面板（screen surface 自己的 `main`），工作折叠先露出它所在的步骤（[      ](/notes/tern/elements/work/#tool)）；`dock` 或 `layer` 中的只滚动它所在的那些容器。`start` 遵循滚动器的 `scroll-padding`；任何其他位置都按 `nearest` 读。只有最新的 `reveal` 生效。 |
+| `reveal` | `["reveal", id, "start"\|"end"\|"nearest"]` | 把一个节点滚入视野（选中的列表项、一个搜索命中）。节点所在的 `list` 滚到它。`main` 中的节点滚动面板（screen surface 自己的 `main`），工作折叠先露出它所在的步骤（[`tool`](/notes/tern/elements/work/#tool)）；`dock` 或 `layer` 中的只滚动它所在的那些容器。`start` 遵循滚动器的 `scroll-padding`；任何其他位置都按 `nearest` 读。只有最新的 `reveal` 生效。 |
 | `scroll` | `["scroll", id, "line-up"\|"line-down"\|"page-up"\|"page-down"\|"start"\|"end"]` | 你转发来的键盘滚动（PgUp、PgDn 和 End 会到程序那里）：把该节点之上或其本身的最近滚动容器（带 `max.h` 的 `ansi` 块、一个 `list`、一个 picker 面板、screen surface 的 `main`）滚动一行、少一行的视口或滚到某端。把一个跟随尾部的 `ansi` 滚离其尾部会停止跟随；`end` 恢复它。inline surface 的 `main` 随面板滚动并忽略它。特性 `scroll`。 |
 | `suspend`、`resume` | `["suspend"]`、`["resume"]` | 把面板交还给网格并重新接管（[Surfaces](/notes/tern/protocol/surfaces/#open-and-close)）。 |
 

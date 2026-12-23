@@ -123,7 +123,7 @@ settings.
 | Running lens captures | Finish on the old worker, under the old code; the old worker exits when its last capture finishes. New commands go to the new worker. |
 | Finished lens captures | Their Lua state goes with the old VM; the next event from such a block rebuilds it on the new worker ([below](#lens-rehydration)). |
 | Hooks, the `spawn` filter, timers, pending process and fetch callbacks | End with the old VM; the new entry registers its own. |
-| Running `tern.process.run` and `tern.process.spawn` children | Run on, `timeout_ms` included. One that ends after the old VM is gone reaches the new VM as a [               event](/notes/tern/reference/events/#unload-and-process_exit) instead of its callback. |
+| Running `tern.process.run` and `tern.process.spawn` children | Run on, `timeout_ms` included. One that ends after the old VM is gone reaches the new VM as a [`process_exit` event](/notes/tern/reference/events/#unload-and-process_exit) instead of its callback. |
 | Hooks paused by a tripped budget | Run again at once: the VM is new. |
 | `tern.kv`, files in the data folder | Unchanged. |
 

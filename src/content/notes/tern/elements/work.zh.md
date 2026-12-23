@@ -921,7 +921,7 @@ ui.node("col", { gap = "md" }, {
 
 **连续。** `continued = true` 表示该消息与上一条同作者：它去掉头部和头像（列保留，所以连续的行对齐），距上一条 2px，且在 `bubble` 中收紧它自己那一侧气泡的圆角。在 `flat` 中，连续的行在悬停时在头像空槽中显示它的 `time`。
 
-**头像。** `avatar` 指定节点子节点之一（一个 [        ](/notes/tern/elements/data/#avatar)
+**头像。** `avatar` 指定节点子节点之一（一个 [`avatar`](/notes/tern/elements/data/#avatar)
 节点，或一个 `icon` 或 `image`）；它画在头像槽里，尺寸由变体决定（`auto` 中 20px，`bubble` 中 28px，`flat` 中 32px），并且不属于正文。`auto` 中头像槽位于名字旁；`bubble` 和 `flat` 中它位于左列之首。`auto` 和 `bubble` 中结束侧的消息隐藏它。
 
 **回应。** `reactions` 在正文下列出徽片：`text`（一个 emoji 或字符，也是该回应的身份）、`count`（多少人回应，包括本地用户）和 `on`（本地用户是其中之一）。点击立即翻转该徽片，把用户计入或移出，并发送 `change { value = text, on }`；翻转按节点的 `key` 和徽片的文字记忆，所以在新 id 下重建也能存续，直到你的下一帧改变该回应的 `on`——那时它再次优先。把事件镜像回 `on` 和 `count`。
@@ -1422,7 +1422,7 @@ set here"；没有命中结果的搜索显示"No settings match …"。
 
 **更新。** 文档只在结构变化时重建（page、query、sections、行 id、控件类型和选项、sections 子节点放在它之后；page 或 query 变化还滚回顶部并重播入场动效）。否则各行就地修补，所以开关滑动而非重绘。
 
-**子节点：** 按它们的 `slot` 属性放置。`slot = "section:<id>"` 把子节点放进分区 `<id>` 之后的 `.pf-preview`（该分区所设内容的一个预览；该分区未显示时不绘制）。`slot = "editor"` 把它放进 `.pf-editor`，页面上方的一张玻璃卡片（适合没有原生控件的编辑器）。`slot = "search"` 把一个 [       ](/notes/tern/elements/input/#input) 放进导航的搜索字段（`.pf-field`）中，取代绘制出的 query：一个与任何 input 一样的 input，所以点击会放置光标，Tern 在其中原生选择文字并以 `edit` 事件发送它的编辑（配合 `edit` 特性），而按键仍然到达你的 `key` 处理器。保持 `query` 与它的文字同步。任何其他子节点，或别的 `slot` 值，排在 sections 之后的 `.pf-extra` 中。没有 `slot` 时，`picker`（一个大选项的子菜单）也进入 `.pf-editor`，而 omp 的角色 `omp.prefs.preview.status`、`omp.prefs.editor` 和 `omp.prefs.search` 分别指 `section:status-line`、`editor` 和 `search`。
+**子节点：** 按它们的 `slot` 属性放置。`slot = "section:<id>"` 把子节点放进分区 `<id>` 之后的 `.pf-preview`（该分区所设内容的一个预览；该分区未显示时不绘制）。`slot = "editor"` 把它放进 `.pf-editor`，页面上方的一张玻璃卡片（适合没有原生控件的编辑器）。`slot = "search"` 把一个 [`input`](/notes/tern/elements/input/#input) 放进导航的搜索字段（`.pf-field`）中，取代绘制出的 query：一个与任何 input 一样的 input，所以点击会放置光标，Tern 在其中原生选择文字并以 `edit` 事件发送它的编辑（配合 `edit` 特性），而按键仍然到达你的 `key` 处理器。保持 `query` 与它的文字同步。任何其他子节点，或别的 `slot` 值，排在 sections 之后的 `.pf-extra` 中。没有 `slot` 时，`picker`（一个大选项的子菜单）也进入 `.pf-editor`，而 omp 的角色 `omp.prefs.preview.status`、`omp.prefs.editor` 和 `omp.prefs.search` 分别指 `section:status-line`、`editor` 和 `search`。
 
 **事件：** 它们全都携带 `id` = prefs 节点的 id。
 

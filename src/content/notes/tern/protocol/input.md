@@ -245,7 +245,7 @@ every key optional:
   names `copy` (`{"id": "copy", "hidden": true}` leaves it out). An entry
   can also be `"-"` (a separator), `{"header"}` (a
   section title) or an item object with the fields of a
-  [      ](/notes/tern/elements/lists/#menu) row: `id` (the action), `label`,
+  [`menu`](/notes/tern/elements/lists/#menu) row: `id` (the action), `label`,
   `icon`, `keys`, `detail`, `checked`, `radio`, `disabled`, `danger`,
   `hidden` (left out) and `items` (a submenu). A pick runs the action as a
   click does, without `mods`; a check or radio row's action also carries

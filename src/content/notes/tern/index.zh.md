@@ -41,7 +41,7 @@ host 半部分运行在面板所在的地方，因此它定义的块就是一个
 ### 选择路径
 
 - **以原生方式读取命令输出：** [命令透镜](/notes/tern/guides/lenses/)通过清单中的 glob 认领命令行，并把它们的输出变成表格、树和徽章。
-- **添加一种面板类型：** [块](/notes/tern/guides/blocks/)把状态保存在 Lua 中，用 [         ](/notes/tern/guides/views/) 渲染视图，并处理按键和点击。
+- **添加一种面板类型：** [块](/notes/tern/guides/blocks/)把状态保存在 Lua 中，用 [`tern.ui`](/notes/tern/guides/views/) 渲染视图，并处理按键和点击。
 - **改变 Tern 的行为：** [命令、按键与覆盖](/notes/tern/guides/commands/)、[路由](/notes/tern/guides/routing/)、[chrome 与样式](/notes/tern/guides/chrome/)以及[布局](/notes/tern/guides/layout/)运行在 window 半部分。
 - **响应 shell 的行为：** [host 钩子](/notes/tern/guides/hooks/)能看到命令的开始与结束、目录与标题的变化，还可以改写 shell 的启动方式。
 - **让任意程序原生绘图：** 不是插件的 CLI、TUI 或代理可以在其 pty 上使用 [Surface Protocol](/notes/tern/protocol/)，在自己的输出流中或全屏时获得同样的原生元素。

@@ -18,7 +18,7 @@ published: true
 | [`overlay`](#overlay) | `tern.ui.node("overlay", …)` | 视图之上的玻璃卡片，居中或锚定，可选模态 |
 
 这些种类都没有专门的构建器；请使用
-[              ](/notes/tern/reference/ui/#node)。
+[`tern.ui.node`](/notes/tern/reference/ui/#node)。
 
 ## `status`
 
@@ -256,7 +256,7 @@ return { main = ui.col(main) }
 在 layer 边缘的面板（sheet）或抽屉（drawer）（[面板与抽屉](#sheets-and-drawers)）。
 节点的元素覆盖整个 layer 但让指针穿透；其内部有一个可选的变暗背景
 （带 `modal` 时）和卡片。卡片有可选的标题行（`head`，可带 `icon`、
-浅色 `meta` 和 `end` 控件，如同 [      ](/notes/tern/elements/layout/#card) 的头部）、
+浅色 `meta` 和 `end` 控件，如同 [`card`](/notes/tern/elements/layout/#card) 的头部）、
 一个可滚动并容纳子节点的主体，以及可选的底栏（`foot`）放置面板的
 按钮。它以短促的弹出（缩放与淡入，220 ms）出现，停靠式则从其边缘
 滑入，背景随之淡入；在减弱动效下卡片就地淡入，没有弹出或滑动。

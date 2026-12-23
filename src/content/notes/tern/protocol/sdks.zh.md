@@ -8,7 +8,7 @@ published: true
 
 四个库替你说 TSP，分别有 Rust、Python、Go 和 TypeScript 版本。它们位于 stencil-hq/tern 仓库的 [`sdk/`](https://github.com/stencil-hq/tern/tree/main/sdk) 文件夹中，并在传输线上逐字节一致。
 
-每个 SDK 都以带类型的 props 构建每个 kind：[        ](/notes/tern/elements/input/#button)、[       ](/notes/tern/elements/data/#stats)、带文本、徽章、按钮和迷你图单元格的可选择 `table`、带控件的 `card` 头、分段的 `tabs`，以及 `open` 的 `font` 选项。用它们构建应用之前先读[设计视图](/notes/tern/guides/design/)：它说明该伸手拿哪一个，让你的程序不用样式表就长得像 Tern 自己的。
+每个 SDK 都以带类型的 props 构建每个 kind：[`button`](/notes/tern/elements/input/#button)、[`stats`](/notes/tern/elements/data/#stats)、带文本、徽章、按钮和迷你图单元格的可选择 `table`、带控件的 `card` 头、分段的 `tabs`，以及 `open` 的 `font` 选项。用它们构建应用之前先读[设计视图](/notes/tern/guides/design/)：它说明该伸手拿哪一个，让你的程序不用样式表就长得像 Tern 自己的。
 
 | 语言 | 包 | 构建器 |
 | --- | --- | --- |

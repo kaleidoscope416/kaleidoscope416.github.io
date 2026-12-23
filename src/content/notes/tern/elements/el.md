@@ -129,10 +129,10 @@ Notes:
 - **`input`** is never a text field: `type = "checkbox"` or `"radio"` draws
   a `span` control. Any other type draws an empty `div` and reports
   `unknown el tag input type <type>` (`unknown el tag input` when `type` is
-  missing). For text entry use the [        kind](/notes/tern/elements/input/).
+  missing). For text entry use the [`input` kind](/notes/tern/elements/input/).
 - **`button`** is a real `button` element (button role, named by its
   content), but it does nothing until you give it `actions`. It looks like
-  the [         kind](/notes/tern/elements/input/#button) out of the box, with the classes
+  the [`button` kind](/notes/tern/elements/input/#button) out of the box, with the classes
   `primary`, `quiet`, `danger` and `sm` picking its variant and size (see
   [Default look](#default-look)). Outside a form, use the `button` kind
   itself: it adds an icon, keycaps, `busy` and `disabled` reasons.
@@ -146,12 +146,12 @@ Notes:
   takes one row. `scope`
   is not on the allowlist, so every `th` reads as a column header. They
   draw with Tern's hairlines and header type by default. For data tables use
-  the [        kind](/notes/tern/elements/data/#table), which sizes, selects, scrolls and
+  the [`table` kind](/notes/tern/elements/data/#table), which sizes, selects, scrolls and
   copies.
 - **`hr`** takes no children and no `text`.
 - There is no `a`, `img`, `textarea` or `select`. Links: an `href` common
-  prop or `href` spans in a [       node](/notes/tern/elements/text/); images: the
-  [        kind](/notes/tern/elements/data/#image).
+  prop or `href` spans in a [`text` node](/notes/tern/elements/text/); images: the
+  [`image` kind](/notes/tern/elements/data/#image).
 - **At the top level of a region** an `el` is a flex item: `main` is a flex
   column with a 16px gap between its nodes, and a `ui.col` is a flex column
   too. Inline tags there stretch to the full width (a top-level `mark`
@@ -234,7 +234,7 @@ ui.el("p", { class = "lead", text = "Deploy to " }, {
 ```
 
 `text` is plain: no spans, tones or links. For styled runs use a
-[       node](/notes/tern/elements/text/) as a child.
+[`text` node](/notes/tern/elements/text/) as a child.
 
 ### Controls
 
@@ -379,10 +379,10 @@ props](index.md). Tern keeps `toggle`, `copy`, `open`, `zoom` and `annotate` for
 zoom or annotate arrive as
 `action` events) and sends `select` and `activate` as their own events; pick
 another name for an action of yours. For an action on its own, the
-[         kind](/notes/tern/elements/input/#button) is the natural choice; inside a form, either
+[`button` kind](/notes/tern/elements/input/#button) is the natural choice; inside a form, either
 it or an `el` `button` submits the form's `values`. A clickable `tr`
 (`actions` on it) gets a hover tint and the
-pointing hand by default; for data, a `selectable` [       ](/notes/tern/elements/data/#table)
+pointing hand by default; for data, a `selectable` [`table`](/notes/tern/elements/data/#table)
 does the same with a native selection.
 
 ```lua
@@ -420,7 +420,7 @@ none at all), and your sheets load after Tern's, so any rule of yours wins.
 - Disabled: `opacity: 0.45` on the control only; its label text stays as
   drawn. Enabled controls show the pointing hand, disabled ones the arrow.
 - No focus ring: controls never take focus.
-- `button`: the [         kind](/notes/tern/elements/input/#button)'s `md` look (28px, `500
+- `button`: the [`button` kind](/notes/tern/elements/input/#button)'s `md` look (28px, `500
   12.5px` sans, `--t2` on `--fill-2` with an `--l2` ring, 8px corners). Class
   `primary` draws the gradient variant, `quiet` the bare one, `danger` the
   red tint, `sm` the 22px size. With a `click` or `dblclick` action it shows
@@ -636,7 +636,7 @@ On first open (staging picked, migrations on, notify disabled):
 Radios whose box is hidden, each label drawn as a segment. A click anywhere
 on a segment flips its radio, because a label click flips the first control
 inside it, hidden or not. Use it for a choice that belongs to a form's
-`values`; to switch or filter a view, [      ](/notes/tern/elements/lists/#tabs) with
+`values`; to switch or filter a view, [`tabs`](/notes/tern/elements/lists/#tabs) with
 `variant = "segmented"` draws the same control with no CSS.
 
 ```lua
@@ -762,4 +762,4 @@ grid({
 </figure>
 
 For a plain key/value list with Tern's look and copy, the
-[     kind](/notes/tern/elements/data/#kv) is shorter.
+[`kv` kind](/notes/tern/elements/data/#kv) is shorter.

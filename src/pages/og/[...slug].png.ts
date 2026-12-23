@@ -9,7 +9,7 @@ import { getNotes } from '@/lib/notes';
 const font = await readFile('public/fonts/IBMPlexMono-Regular.woff2');
 
 export const getStaticPaths = (async () => {
-  const notes = await getNotes({ includeTernSubdocs: true });
+  const notes = await getNotes({ includeSubdocs: true });
   return [
     { params: { slug: 'index' }, props: { title: SITE_DESCRIPTION } },
     { params: { slug: 'notes' }, props: { title: 'Notes' } },

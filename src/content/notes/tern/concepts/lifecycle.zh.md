@@ -76,7 +76,7 @@ plugins 文件夹及其中每个包目录（`.path` 链接和符号链接的目�
 | 运行中的透镜捕获 | 在旧工作线程上、按旧代码结束；旧线程在其最后一次捕获结束后退出。新命令交给新线程。 |
 | 已结束的透镜捕获 | 其 Lua 状态随旧 VM 消失；此类块的下一个事件会在新线程上重建它（见[下文](#lens-rehydration)）。 |
 | 钩子、`spawn` 过滤器、定时器、挂起的进程和 fetch 回调 | 随旧 VM 结束；新入口注册自己的。 |
-| 运行中的 `tern.process.run` 和 `tern.process.spawn` 子进程 | 继续运行，包括 `timeout_ms`。旧 VM 消失后结束的那个，会作为 [               事件](/notes/tern/reference/events/#unload-and-process_exit)到达新 VM，而不是调用回调。 |
+| 运行中的 `tern.process.run` 和 `tern.process.spawn` 子进程 | 继续运行，包括 `timeout_ms`。旧 VM 消失后结束的那个，会作为 [`process_exit` 事件](/notes/tern/reference/events/#unload-and-process_exit)到达新 VM，而不是调用回调。 |
 | 因预算触发而暂停的钩子 | 立即重新运行：VM 是新的。 |
 | `tern.kv`、data 文件夹中的文件 | 不变。 |
 

@@ -68,7 +68,7 @@ See [Runtime, Budgets, and JIT](/notes/tern/concepts/runtime/#jit).
 `tern.i18n` is available in both contexts and in Carly. Each VM has its
 own message bundle. It automatically loads `<locale>.toml` and
 `<locale>.json` catalogs from the package's
-[          directory](/notes/tern/reference/manifest/#localization), if one exists.
+[`locales` directory](/notes/tern/reference/manifest/#localization), if one exists.
 
 ```lua
 local i18n = tern.i18n
@@ -106,7 +106,7 @@ tries the requested locale and its parents, then the package's
 `load_dir` rejects absolute paths, `..`, and symlinks that escape the
 package. It reads at most 64 locale files of at most 512 KiB each.
 
-See the [host          event](/notes/tern/reference/events/#locale) for reacting to locale
+See the [host `locale` event](/notes/tern/reference/events/#locale) for reacting to locale
 changes in a running host plugin.
 
 ## Logging
@@ -368,7 +368,7 @@ tern.kv.set: (key: string, value: any) -> ()
 ```
 
 A persistent map of JSON values in `<data>/kv.json`. It is a plain file:
-window halves keep credentials in [              ](/notes/tern/reference/api-window/#ternsecrets).
+window halves keep credentials in [`tern.secrets`](/notes/tern/reference/api-window/#ternsecrets).
 
 | Function | Behavior |
 | --- | --- |
@@ -497,7 +497,7 @@ status, not an await error.
 
 Every process also gets `TERN_PLUGIN_DATA` set to `tern.plugin.data`. In
 the window context it also gets `TERN_WINDOW_KEY` set to the window's key
-([                 ](/notes/tern/reference/api-window/#window-cx)), so `tern …` commands it
+([`cx:window_key()`](/notes/tern/reference/api-window/#window-cx)), so `tern …` commands it
 runs work on that window's sessions; `opts.env` can override either.
 
 On macOS and Linux a process runs with the `PATH` the user's login shell
@@ -519,7 +519,7 @@ A non-zero exit is not an error: check `status`. Pending callbacks are
 dropped when the VM is (a reload, a daemon upgrade in place); the process
 itself keeps running to its end, `timeout_ms` included, and the plugin's
 new VM hears that end as a
-[               event](/notes/tern/reference/events/#unload-and-process_exit) (pid, status, the
+[`process_exit` event](/notes/tern/reference/events/#unload-and-process_exit) (pid, status, the
 last 64 KiB of each stream). A failing host callback is toasted to every
 window.
 
@@ -612,7 +612,7 @@ Raises at the call:
 When the VM that spawned it goes (a reload, a daemon upgrade in place), the
 child's stdin closes after what was queued and its callbacks are dropped;
 the child runs on, its output is read and dropped, and the plugin's new VM
-hears its end as a [               event](/notes/tern/reference/events/#unload-and-process_exit)
+hears its end as a [`process_exit` event](/notes/tern/reference/events/#unload-and-process_exit)
 (pid, status, the last 64 KiB of each stream). A daemon upgrade in place
 hands it over like `run`'s children.
 

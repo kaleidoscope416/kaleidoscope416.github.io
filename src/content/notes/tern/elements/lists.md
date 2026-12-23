@@ -193,7 +193,7 @@ Text never wraps; label, detail and value truncate with an ellipsis.
 | `label` | Spans | `""` | The row's text. Filter hits are marked in it |
 | `detail` | Spans | `""` | Dim text after the label; flexes and truncates first |
 | `value` | Spans | `""` | Right-aligned text (tabular numbers, at most 40% of the row). Hidden when empty |
-| `icon` | `string` | none | An icon name (see [      ](/notes/tern/elements/data/#icon)); unknown names show no icon |
+| `icon` | `string` | none | An icon name (see [`icon`](/notes/tern/elements/data/#icon)); unknown names show no icon |
 | `hint` | `{ string }` | `{}` | Key names drawn as keycaps at the end, e.g. `{ "cmd", "enter" }`. Display only: it binds nothing |
 | `disabled` | `boolean` | `false` | Dims the row (`.off`, `aria-disabled="true"`), takes no pointer events and sends no `select` or `activate` |
 | `tone` | tone name | none | Sets `data-tone`; tints the icon. One of `neutral`, `accent`, `info`, `success`, `warning`, `error`, `pending`, `muted`, `user`; other names are ignored |
@@ -282,7 +282,7 @@ frosted sheet Tern's menus use). Reach for it when a node has more commands
 than fit as buttons (a "…" button), for a sort or view menu with radio and
 check groups, or for a few weighty choices that want a sentence each
 (Promote, Roll back). The node *is* its trigger: it draws like a
-[        ](/notes/tern/elements/input/#button), and its menu hangs below it.
+[`button`](/notes/tern/elements/input/#button), and its menu hangs below it.
 
 Rows are data: an action with an `icon`, shortcut `keys` drawn at the right,
 a `detail` line under the label (a rich two-line row), a check (`checked`) or
@@ -295,7 +295,7 @@ Two looks: `default` is the kit menu, 28px rows; `dense` packs 24px rows of
 12.5px text for long sort and filter menus. A row with a `detail` draws as
 a rich row in either: its icon in a soft tile, the label over the detail.
 
-It is pointer-only like the [    ](/notes/tern/elements/el/) controls: it never takes focus, so
+It is pointer-only like the [`el`](/notes/tern/elements/el/) controls: it never takes focus, so
 keys stay yours. A click opens it at once; drive it from the keyboard with
 `open` and `active`.
 
@@ -303,10 +303,10 @@ The dropdown is drawn inside the node, so a scrolling or clipping ancestor
 (a `list` or column with `max`, a `scroll`) cuts it off at its edge. A
 "…" menu on a row of a scrolling list is better as the row's
 [`actions.menu`](#right-click-menus-actionsmenu), which Tern draws as a
-native menu over everything, or as an [         ](/notes/tern/elements/chrome/#overlay)
+native menu over everything, or as an [`overlay`](/notes/tern/elements/chrome/#overlay)
 anchored to the row.
 
-As the last child of a [         ](/notes/tern/elements/input/#buttons) group with
+As the last child of a [`buttons`](/notes/tern/elements/input/#buttons) group with
 `variant = "split"`, the menu is the split's menu part: give it
 `icon = "chev"` and no `text`, and its trigger draws as the group's narrow
 last segment (with `trigger = "primary"` beside a `primary` action, the two
@@ -728,7 +728,7 @@ small well holding the tabs as segments, the active one raised on a card
 face. It sizes to its tabs rather than stretching. It filters or switches
 what one view shows, from the view's toolbar row (a muted description on the
 left, the control on the right) or a card's head (its
-[     ](/notes/tern/elements/layout/#card)); never a second navigation strip (see
+[`end`](/notes/tern/elements/layout/#card)); never a second navigation strip (see
 [Designing Views](/notes/tern/guides/design/#a-view-table-and-detail)).
 
 **Build it:** `tern.ui.node("tabs", { items = { … }, active = "…" })`. No
@@ -903,7 +903,7 @@ ui.node("nav", {
 
 | Prop | Type | Default | Meaning |
 | --- | --- | --- | --- |
-| `items` | `{ {id: string, label?: string, icon?: string, count?: string \| number, items?: { {id: string, label?: string, detail?: string \| number, icon?: string} }} }` | `{}` | The items in order. Entries without an `id` are skipped; `label` defaults to the `id`. `icon` is a Tern icon name (as the [      ](/notes/tern/elements/data/#icon) kind). `count` shows as a small tabular pill after the label (accent-tinted on the active item). An item with a non-empty `items` has sub-items: it shows a chevron and opens a menu instead of being picked. A sub-item's `detail` is a muted right-aligned note in the `pills` menu and the description line in the `links` panel; its `icon` leads the menu row, or fills the panel entry's tile |
+| `items` | `{ {id: string, label?: string, icon?: string, count?: string \| number, items?: { {id: string, label?: string, detail?: string \| number, icon?: string} }} }` | `{}` | The items in order. Entries without an `id` are skipped; `label` defaults to the `id`. `icon` is a Tern icon name (as the [`icon`](/notes/tern/elements/data/#icon) kind). `count` shows as a small tabular pill after the label (accent-tinted on the active item). An item with a non-empty `items` has sub-items: it shows a chevron and opens a menu instead of being picked. A sub-item's `detail` is a muted right-aligned note in the `pills` menu and the description line in the `links` panel; its `icon` leads the menu row, or fills the panel entry's tile |
 | `active` | `string` | none | `id` of the active item or sub-item. A sub-item's id marks its parent item active too |
 | `open` | `string` | none | `id` of the item (with sub-items) whose menu or panel shows. Other values show none |
 | `variant` | `"pills"` \| `"links"` | `"pills"` | The look; other values read as `"pills"` |
@@ -1001,7 +1001,7 @@ crumb, and closes the menu.
 The last crumb is the current place: it has `aria-current="page"` and a
 click on it sends nothing. A click on any other crumb sends `select` with its
 `id`; you navigate and send the new trail. A crumb with an `href` opens that
-link on ⌘-click, as the common [      ](/notes/tern/elements/#props-every-node-takes)
+link on ⌘-click, as the common [`href`](/notes/tern/elements/#props-every-node-takes)
 does (a plain click still selects). A label too long for its crumb (crumbs
 cap at 220px and shrink when the row is narrow, the current one last) loses
 its middle, `observabi…ay-ingest`, keeping both ends; the full label is its
@@ -1055,7 +1055,7 @@ ui.node("breadcrumb", {
 
 | Prop | Type | Default | Meaning |
 | --- | --- | --- | --- |
-| `items` | `{ {id: string \| number, label?: string, icon?: string, href?: string} }` | `{}` | The trail, root first; the last entry is the current place. Entries without an `id` are skipped; `label` defaults to the `id`. `icon` is a Tern icon name (as the [      ](/notes/tern/elements/data/#icon) kind), drawn before the label in the `chevron` look and in the fold's menu. `href` is a URL or path that ⌘-click on the crumb opens |
+| `items` | `{ {id: string \| number, label?: string, icon?: string, href?: string} }` | `{}` | The trail, root first; the last entry is the current place. Entries without an `id` are skipped; `label` defaults to the `id`. `icon` is a Tern icon name (as the [`icon`](/notes/tern/elements/data/#icon) kind), drawn before the label in the `chevron` look and in the fold's menu. `href` is a URL or path that ⌘-click on the crumb opens |
 | `variant` | `"chevron"` \| `"path"` | `"chevron"` | The look; other values read as `"chevron"` |
 | `max` | `number` | none | Most crumbs shown. A longer trail keeps the first crumb and the last `max - 1` (with `1`, only the last) and folds the rest into a "…" menu. Unset, `0` or a non-number: never folds |
 | `open` | `boolean` | `false` | Whether the fold's menu shows (only with folded crumbs). Wins over the user's open or close when it changes |

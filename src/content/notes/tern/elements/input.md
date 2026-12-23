@@ -36,7 +36,7 @@ error around any of them.
 | [`buttons`](#buttons) | `tern.ui.node("buttons", …, buttons)` | Buttons drawn as one control: joined, split or a toolbar well |
 | [`field`](#field) | `tern.ui.node("field", …, controls)` | A labelled form row: the label, the control(s), help or an error |
 
-Only `button` has a builder of its own; use [              ](/notes/tern/reference/ui/#node)
+Only `button` has a builder of its own; use [`tern.ui.node`](/notes/tern/reference/ui/#node)
 for the rest. `tern.canvas` rejects the two text fields: a canvas node of kind `editor` or `input` (or
 `image`) fails with `canvas kind "editor" is not supported`. Use them in a
 block's view.
@@ -146,7 +146,7 @@ Tern turns this on only for a program whose `hello` lists the `edit` feature
 (and `undo` for ⌃Z), only on a field without `mode` and not `readonly`, and
 only while the user's Settings › Terminal › Native composer editing is on.
 A block's hello lists the features in its definition's `features`
-([          ](/notes/tern/reference/api-host/#blockdef)); without them (the
+([`BlockDef`](/notes/tern/reference/api-host/#blockdef)); without them (the
 default):
 
 - every key, including ⇧-arrows, ⌘A and ⌃Z, reaches your `key` handler;
@@ -262,7 +262,7 @@ existing scroll without pinning a particular line. Colors in `decor`,
 | `text` | string | `""` | The text. Primary text: a diff that only appends sends an append op |
 | `cursor` | number (UTF-16) | end of text | Caret position. Clamped to the text |
 | `anchor` | number (UTF-16) or nil | nil | Selection anchor; the selection is `anchor`..`cursor` in either order; none when equal or nil |
-| `decor` | `{ {from, to, s, fx?, blob?} }` | `{}` | Decorations: UTF-16 range `from`..`to` styled with span tokens `s` (space-separated, see [Text](/notes/tern/elements/text/)); `fx` a span effect (`shimmer`, `pulse`); `blob` the id of an image blob you sent (as for [       ](/notes/tern/elements/data/#image)) that the range stands for, such as an attachment drawn as a token: copying the range copies the image ([Native editing](#native-editing-edit-and-undo)). Empty ranges are ignored; overlapping entries combine tokens in order. `typo` marks a misspelling |
+| `decor` | `{ {from, to, s, fx?, blob?} }` | `{}` | Decorations: UTF-16 range `from`..`to` styled with span tokens `s` (space-separated, see [Text](/notes/tern/elements/text/)); `fx` a span effect (`shimmer`, `pulse`); `blob` the id of an image blob you sent (as for [`image`](/notes/tern/elements/data/#image)) that the range stands for, such as an attachment drawn as a token: copying the range copies the image ([Native editing](#native-editing-edit-and-undo)). Empty ranges are ignored; overlapping entries combine tokens in order. `typo` marks a misspelling |
 | `ghost` | string | `""` | Inline completion suffix drawn dim right after the caret |
 | `placeholder` | string or spans | `""` | Dim text shown while `text` is empty (and no `ghost`); span tokens style it (`em` for italics). Its plain text is also `aria-placeholder` |
 | `prompt` | spans | none | Spans before the first line (`> `, a shell prompt) |
@@ -1006,7 +1006,7 @@ type there). A disabled select, and any select on a surface that is closed or
 opened with `listen = false`, draws but opens nothing and sends nothing.
 
 **Typing into a combobox.** The search line is drawn, not a native field,
-exactly as the [        ](/notes/tern/elements/lists/#picker)'s is: your `key` handler keeps the
+exactly as the [`picker`](/notes/tern/elements/lists/#picker)'s is: your `key` handler keeps the
 query and its caret, sends them back as `query` and `cursor`, and filters
 `options` itself (the same text Tern marks). Use the input kind's
 [key handler](#input) as the model for editing the query; ⌘C, selections
@@ -1674,7 +1674,7 @@ An on/off setting in Tern's look, the same switch Tern's own settings use. A
 click on the switch or on its label flips it at once and sends `change`; your
 program keeps the state and answers with `on`. Reach for it when a choice
 takes effect immediately (wrap lines, follow output, telemetry); for a choice
-submitted with a form, use an [     checkbox](/notes/tern/elements/el/).
+submitted with a form, use an [`el` checkbox](/notes/tern/elements/el/).
 
 Three looks: `default` is kit's 36×22 switch, and with a `label` (and a
 `hint` under it) it fills its row as a settings row: the words left, the
@@ -1817,7 +1817,7 @@ button's string children become its `text`, as a badge's do.
 | --- | --- | --- | --- |
 | `text` | string | `""` | The label. Empty with an `icon` draws an icon-only button: give it a `title` or `aria` |
 | `icon` | icon name | none | A leading icon from [Tern's set](/notes/tern/elements/data/#icon-names): 14px, 12px at `sm` |
-| `keys` | `{ string }` | none | Keycaps after the label, named as in [     ](/notes/tern/elements/data/#kbd). Display only: your program handles the key. Without a `title`, the tooltip is the label and the keys (`Refresh  R`) |
+| `keys` | `{ string }` | none | Keycaps after the label, named as in [`kbd`](/notes/tern/elements/data/#kbd). Display only: your program handles the key. Without a `title`, the tooltip is the label and the keys (`Refresh  R`) |
 | `variant` | `"default"` \| `"primary"` \| `"quiet"` \| `"danger"` | `"default"` | The look (below). Other values read as `default` |
 | `size` | `"sm"` \| `"md"` | `"md"` | `md` is 28px tall, for heads, bars and forms; `sm` is 22px, for rows and inline use |
 | `on` | boolean | `false` | A pressed toggle: class `on`, `aria-pressed="true"`, drawn in an accent tint |
@@ -2006,7 +2006,7 @@ The common props work too: `title`, `aria`, `tone`, and the flex props.
 | `variant` | Look | Use |
 | --- | --- | --- |
 | `joined` | One `--l2` hairline ring and 8px outer corners around all children, `--l2` hairline dividers between them; children lose their own ring and inner corners. `on` children tint `--accent` 12%, `danger` ones `--bad` 7%, `primary` ones keep the gradient | Related actions (Undo/Redo), steppers (← Today →), a view switch of `on` toggles |
-| `split` | `joined` for two children: the action, then a 28px (22px at `sm`) menu part, drawn `--t3`: an icon-only `chev` button, or a [      ](/notes/tern/elements/lists/#menu) node (its trigger draws as the part and its menu opens from it, so the options need no program round trip). Two `primary` children (a `menu` with `trigger = "primary"` counts) read as one pill: the gradient runs across the action and the menu part holds its end color, split by a 28% `--grad-ink` hairline | An action with options: Deploy ▾, Run ▾ |
+| `split` | `joined` for two children: the action, then a 28px (22px at `sm`) menu part, drawn `--t3`: an icon-only `chev` button, or a [`menu`](/notes/tern/elements/lists/#menu) node (its trigger draws as the part and its menu opens from it, so the options need no program round trip). Two `primary` children (a `menu` with `trigger = "primary"` counts) read as one pill: the gradient runs across the action and the menu part holds its end color, split by a 28% `--grad-ink` hairline | An action with options: Deploy ▾, Run ▾ |
 | `toolbar` | A soft well (`--t1` at 5%, 10px corners, 3px padding) holding bare buttons 4px apart: 26px square icon buttons (22px at `sm`), `--t3` icons, hover `--l2`; `on` buttons draw `--accent` on a 14% accent tint | A pane's tool strip: outline, find, preview, more |
 
 Each segment has its own hover and press tint (presses tint instead of
@@ -2014,7 +2014,7 @@ scaling, so neighbours stay put); disabled segments draw at 45% opacity (40%
 in a toolbar), busy ones show the button's spinner.
 
 **Children:** `button` nodes, in order; a `split` group's last child may be a
-[      ](/notes/tern/elements/lists/#menu) instead. Other kinds are drawn in the row but not
+[`menu`](/notes/tern/elements/lists/#menu) instead. Other kinds are drawn in the row but not
 restyled.
 
 **Events:** none of its own. Each child sends its `action` as a lone
@@ -2056,7 +2056,7 @@ that is the help text until your program says something is wrong. Reach for
 it whenever a control needs a name: a form in a panel, a settings list, a
 dialog's fields. It is pure layout and state: the children are ordinary
 controls ([`input`](#input), [`editor`](#editor), [`select`](#select),
-[`date`](#date), [`otp`](#otp), [`switch`](#switch), buttons, [    ](/notes/tern/elements/el/)
+[`date`](#date), [`otp`](#otp), [`switch`](#switch), buttons, [`el`](/notes/tern/elements/el/)
 checkboxes) that keep their own props and events. The field only draws the
 words around them and, on `error` or `warning`, rings whichever control sits
 inside in red or amber, so you never set an error prop on the control itself.

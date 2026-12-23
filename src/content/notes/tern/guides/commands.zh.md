@@ -33,7 +33,7 @@ tern.command({
 | `id` | 是 | ASCII 字母、数字、`_` 和 `-`；不能是 `bind`。动作名是 `plugin.<plugin>.<id>`。 |
 | `title` | 是 | 面板和 Settings › Keyboard 中的标签。 |
 | `description` | 否 | Settings › Keyboard 中命令下方的一条提示。 |
-| `icon` | 否 | Tern 图标名（`file`、`terminal`、`sparkle`、`branch`、…），或包自己的图标（[         ](/notes/tern/reference/manifest/#icons)），后者优先。缺失或未知：`puzzle`。 |
+| `icon` | 否 | Tern 图标名（`file`、`terminal`、`sparkle`、`branch`、…），或包自己的图标（[`[icons]`](/notes/tern/reference/manifest/#icons)），后者优先。缺失或未知：`puzzle`。 |
 | `group` | 否 | 面板和 Settings › Keyboard 中的分组。默认：本地化的清单 `name`。 |
 | `keys` | 否 | 默认组合键，加进插件绑定层的方式与 `tern.bind` 完全相同。 |
 | `available` | 否 | `fn(cx) -> boolean`：这一行现在是否显示。 |

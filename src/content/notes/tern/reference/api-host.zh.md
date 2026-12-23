@@ -97,7 +97,7 @@ Tern 为用户、Carly 或插件（`cx.agents:ask`）提交的提示：每个都
 键都到达 `key`，焦点字段中的点击什么也不做，没有提示到达块。
 
 `mode` 不是处理器：它是表面的
-[      ](/notes/tern/protocol/surfaces/#open-and-close)。`"screen"`，默认，填满面板；`"inline"` 沿面板向下生长，像终端回显，
+[`mode`](/notes/tern/protocol/surfaces/#open-and-close)。`"screen"`，默认，填满面板；`"inline"` 沿面板向下生长，像终端回显，
 `main` 随面板的滚动缓冲滚动而 `dock` 停在其底部。
 内联块在一个已清空的面板上启动。清空面板（Clear screen and
 scrollback）会以整个视图再次打开其表面，而当块结束时其表面留在面板中作为回显（无 `dock`），就像
@@ -111,7 +111,7 @@ scrollback）会以整个视图再次打开其表面，而当块结束时其表�
 否则它们无法提示它。
 
 `font` 也不是处理器：`"sans"` 以 UI 字体绘制块的各区域（默认的 `"mono"` 用终端的），就像 TSP 表面的
-[      ](/notes/tern/protocol/surfaces/#open-and-close) 一样。应用应使用它；见
+[`font`](/notes/tern/protocol/surfaces/#open-and-close) 一样。应用应使用它；见
 [设计视图](/notes/tern/guides/design/#typography)。
 
 `init` 接收：
@@ -191,7 +191,7 @@ Tern 在重排中保留其视图状态（滚动位置、焦点、折叠状态）
 | `c` 不是列表 | ``<id>: `c` must be a list, got …`` |
 | 两个兄弟有相同键 | `<id>: duplicate child key "<key>"` |
 
-用 [         ](/notes/tern/reference/ui/) 构建节点。见[构建视图](/notes/tern/guides/views/)。
+用 [`tern.ui`](/notes/tern/reference/ui/) 构建节点。见[构建视图](/notes/tern/guides/views/)。
 
 ### `Key`
 
@@ -240,7 +240,7 @@ type UiEvent = {
 | `select` | 节点的 `select` 动作运行 | `id`、`item` |
 | `activate` | 节点的 `activate` 动作运行（双击、Enter） | `id`、`item` |
 | `toggle` | 可折叠节点被打开或关闭（Tern 本地翻转它） | `id`、`key`、`collapsed` |
-| `input` | 带 `input = true` 的 `slider` 在拖动中达到新值（[        ](/notes/tern/elements/input/#slider)） | `id`、`value` |
+| `input` | 带 `input = true` 的 `slider` 在拖动中达到新值（[`slider`](/notes/tern/elements/input/#slider)） | `id`、`value` |
 | `focus` | 点击请求 `editor` 或 `input` 的键 | `id` |
 | `edit` | 编辑器中的原生编辑 | `id`、`from`、`to`、`text`、`cursor`、`len` |
 | `undo` | 原生编辑下的 ⌃Z（macOS 上 ⌘Z） | `id` |
@@ -571,7 +571,7 @@ widget_action, message, unload, locale)`。
 
 ### 来自窗口半边的消息
 
-插件的窗口半边通过 [                           ](/notes/tern/reference/api-window/#sessions-and-hosts-cx) 在任何宿主上到达其宿主半边：宿主的 `message` 钩子听到 `ev.data`（窗口发送的、经
+插件的窗口半边通过 [`cx.hosts:send(host, data)`](/notes/tern/reference/api-window/#sessions-and-hosts-cx) 在任何宿主上到达其宿主半边：宿主的 `message` 钩子听到 `ev.data`（窗口发送的、经
 JSON 的内容）和 `ev.window`（发送窗口的键，本机自己的
 窗口在无守护进程服务其面板时没有），`cx` 把它们的效果
 发送给那个窗口。第一个返回非 `nil` 值的钩子
@@ -771,7 +771,7 @@ tern.chrome.widget: (id: string, spec: WidgetSpec?) -> ()
 本机上的窗口和显示其面板的其他机器上的窗口
 （远程宿主），手机的应用包括在内。spec、`render` 返回的
 视图、`<plugin>/<id>` 名称、样式和错误都是窗口半边的
-（[                    ](/notes/tern/reference/api-window/#ternchromewidget)）；不同的是
+（[`tern.chrome.widget`](/notes/tern/reference/api-window/#ternchromewidget)）；不同的是
 `render` 在哪里运行、何时运行：
 
 - 它在这里运行，在插件的工作线程上，因此读取宿主半边

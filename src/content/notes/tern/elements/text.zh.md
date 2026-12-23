@@ -26,7 +26,7 @@ published: true
 
 ## 文本 kind 与文本操作
 
-`text`、`md`、`doc`、`code`、`ansi` 和 `math` 是*文本 kind*：它们的主要文本就是 `text` 属性，协议的 `text` 与 `splice` 操作作用于它（`editor`、`input`、`shimmer` 和 `el` 也是如此；参见[输入](/notes/tern/elements/input/)、[动效](/notes/tern/elements/motion/)与 [    ](/notes/tern/elements/el/)）。`shell`、`diff` 和 `rows` 不是文本 kind。
+`text`、`md`、`doc`、`code`、`ansi` 和 `math` 是*文本 kind*：它们的主要文本就是 `text` 属性，协议的 `text` 与 `splice` 操作作用于它（`editor`、`input`、`shimmer` 和 `el` 也是如此；参见[输入](/notes/tern/elements/input/)、[动效](/notes/tern/elements/motion/)与 [`el`](/notes/tern/elements/el/)）。`shell`、`diff` 和 `rows` 不是文本 kind。
 
 | 操作 | 效果 |
 | --- | --- |
@@ -125,7 +125,7 @@ span 是一个表；span 列表里的普通字符串就是一个无样式的 spa
 | `icon` | 图标尺寸下的 Nerd Font 字形（宽 1.2em，Nerd 补丁版等宽字体，`aria-hidden`）。当下一个非空 span 不以空白开头时，它还会得到 `.gap-after`（一个小的右外边距）；当前面的文本不以空白结尾时，`.gap-before`（一个小的左外边距） |
 | `hide` | 不绘制（`display: none`），仍在文本中 |
 
-在以 [              ](/notes/tern/protocol/surfaces/#open-and-close) 打开的 surface 的区域里，`code` span（以及 Markdown 行内代码）以终端的等宽字体、12.5px 绘制：在 sans 文本中间，代码仍然是等宽的。`mono`、`num`、`path` 和 `key` span 保持 sans 字体（`mono` 和 `num` 用等宽数字）。`title` span 无论在哪个区域都用 sans 字体。
+在以 [`font: "sans"`](/notes/tern/protocol/surfaces/#open-and-close) 打开的 surface 的区域里，`code` span（以及 Markdown 行内代码）以终端的等宽字体、12.5px 绘制：在 sans 文本中间，代码仍然是等宽的。`mono`、`num`、`path` 和 `key` span 保持 sans 字体（`mono` 和 `num` 用等宽数字）。`title` span 无论在哪个区域都用 sans 字体。
 
 令牌可以组合：`"strong error"`、`"muted path"`。即使两个令牌映射到同一个值，一个令牌也只出现一次。文本含空格、或不是以 `+` 连接的 id 的 `key` span（`Esc to cancel`）原样绘制其文本。
 
@@ -246,7 +246,7 @@ TSX 中的同一内容，作为带出处列表的脚注：
 
 ### 效果
 
-`fx = "shimmer"` 让一道光带扫过 span，就像 [         ](/notes/tern/elements/motion/#shimmer) kind 那样（`--sh-lo`、`--sh-hi`、`--sh-mid` 设置三种颜色，默认为 `--t3`、`--t1`、`--t2`）。`fx = "pulse"` 添加 `.sf-fx-pulse`（不透明度在 1.6s 内从 1 → 0.45 → 1）。两者都带有 `.sf-fx-<fx>`，并在重绘之间保持文档时钟的相位。在减弱动效（`.sf-still`）以及面板隐藏时（`.sf-paused`），它们都会停止；静止的 shimmer 以其自身的颜色显示文本。
+`fx = "shimmer"` 让一道光带扫过 span，就像 [`shimmer`](/notes/tern/elements/motion/#shimmer) kind 那样（`--sh-lo`、`--sh-hi`、`--sh-mid` 设置三种颜色，默认为 `--t3`、`--t1`、`--t2`）。`fx = "pulse"` 添加 `.sf-fx-pulse`（不透明度在 1.6s 内从 1 → 0.45 → 1）。两者都带有 `.sf-fx-<fx>`，并在重绘之间保持文档时钟的相位。在减弱动效（`.sf-still`）以及面板隐藏时（`.sf-paused`），它们都会停止；静止的 shimmer 以其自身的颜色显示文本。
 
 **子节点：** 无（会被忽略）。
 
@@ -569,7 +569,7 @@ return {
 
 **洗染。** 标记的 `wash`（数字列表）按照与 `heat` 相同的十档琥珀到红色阶洗染其行，每个值都是钳制到 0–1 的分数（不是数字的值按 0 处理）。一个值把该行均匀洗染；多个值则在行上从左到右跑一条渐变，每个值一个等距停靠点，于是一行可以并排显示两个打分者。它取代该行上 `heat` 的平铺洗染和该色调的着色；`heat` 仍然决定总览条中该行的竖条和折叠迷你走势图。空列表不绘制任何东西，全为 0 的分数即使在 `heat` 下也让该行保持素净。带 `wash` 而无 `tone` 的标记不绘制色调条。
 
-**折叠。** `folds` 的每一项（`from`/`to`，行号栏编号中的首行和末行）把它的行画为一行（`.sf-fold`）：代码字体中的 `label`（默认 `… [lines {from}-{to}]`，单行时为 `… [line {from}]`），被折叠各行的标记 `heat` 组成的迷你走势图，然后是 `note`（字符串或 span）。点击折叠行就地展开该折叠，各行带着它们的标记（仅在展开后生效）绘制在一个头部行（`.sf-fold.open`，先报行号，然后是给定的 `label`）之下，点击头部再次折叠（聚焦的折叠行上按 Enter 或 Space 同样切换）；展开折叠绘制出的行带 `.folded`（闭合折叠的行不绘制）。闭合折叠内部的查找命中会把它打开。每个折叠的展开状态归 Tern 所有，以它的首行为键，跨 `text` 或 `folds` 的更新保持；`open = true` 只打开此前未绘制过的折叠（之前没有从那一行开始的折叠）。与更早的折叠重叠或落在文本之外的折叠被丢弃。`tone = "error"` 给该行着色；任何色调都会给 note 上色。`hovercard` 是指针停在折叠行上时显示为卡片的节点树，与通用 [           ](/notes/tern/elements/) 属性相同。
+**折叠。** `folds` 的每一项（`from`/`to`，行号栏编号中的首行和末行）把它的行画为一行（`.sf-fold`）：代码字体中的 `label`（默认 `… [lines {from}-{to}]`，单行时为 `… [line {from}]`），被折叠各行的标记 `heat` 组成的迷你走势图，然后是 `note`（字符串或 span）。点击折叠行就地展开该折叠，各行带着它们的标记（仅在展开后生效）绘制在一个头部行（`.sf-fold.open`，先报行号，然后是给定的 `label`）之下，点击头部再次折叠（聚焦的折叠行上按 Enter 或 Space 同样切换）；展开折叠绘制出的行带 `.folded`（闭合折叠的行不绘制）。闭合折叠内部的查找命中会把它打开。每个折叠的展开状态归 Tern 所有，以它的首行为键，跨 `text` 或 `folds` 的更新保持；`open = true` 只打开此前未绘制过的折叠（之前没有从那一行开始的折叠）。与更早的折叠重叠或落在文本之外的折叠被丢弃。`tone = "error"` 给该行着色；任何色调都会给 note 上色。`hovercard` 是指针停在折叠行上时显示为卡片的节点树，与通用 [`hovercard`](/notes/tern/elements/) 属性相同。
 
 **总览。** `overview = true` 在各行之上绘制一条条带（`.sf-code-map`）：每行一个小竖条，高度为该行标记的 `heat`，颜色为该标记的色调；其下是一条覆盖折叠之外各行的横带；再上面是一个覆盖当前可见行的括号，随滚动移动。在条带上点击或拖动会把块滚动到那一行。
 

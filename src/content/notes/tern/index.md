@@ -59,7 +59,7 @@ quitting. The window half sees and changes one window. See
   claims command lines with manifest globs and turns their output into tables,
   trees and badges.
 - **Add a pane type:** a [block](/notes/tern/guides/blocks/) keeps state in Lua, renders
-  views with [         ](/notes/tern/guides/views/) and handles keys and clicks.
+  views with [`tern.ui`](/notes/tern/guides/views/) and handles keys and clicks.
 - **Change how Tern behaves:** [commands, keys and overrides](/notes/tern/guides/commands/),
   [routing](/notes/tern/guides/routing/), [chrome and styling](/notes/tern/guides/chrome/) and
   [layout](/notes/tern/guides/layout/) run in the window half.

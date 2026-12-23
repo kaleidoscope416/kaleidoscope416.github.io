@@ -100,11 +100,11 @@ Tern 为每个标签创建的元素、它的用户代理默认样式，以及辅
 注：
 
 - **`form`** 绘制为一个普通的 `div`。使它成为表单的是分组：它内部的控件（不在嵌套 `form` 内的）是它的单选组和它的 [`values`](#form-values)。
-- **`input`** 永远不是文本输入框：`type = "checkbox"` 或 `"radio"` 绘制一个 `span` 控件。其他任何类型绘制一个空 `div` 并上报 `unknown el tag input type <type>`（缺少 `type` 时为 `unknown el tag input`）。要输入文本请使用 [        类型](/notes/tern/elements/input/)。
-- **`button`** 是真正的 `button` 元素（button role，由其内容命名），但在你给它 `actions` 之前它什么也不做。它开箱即用的外观与 [         类型](/notes/tern/elements/input/#button)一样，类 `primary`、`quiet`、`danger` 和 `sm` 选择其变体和尺寸（参见[默认外观](#default-look)）。在表单之外，请直接使用 `button` 类型：它额外带有图标、键帽、`busy` 和 `disabled` 原因。
-- **表格部件**（`table`、`thead`、`tbody`、`tr`、`th`、`td`）构建真正的表格布局。`colspan`（通过 `attrs` 设置）像 HTML 中那样跨列：一个单元格占据其行中前一个单元格之后的 `colspan` 列。缺失、为零或非数字的 `colspan` 按 1 计，且最多到 1000。跨列单元格的宽度等于其各列的宽度加上它们之间的间距；当其内容需要更多时，各列变宽，每列按其内容宽度的份额增加。`rowspan` 被接受但被忽略：每个单元格都只占一行。`scope` 不在允许列表中，所以每个 `th` 都读取为列标题。它们默认以 Tern 的细线和表头字体绘制。对于数据表格，请使用 [        类型](/notes/tern/elements/data/#table)，它自带尺寸调整、选择、滚动和复制。
+- **`input`** 永远不是文本输入框：`type = "checkbox"` 或 `"radio"` 绘制一个 `span` 控件。其他任何类型绘制一个空 `div` 并上报 `unknown el tag input type <type>`（缺少 `type` 时为 `unknown el tag input`）。要输入文本请使用 [`input` 类型](/notes/tern/elements/input/)。
+- **`button`** 是真正的 `button` 元素（button role，由其内容命名），但在你给它 `actions` 之前它什么也不做。它开箱即用的外观与 [`button` 类型](/notes/tern/elements/input/#button)一样，类 `primary`、`quiet`、`danger` 和 `sm` 选择其变体和尺寸（参见[默认外观](#default-look)）。在表单之外，请直接使用 `button` 类型：它额外带有图标、键帽、`busy` 和 `disabled` 原因。
+- **表格部件**（`table`、`thead`、`tbody`、`tr`、`th`、`td`）构建真正的表格布局。`colspan`（通过 `attrs` 设置）像 HTML 中那样跨列：一个单元格占据其行中前一个单元格之后的 `colspan` 列。缺失、为零或非数字的 `colspan` 按 1 计，且最多到 1000。跨列单元格的宽度等于其各列的宽度加上它们之间的间距；当其内容需要更多时，各列变宽，每列按其内容宽度的份额增加。`rowspan` 被接受但被忽略：每个单元格都只占一行。`scope` 不在允许列表中，所以每个 `th` 都读取为列标题。它们默认以 Tern 的细线和表头字体绘制。对于数据表格，请使用 [`table` 类型](/notes/tern/elements/data/#table)，它自带尺寸调整、选择、滚动和复制。
 - **`hr`** 不接受子节点，也不接受 `text`。
-- 没有 `a`、`img`、`textarea` 或 `select`。链接：`href` 通用属性，或 [       节点](/notes/tern/elements/text/)中的 `href` span；图片：[        类型](/notes/tern/elements/data/#image)。
+- 没有 `a`、`img`、`textarea` 或 `select`。链接：`href` 通用属性，或 [`text` 节点](/notes/tern/elements/text/)中的 `href` span；图片：[`image` 类型](/notes/tern/elements/data/#image)。
 - **在区域的顶层**，`el` 是一个 flex 项：`main` 是节点之间有 16px 间距的 flex 列，`ui.col` 也是 flex 列。那里的 inline 标签会被拉伸到全宽（顶层的 `mark` 涂满整行），margin 不折叠，而 `hr` 的 `auto` 侧边距会把它缩到没有。请像各菜谱那样，把你的元素放进一个容器 `el`（一个 `div` 或 `form`）中，以获得正常的块级流。
 
 只有这些默认样式的文本类标签，放在一个 `div` 内：
@@ -160,7 +160,7 @@ ui.el("p", { class = "lead", text = "Deploy to " }, {
 -- <p class="sf sf-el lead">Deploy to <strong class="sf sf-el">production</strong><span class="sf sf-el">?</span></p>
 ```
 
-`text` 是纯文本：没有 span、语气或链接。要带样式的文本段，请用 [       节点](/notes/tern/elements/text/)作为子节点。
+`text` 是纯文本：没有 span、语气或链接。要带样式的文本段，请用 [`text` 节点](/notes/tern/elements/text/)作为子节点。
 
 ### 控件
 
@@ -251,7 +251,7 @@ true, tags = {"a", "c"}}}`（`size` 存在但为 `nil`，所以 Lua 表不显示
 
 ### 任意 `el` 上的动作
 
-`actions` 作用于每个 `el`，不只是 `button`：一个 `div` 行、一个 `li`、一个 `td`。`{click = "show"}` 发送 `{ev = "action", id, act = "show"}`，按住了修饰键时带 `mods`，在表单内带 `values`。触发器是 `click` 和 `dblclick`（各一个动作 id；对带有 `dblclick` 的元素双击不会选中单词）和 `menu`（右键菜单的动作 id 列表，除非列出 `copy` 否则会得到一个 Copy 项）；参见[视图](/notes/tern/guides/views/)和[通用属性](/notes/tern/elements/)。Tern 为自己保留了 `toggle`、`copy`、`open`、`zoom` 和 `annotate`（`toggle`、`copy`、`open`、`zoom` 和 `annotate` 在没有可折叠、复制、打开、缩放或注释的对象时也以 `action` 事件到达），并把 `select` 和 `activate` 作为它们自己的事件发送；给你自己的动作选别的名字。对于单独的动作，[         类型](/notes/tern/elements/input/#button)是自然的选择；在表单内，无论它还是 `el` `button` 都会提交表单的 `values`。可点击的 `tr`（在其上设置 `actions`）默认获得悬停着色和指示手型光标；对于数据，`selectable` 的 [       ](/notes/tern/elements/data/#table) 用原生选择做到同样的事。
+`actions` 作用于每个 `el`，不只是 `button`：一个 `div` 行、一个 `li`、一个 `td`。`{click = "show"}` 发送 `{ev = "action", id, act = "show"}`，按住了修饰键时带 `mods`，在表单内带 `values`。触发器是 `click` 和 `dblclick`（各一个动作 id；对带有 `dblclick` 的元素双击不会选中单词）和 `menu`（右键菜单的动作 id 列表，除非列出 `copy` 否则会得到一个 Copy 项）；参见[视图](/notes/tern/guides/views/)和[通用属性](/notes/tern/elements/)。Tern 为自己保留了 `toggle`、`copy`、`open`、`zoom` 和 `annotate`（`toggle`、`copy`、`open`、`zoom` 和 `annotate` 在没有可折叠、复制、打开、缩放或注释的对象时也以 `action` 事件到达），并把 `select` 和 `activate` 作为它们自己的事件发送；给你自己的动作选别的名字。对于单独的动作，[`button` 类型](/notes/tern/elements/input/#button)是自然的选择；在表单内，无论它还是 `el` `button` 都会提交表单的 `values`。可点击的 `tr`（在其上设置 `actions`）默认获得悬停着色和指示手型光标；对于数据，`selectable` 的 [`table`](/notes/tern/elements/data/#table) 用原生选择做到同样的事。
 
 ```lua
 ui.el("li", { class = "file", text = path, actions = { click = "show", dblclick = "edit" } })
@@ -274,7 +274,7 @@ ui.el("li", { class = "file", text = path, actions = { click = "show", dblclick 
 - 单选按钮：一样的，圆形，选中时有一个白点。
 - 禁用：只在控件上 `opacity: 0.45`；其 label 文本保持绘制状态。启用的控件显示指示手型光标，禁用的显示箭头。
 - 无焦点环：控件从不获取焦点。
-- `button`：[         类型](/notes/tern/elements/input/#button)的 `md` 外观（28px，`500
+- `button`：[`button` 类型](/notes/tern/elements/input/#button)的 `md` 外观（28px，`500
   12.5px` sans，`--fill-2` 上的 `--t2` 带 `--l2` 环，8px 圆角）。类 `primary` 绘制渐变变体，`quiet` 绘制裸变体，`danger` 红色调，`sm` 22px 尺寸。带 `click` 或 `dblclick` 动作时显示指示手型光标。
 - `table`：`border-collapse: collapse` 加表格数字。`th` 是 `--t3` 颜色的 `500
   11.5px/24px` sans，左对齐，`padding: 0 7px`，下面是一条 `--l2` 细线；`td` 是 `padding: 3px 7px`，下面是一条 `--l1` 细线，最后一行下没有。带 `click` 动作的 `tr` 在悬停时着色 `--l1` 并显示指示手型光标。
@@ -468,7 +468,7 @@ tern.block.define("ask", {
 
 ## 菜谱：分段控件
 
-其盒子被隐藏的单选按钮，每个 label 绘制为一个分段。点击分段的任何位置都会翻转它的单选按钮，因为点击 label 会翻转其中的第一个控件，无论隐藏与否。用它来承载属于表单 `values` 的选择；要切换或过滤视图，`variant = "segmented"` 的 [      ](/notes/tern/elements/lists/#tabs) 无需 CSS 就能绘制同样的控件。
+其盒子被隐藏的单选按钮，每个 label 绘制为一个分段。点击分段的任何位置都会翻转它的单选按钮，因为点击 label 会翻转其中的第一个控件，无论隐藏与否。用它来承载属于表单 `values` 的选择；要切换或过滤视图，`variant = "segmented"` 的 [`tabs`](/notes/tern/elements/lists/#tabs) 无需 CSS 就能绘制同样的控件。
 
 ```lua
 local ui = tern.ui
@@ -590,4 +590,4 @@ grid({
 <img class="tn-dark" loading="lazy" decoding="async" src="../figures/elements-el-grid.dark.png" srcset="../figures/elements-el-grid.dark.png 2x" alt="Two columns: dim keys Branch, Commit and Status; values main, 4f2a9c1 and failing in red">
 </figure>
 
-要一个带 Tern 外观和复制功能的朴素键值列表，[     类型](/notes/tern/elements/data/#kv)更简短。
+要一个带 Tern 外观和复制功能的朴素键值列表，[`kv` 类型](/notes/tern/elements/data/#kv)更简短。

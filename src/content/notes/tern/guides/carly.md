@@ -94,7 +94,7 @@ An export that has an image for Carly returns its file's path; she looks at it
 with `see(path)` in her Lua call, so pictures enter her context only when she
 asks for them.
 
-Keep the credentials an export needs in [              ](/notes/tern/reference/api-window/#ternsecrets),
+Keep the credentials an export needs in [`tern.secrets`](/notes/tern/reference/api-window/#ternsecrets),
 not `tern.kv`: Carly's own VM cannot read them, only call the exports that use them.
 
 Export names match `[a-z][a-z0-9_]{0,23}`, at most 16 per plugin. Both `sig` and `doc`

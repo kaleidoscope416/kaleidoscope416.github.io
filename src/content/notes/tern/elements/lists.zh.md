@@ -179,7 +179,7 @@ return {
 | `label` | Spans | `""` | 行的文字。过滤命中在其中标记 |
 | `detail` | Spans | `""` | 标签之后的暗色文字；先伸缩、先截断 |
 | `value` | Spans | `""` | 右对齐文字（等宽数字，最多占行的 40%）。为空时隐藏 |
-| `icon` | `string` | 无 | 图标名（见 [      ](/notes/tern/elements/data/#icon)）；未知名称不显示图标 |
+| `icon` | `string` | 无 | 图标名（见 [`icon`](/notes/tern/elements/data/#icon)）；未知名称不显示图标 |
 | `hint` | `{ string }` | `{}` | 在末尾绘制为键帽的按键名，如 `{ "cmd", "enter" }`。仅显示：不绑定任何键 |
 | `disabled` | `boolean` | `false` | 使行变暗（`.off`、`aria-disabled="true"`），不接收指针事件，也不发送 `select` 或 `activate` |
 | `tone` | tone name | 无 | 设置 `data-tone`；为图标着色。可选 `neutral`、`accent`、`info`、`success`、`warning`、`error`、`pending`、`muted`、`user`；其他名称被忽略 |
@@ -262,7 +262,7 @@ ui.node("item", {
 板）。当节点承载的命令多到按钮放不下时（一个"…"按钮）、需要带单选组和勾选组的
 排序或视图菜单时、或者只有少数几个重要选项而每个都需要一句话说明时（如
 Promote、Roll back），用它。节点本身就是触发器：它绘制得像
-[        ](/notes/tern/elements/input/#button)，菜单悬挂在它下方。
+[`button`](/notes/tern/elements/input/#button)，菜单悬挂在它下方。
 
 行就是数据：一个动作可带 `icon`，快捷键 `keys` 绘制在右侧，标签下可有一行
 `detail`（富两行行），勾选（`checked`）或单选点（`radio` 指明其分组），子菜单
@@ -274,15 +274,15 @@ Promote、Roll back），用它。节点本身就是触发器：它绘制得像
 一起，用于较长的排序和过滤菜单。带 `detail` 的行在两种外观下都绘制为富行：图标
 放在柔和的方块里，标签叠在详情上方。
 
-它与 [    ](/notes/tern/elements/el/) 控件一样只响应指针：从不接收焦点，按键始终归你。点击会立即
+它与 [`el`](/notes/tern/elements/el/) 控件一样只响应指针：从不接收焦点，按键始终归你。点击会立即
 打开它；键盘驱动则用 `open` 和 `active`。
 
 下拉菜单绘制在节点内部，因此有滚动或裁剪的祖先（带 `max` 的 `list` 或列，或
 `scroll`）会在其边缘把菜单截断。滚动列表的行上的"…"菜单更适合作为该行的
 [`actions.menu`](#right-click-menus-actionsmenu)，Tern 会把它绘制为覆盖一切的
-原生菜单，或锚定到该行的 [         ](/notes/tern/elements/chrome/#overlay)。
+原生菜单，或锚定到该行的 [`overlay`](/notes/tern/elements/chrome/#overlay)。
 
-作为 `variant = "split"` 的 [         ](/notes/tern/elements/input/#buttons) 组的最后一个子节点，
+作为 `variant = "split"` 的 [`buttons`](/notes/tern/elements/input/#buttons) 组的最后一个子节点，
 菜单就是拆分按钮的菜单部分：给它 `icon = "chev"` 且不给 `text`，其触发器绘制为
 组内狭窄的最后一个分段（在 `primary` 动作旁设置 `trigger = "primary"`，两者共享
 同一渐变）。菜单从该分段打开，事件见下文。
@@ -676,7 +676,7 @@ end
 设置 `variant = "segmented"` 时，标签条变为分段控件：一个小井容纳作为分段的标签
 页，活动的一个在卡片面上抬起。它按标签自适应大小，而非拉伸。它用于过滤或切换单
 个视图显示的内容，放在视图的工具栏行（左边一句暗色说明，右边放控件）或卡片的头
-部（其 [     ](/notes/tern/elements/layout/#card)）；绝不做第二条导航条（见
+部（其 [`end`](/notes/tern/elements/layout/#card)）；绝不做第二条导航条（见
 [设计视图](/notes/tern/guides/design/#a-view-table-and-detail)）。
 
 **构建：**`tern.ui.node("tabs", { items = { … }, active = "…" })`。没有专用构
@@ -842,7 +842,7 @@ ui.node("nav", {
 
 | 属性 | 类型 | 默认值 | 含义 |
 | --- | --- | --- | --- |
-| `items` | `{ {id: string, label?: string, icon?: string, count?: string \| number, items?: { {id: string, label?: string, detail?: string \| number, icon?: string} }} }` | `{}` | 条目，按顺序。没有 `id` 的条目被跳过；`label` 默认为 `id`。`icon` 是 Tern 图标名（同 [      ](/notes/tern/elements/data/#icon) 类型）。`count` 显示为标签后的小型等宽数字药丸（活动条目上以强调色着色）。`items` 非空的条目有子项：它显示尖角并打开菜单，而不是被选中。子项的 `detail` 在 `pills` 菜单中是右对齐的暗色注记，在 `links` 面板中是描述行；子项的 `icon` 领起菜单行，或填入面板条目的方块 |
+| `items` | `{ {id: string, label?: string, icon?: string, count?: string \| number, items?: { {id: string, label?: string, detail?: string \| number, icon?: string} }} }` | `{}` | 条目，按顺序。没有 `id` 的条目被跳过；`label` 默认为 `id`。`icon` 是 Tern 图标名（同 [`icon`](/notes/tern/elements/data/#icon) 类型）。`count` 显示为标签后的小型等宽数字药丸（活动条目上以强调色着色）。`items` 非空的条目有子项：它显示尖角并打开菜单，而不是被选中。子项的 `detail` 在 `pills` 菜单中是右对齐的暗色注记，在 `links` 面板中是描述行；子项的 `icon` 领起菜单行，或填入面板条目的方块 |
 | `active` | `string` | 无 | 活动条目或子项的 `id`。子项的 id 也会把其父条目标记为活动 |
 | `open` | `string` | 无 | 其菜单或面板显示的条目（含子项）的 `id`。其他值不显示 |
 | `variant` | `"pills"` \| `"links"` | `"pills"` | 外观；其他值按 `"pills"` 处理 |
@@ -932,7 +932,7 @@ pills：高 26px，坐在内边距 3px、`--l1` 底色、11px 圆角的井里；
 最后一节是当前位置：它带 `aria-current="page"`，点击它不发送任何内容。点击其他
 任何一节都会发送带其 `id` 的 `select`；你进行导航并发送新路径。带 `href` 的面包
 屑在 ⌘ 点击时打开该链接，与通用
-[      ](/notes/tern/elements/#props-every-node-takes) 相同（普通点击仍然选中）。对某节来说
+[`href`](/notes/tern/elements/#props-every-node-takes) 相同（普通点击仍然选中）。对某节来说
 过长的标签（面包屑上限 220px，行变窄时收缩，当前一节最后收缩）会失去中间部分，
 如 `observabi…ay-ingest`，两端保留；完整标签是其工具提示。
 
@@ -982,7 +982,7 @@ ui.node("breadcrumb", {
 
 | 属性 | 类型 | 默认值 | 含义 |
 | --- | --- | --- | --- |
-| `items` | `{ {id: string \| number, label?: string, icon?: string, href?: string} }` | `{}` | 路径，根在前；最后一个条目是当前位置。没有 `id` 的条目被跳过；`label` 默认为 `id`。`icon` 是 Tern 图标名（同 [      ](/notes/tern/elements/data/#icon) 类型），在 `chevron` 外观和折叠菜单中绘制在标签之前。`href` 是 URL 或路径，⌘ 点击面包屑时打开 |
+| `items` | `{ {id: string \| number, label?: string, icon?: string, href?: string} }` | `{}` | 路径，根在前；最后一个条目是当前位置。没有 `id` 的条目被跳过；`label` 默认为 `id`。`icon` 是 Tern 图标名（同 [`icon`](/notes/tern/elements/data/#icon) 类型），在 `chevron` 外观和折叠菜单中绘制在标签之前。`href` 是 URL 或路径，⌘ 点击面包屑时打开 |
 | `variant` | `"chevron"` \| `"path"` | `"chevron"` | 外观；其他值按 `"chevron"` 处理 |
 | `max` | `number` | 无 | 最多显示的面包屑节数。更长的路径保留第一节和最后 `max - 1` 节（`1` 时只保留最后一节），其余折叠进"…"菜单。未设置、`0` 或非数字：从不折叠 |
 | `open` | `boolean` | `false` | 折叠菜单是否显示（仅在折叠面包屑存在时）。其变化时优先于用户的打开或关闭 |

@@ -202,7 +202,7 @@ A grid of rows under named columns, with a small sans header and hairlines betwe
 so a row whose cells change patches in place and the others stay mounted. With `selectable` the rows are pickable,
 as in a native app's table; headers can sort, and with `multi` the user picks several rows to act on at once; cells
 can hold text with a status dot or icon, a badge, a small button, a sparkline or a meter. Cells draw in the region's
-font: sans in a [              ](/notes/tern/protocol/surfaces/#open-and-close) region (columns marked `mono` add tabular figures).
+font: sans in a [`font: "sans"`](/notes/tern/protocol/surfaces/#open-and-close) region (columns marked `mono` add tabular figures).
 
 **Column sizing.** Tern measures each column's natural width: its widest cell (in cells of the cell font, a wide
 character such as Chinese, Japanese or Korean counting two; a meter or spark cell counts as 8, a button cell as its
@@ -226,9 +226,9 @@ both ends (paths drop directories first).
 | `{ text = …, dot = tone }` | The text after a 6px status dot in the tone's color |
 | `{ text = …, icon = name, tone = tone }` | The text after a 12px icon, in the tone's color (`--t3` without a tone) |
 | `{ badge = { text, tone? } }` | A [`badge`](#badge), 18px tall |
-| `{ button = { text, act, … } }` | A [        ](/notes/tern/elements/input/#button) of size `sm` |
-| `{ spark = { values, … } }` | A sparkline the height of the text, drawn as the [       ](/notes/tern/elements/motion/#chart) kind draws `spark` |
-| `{ meter = { … } }` | A thin bar across the cell, read the way the [       ](/notes/tern/elements/motion/#meter) kind reads the same props |
+| `{ button = { text, act, … } }` | A [`button`](/notes/tern/elements/input/#button) of size `sm` |
+| `{ spark = { values, … } }` | A sparkline the height of the text, drawn as the [`chart`](/notes/tern/elements/motion/#chart) kind draws `spark` |
+| `{ meter = { … } }` | A thin bar across the cell, read the way the [`meter`](/notes/tern/elements/motion/#meter) kind reads the same props |
 
 Sparklines and meters are 8 cells wide naturally and as wide as the column in a `grow` column. Hovering a cell with a
 `title` shows it. Everything fits the row's fixed height, so rows never grow.
@@ -236,7 +236,7 @@ Sparklines and meters are 8 cells wide naturally and as wide as the column in a 
 **Selectable rows.** With `selectable = true` rows take the pointer: they tint `--l1` on hover and show the pointing
 hand; a click sends `select` and a double click `activate`, each with the table's id as `id` and the row's `id` as
 `item`. The selection is yours: send the row's id back as `selected`, which draws the row on the neutral selection
-plate, no accent tint and no leading bar (as a selected [      ](/notes/tern/elements/lists/#item) row). When `selected` changes, the row
+plate, no accent tint and no leading bar (as a selected [`list`](/notes/tern/elements/lists/#item) row). When `selected` changes, the row
 scrolls into view (the nearest scroller moves) while the table is on screen; a table scrolled out of sight is left
 alone, so a selection set from elsewhere doesn't pull the page back to it. `selected` draws without `selectable`
 too, for a selection you move only by keys. A row with `disabled`
@@ -278,7 +278,7 @@ row. A row's `menu` lists right-click actions, each sent the same way, followed 
 tab-separated). These come from the table node, so one handler serves every row.
 
 **Durations.** There is no elapsed cell: write a duration as text (`4m 12s`) and send the view again as it grows; a
-diffed view only patches the cells that changed. The [         ](/notes/tern/elements/motion/#elapsed) kind is for outside tables.
+diffed view only patches the cells that changed. The [`elapsed`](/notes/tern/elements/motion/#elapsed) kind is for outside tables.
 
 **Long tables.** A long table mounts only the rows near what shows (rows have a fixed stride: one line plus 6px, the
 line being the region's: 18px in a sans region); the rows not mounted keep their place in the scroll height. Copying
@@ -343,11 +343,11 @@ picking several rows take the node form.
 `BadgeCell` is `{ badge = { text, tone?, title? } }`: a [`badge`](#badge) with that text, tone and tooltip, 18px tall.
 
 `ButtonCell` is `{ button = { text, act, icon?, keys?, variant?, disabled? } }`: a `size = "sm"`
-[        ](/notes/tern/elements/input/#button). `act` is the action its click sends (`"click"` without one); `icon`, `keys`, `variant`
+[`button`](/notes/tern/elements/input/#button). `act` is the action its click sends (`"click"` without one); `icon`, `keys`, `variant`
 and `disabled` read as on the `button` kind.
 
 `BarAction` is `{ act, text?, icon?, keys?, variant?, disabled?, title? }`: a `size = "sm"`
-[        ](/notes/tern/elements/input/#button) in the selection bar. `act` is the action its click sends (`"click"` without one); the
+[`button`](/notes/tern/elements/input/#button) in the selection bar. `act` is the action its click sends (`"click"` without one); the
 rest read as on the `button` kind. A disabled or busy button sends nothing.
 
 A cell table of another shape draws its `text` (or the `text` of the one table inside it); numbers and booleans draw
@@ -410,7 +410,7 @@ after Clear), and a `bar` button sends its `act` with the picks:
 
 `id` is the table node, `item` the row's `id`. A disabled row sends neither `select` nor `activate`; a disabled button
 cell sends nothing. On a `multi` table that is also `selectable`, a row click sends `select` after `change`. On a
-surface that is closed or opened with [              ](/notes/tern/protocol/surfaces/#open-and-close), headers, rows, the
+surface that is closed or opened with [`listen:false`](/notes/tern/protocol/surfaces/#open-and-close), headers, rows, the
 header box and the bar draw but neither flip nor send. Otherwise `actions` work as on any node.
 
 **Keyboard:** rows never take focus; keys go to your program, which drives the table through props: `picked` for
@@ -1100,7 +1100,7 @@ wins over an alias:
 
 A small mark for a person, a bot, an organization, a repository or a model provider. The default `circle` draws the
 initials of `text` on a two-hue gradient picked from `seed` (the same seed always gets the same colors, and these
-are exactly the marks the [        ](/notes/tern/elements/lists/#picker) draws, so a person looks alike everywhere in Tern). A `square`
+are exactly the marks the [`picker`](/notes/tern/elements/lists/#picker) draws, so a person looks alike everywhere in Tern). A `square`
 is a squircle tile tinted with the seed's hue and its initials in that hue's ink: reach for it for things rather
 than people (bots, orgs, repositories, CI). Either shows an `icon` instead of the initials (any Tern icon, or a
 `provider:<id>` logo in its own colors on a quiet well), and a `blob` picture over the face when one is given. A
@@ -1433,7 +1433,7 @@ Slides shown one at a time on a track that slides sideways. Use it for a handful
 flips through rather than reads side by side: the screenshots a run produced, a set of renders or charts, alternative
 designs to pick from. Its children are the slides: usually [`image`](#image) nodes, but any node works (a `card`, a
 `md` note, a `stats` row). Past a dozen slides, or when the user needs to compare them, use a [`table`](#table), a
-[      ](/notes/tern/elements/lists/#list) or a grid of cards instead.
+[`list`](/notes/tern/elements/lists/#list) or a grid of cards instead.
 
 Three looks. `peek` (the default) shows the current slide with the next one peeking in at the right edge, a glass
 `2 / 5` counter over the slide and a caption row under it: the slide's `title` (else its `alt`) and two small
@@ -1442,7 +1442,7 @@ previous/next buttons. It reads well in a chat or a log, where the peek says "th
 puts a filmstrip of thumbnails under the slide: an `image` slide's own picture, scaled; any other slide a generic tile
 with an icon. The current thumbnail is ringed in the accent.
 
-Navigation is local and immediate, like the [    ](/notes/tern/elements/el/#el) controls: an arrow, a caption-row button, a dot, a
+Navigation is local and immediate, like the [`el`](/notes/tern/elements/el/#el) controls: an arrow, a caption-row button, a dot, a
 thumbnail, a click on the peeking slide or a horizontal two-finger trackpad swipe moves the track at once (a .32 s
 glide; a cut under Tern's reduced motion or the system's) and the program hears `change` with the new index. The
 position the user chose stays until your program's `index` changes, which wins; a program that mirrors `change` into
@@ -1484,7 +1484,7 @@ zoom-on-click included); a click on another one brings it in.
 
 Nothing is sent for a move to the slide already shown, for a move your program made through `index`, or past an end
 without `loop`. A carousel on a surface that is closed or opened with
-[              ](/notes/tern/protocol/surfaces/#open-and-close) draws but does not move and sends nothing.
+[`listen:false`](/notes/tern/protocol/surfaces/#open-and-close) draws but does not move and sends nothing.
 
 **Keyboard:** the carousel never takes focus. To step it from the keyboard, handle the keys in your program (←/→,
 Home/End) and set `index`; show the keys with a [key legend](/notes/tern/guides/design/#a-key-legend).
@@ -1862,7 +1862,7 @@ body is not clickable.
 { ev = "action", id = "main.report", act = "remove" }
 ```
 
-On a surface that is closed or opened with [              ](/notes/tern/protocol/surfaces/#open-and-close) attachments draw
+On a surface that is closed or opened with [`listen:false`](/notes/tern/protocol/surfaces/#open-and-close) attachments draw
 but send nothing and do not fade on remove.
 
 **Keyboard:** attachments never take focus. Drive keyboard selection in your program (Backspace in the composer

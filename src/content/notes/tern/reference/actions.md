@@ -5,7 +5,7 @@ lang: 'en'
 published: true
 ---
 
-Every name a window plugin can pass to [               ](/notes/tern/reference/api-window/#ternoverride), [            ](/notes/tern/reference/api-window/#window-cx) and [           ](/notes/tern/reference/api-window/#ternbind). Commands are the palette's rows; actions are the wider set of names the keymap runs, which includes every command.
+Every name a window plugin can pass to [`tern.override`](/notes/tern/reference/api-window/#ternoverride), [`cx:command`](/notes/tern/reference/api-window/#window-cx) and [`tern.bind`](/notes/tern/reference/api-window/#ternbind). Commands are the palette's rows; actions are the wider set of names the keymap runs, which includes every command.
 
 ## Names at a glance
 
@@ -922,7 +922,7 @@ Run in the focused canvas block while its canvas holds the keys, outside its tex
 
 ## Plugin actions
 
-A window plugin's [              ](/notes/tern/reference/api-window/#terncommand) with id `say_hi` in plugin `hello` becomes the action `plugin.hello.say_hi`. The palette shows it by its `title`, in its `group` (default: the plugin's name). The action name can be bound with `tern.bind`, by any plugin, and in `settings.json` `keybinds`, and named by a status segment's `command`. It is not a built-in command, so `tern.override` and `cx:command` reject it.
+A window plugin's [`tern.command`](/notes/tern/reference/api-window/#terncommand) with id `say_hi` in plugin `hello` becomes the action `plugin.hello.say_hi`. The palette shows it by its `title`, in its `group` (default: the plugin's name). The action name can be bound with `tern.bind`, by any plugin, and in `settings.json` `keybinds`, and named by a status segment's `command`. It is not a built-in command, so `tern.override` and `cx:command` reject it.
 
 A function passed to `tern.bind` gets the action name `plugin.<plugin>.bind.<n>`, `n` counting that plugin's function binds from 0. This is why `bind` is not allowed as a command id.
 

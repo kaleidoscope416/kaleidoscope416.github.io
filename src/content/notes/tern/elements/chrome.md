@@ -17,7 +17,7 @@ panels floating over the view (popups, pickers, dialogs, sheets).
 | [`overlay`](#overlay) | `tern.ui.node("overlay", …)` | A glass card over the view, centered or anchored, optionally modal |
 
 None of these kinds has a dedicated builder; use
-[              ](/notes/tern/reference/ui/#node).
+[`tern.ui.node`](/notes/tern/reference/ui/#node).
 
 ## `status`
 
@@ -268,7 +268,7 @@ full sheet, or a sheet or drawer docked to an edge of the layer
 whole layer but lets the pointer through; inside it sit an optional dim
 backdrop (with `modal`) and the card.
 The card has an optional title row (`head`, with an `icon`, muted `meta` and
-`end` controls, as a [      ](/notes/tern/elements/layout/#card)'s head has), a body that
+`end` controls, as a [`card`](/notes/tern/elements/layout/#card)'s head has), a body that
 scrolls and holds the children, and an optional footer bar (`foot`) for the
 sheet's buttons. It arrives with a short pop (scale and fade, 220 ms), or a
 docked one slides in from its edge, and the backdrop fades in; under reduced

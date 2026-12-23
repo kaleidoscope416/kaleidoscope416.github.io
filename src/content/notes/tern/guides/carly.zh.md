@@ -90,7 +90,7 @@ call 句柄上。超出该固定签名的参数会失败；可变参数的导出
 带有给 Carly 的图片的导出返回其文件的路径；她在她的 Lua 调用中用
 `see(path)` 看它，所以图片只有在她开口要时才进入她的上下文。
 
-把导出需要的凭据放在 [              ](/notes/tern/reference/api-window/#ternsecrets)
+把导出需要的凭据放在 [`tern.secrets`](/notes/tern/reference/api-window/#ternsecrets)
 里，而不是 `tern.kv`：Carly 自己的 VM 读不到它们，只能调用使用
 它们的导出。
 

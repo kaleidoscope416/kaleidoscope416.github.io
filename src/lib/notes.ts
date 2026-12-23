@@ -74,15 +74,17 @@ function getNoteBilingualTitle(
   return null;
 }
 
+const DOC_ROOTS = ['tern', 'omp'];
+
 async function getNotes(
-  options: { includeTernSubdocs?: boolean } = {},
+  options: { includeSubdocs?: boolean } = {},
 ): Promise<NoteEntry[]> {
   const allNotes = await getVisibleNotes();
   const entryMap = new Map(allNotes.map((note) => [note.id, note]));
   const mainNotes = allNotes.filter((note) => !resolveCompanionTarget(note, entryMap));
-  const listedNotes = options.includeTernSubdocs
+  const listedNotes = options.includeSubdocs
     ? mainNotes
-    : mainNotes.filter((note) => !note.id.startsWith('tern/'));
+    : mainNotes.filter((note) => !DOC_ROOTS.some((root) => note.id.startsWith(`${root}/`)));
 
   // Newest first
   return listedNotes.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());

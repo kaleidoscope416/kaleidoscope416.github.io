@@ -88,7 +88,7 @@ has spans. If you don't set `aria`, the spinner gets `role="img"` and `aria-labe
 | Prop | Type | Default | Meaning |
 | --- | --- | --- | --- |
 | `style` | `"braille"` \| `"dots"` \| `"starburst"` \| `"orbit"` \| `"mark"` | `"braille"` | The indicator. An unknown value draws `braille` |
-| `label` | Spans (a string or a span list) | none | Text after the indicator. Span tokens and `fx` work as in [      ](/notes/tern/elements/text/) |
+| `label` | Spans (a string or a span list) | none | Text after the indicator. Span tokens and `fx` work as in [`text`](/notes/tern/elements/text/) |
 | `tone` | Tone | accent | Color of the indicator (`[data-tone]`) |
 | `aria` | string | label text or `"Working"` | Accessible name. Setting it also drops the automatic `role="img"` |
 
@@ -238,14 +238,14 @@ The shape of content that has not arrived yet: soft placeholder blocks where the
 or the stat tiles will be. Reach for it in place of a view whose data is on its way, sized like the view, so nothing
 jumps when the data lands: give it the view's `key` and swap the node for the real one in the same place. For work
 that has a name ("Fetching services…"), a [`shimmer`](#shimmer) or [`spinner`](#spinner) says more; for a list
-inside a `picker`, use its [                   ](/notes/tern/elements/lists/#picker).
+inside a `picker`, use its [`state = "loading"`](/notes/tern/elements/lists/#picker).
 
 `shape` picks what it stands for:
 
 - `text` (default): `lines` ragged lines, each one text line tall, the last one short.
 - `avatar`: a 32px disc beside a name line and a shorter line under it.
 - `rows`: `rows` table-like rows: a dot, a bar and a short value at the right edge, hairlines between.
-- `card`: `tiles` stat tiles side by side (a label, a value, a sub line), as [       ](/notes/tern/elements/data/#stats) draws them;
+- `card`: `tiles` stat tiles side by side (a label, a value, a sub line), as [`stats`](/notes/tern/elements/data/#stats) draws them;
   they wrap rather than squeeze.
 - `block`: one rounded rect (an image, a chart, an editor) filling the node: 72px tall unless the common `min` /
   `max` size it (`min = { h = "8lines" }`).
@@ -597,7 +597,7 @@ node's `--mt` color, and their width (2 px, 3 px at `lg`) follows the height a s
 | `at` | number 0–1 | Position on the track, clamped to 0–1. A mark without `at` is dropped |
 | `tone` | Tone | Tick color (`data-tone` on the tick) |
 | `title` | string | Tooltip (bar ticks only) |
-| `icon` | icon name | Bar only. Draws the icon on the track and breaks the track and fills around it, `--sf-mt-gap` wide (default 14 px). See [       in Data](/notes/tern/elements/data/) for icon names |
+| `icon` | icon name | Bar only. Draws the icon on the track and breaks the track and fills around it, `--sf-mt-gap` wide (default 14 px). See [`icon` in Data](/notes/tern/elements/data/) for icon names |
 | `act` | string | Bar only. A click on the tick sends `{ev:"action", id, act}` for the meter instead of its own `click` action (the tick gets `role="button"` and class `sf-act`) |
 
 On a ring, marks are short radial ticks. Block grids ignore marks. In a block grid, the parts fill cells in order.

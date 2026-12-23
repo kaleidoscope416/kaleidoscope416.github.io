@@ -24,7 +24,7 @@ published: true
 | [`buttons`](#buttons) | `tern.ui.node("buttons", …, buttons)` | 作为一个控件绘制的按钮组：合并、拆分或工具栏井 |
 | [`field`](#field) | `tern.ui.node("field", …, controls)` | 一个带标签的表单行：标签、控件，以及帮助或错误提示 |
 
-只有 `button` 有自己的构建器；其余的请用 [              ](/notes/tern/reference/ui/#node)。`tern.canvas` 拒绝这两种文本框：类型为 `editor` 或 `input`（或 `image`）的画布节点会报错 `canvas kind "editor" is not supported`。请在块的视图中使用它们。
+只有 `button` 有自己的构建器；其余的请用 [`tern.ui.node`](/notes/tern/reference/ui/#node)。`tern.canvas` 拒绝这两种文本框：类型为 `editor` 或 `input`（或 `image`）的画布节点会报错 `canvas kind "editor" is not supported`。请在块的视图中使用它们。
 
 ## 文本归程序所有
 
@@ -77,7 +77,7 @@ end
 
 TSP 允许终端在绘制的文本之上维护它自己的选区（⇧ 加方向键、⌘A、⌘C、拖动），对它施加编辑并以 `edit` 事件的形式发送（`{ev = "edit", id, from, to, text, cursor, len}`，用 `text` 替换 `from..to`，插入符在 `cursor`，`len` 是计算它时所依据的文本长度），并把 ⌃Z 作为 `undo` 事件接收（`{ev = "undo", id}`）。针对 `typo` 装饰的拼写检查上下文菜单也以 `edit` 事件回应。
 
-Tern 只对 `hello` 列出 `edit` 特性（以及用于 ⌃Z 的 `undo`）的程序开启这些，只在没有 `mode` 且非 `readonly` 的字段上，并且只在用户的“设置 › 终端 › 本机撰写编辑”（Settings › Terminal › Native composer editing）开启时。一个块在其定义的 `features`（[          ](/notes/tern/reference/api-host/#blockdef)）中列出这些特性；没有它们时（默认情况）：
+Tern 只对 `hello` 列出 `edit` 特性（以及用于 ⌃Z 的 `undo`）的程序开启这些，只在没有 `mode` 且非 `readonly` 的字段上，并且只在用户的“设置 › 终端 › 本机撰写编辑”（Settings › Terminal › Native composer editing）开启时。一个块在其定义的 `features`（[`BlockDef`](/notes/tern/reference/api-host/#blockdef)）中列出这些特性；没有它们时（默认情况）：
 
 - 每一个键，包括 ⇧ 方向键、⌘A 和 ⌃Z，都会到达你的 `key` 处理器；
 - 没有本机选区：请用 `anchor` 自己绘制一个；
@@ -142,7 +142,7 @@ tern.ui.node("editor", {
 | `text` | string | `""` | 文本。主文本：只追加的差异发送一个追加操作 |
 | `cursor` | number (UTF-16) | 文本末尾 | 插入符位置。收敛到文本内 |
 | `anchor` | number (UTF-16) 或 nil | nil | 选区锚点；选区是 `anchor`..`cursor`，先后皆可；相等或 nil 时无选区 |
-| `decor` | `{ {from, to, s, fx?, blob?} }` | `{}` | 装饰：UTF-16 区段 `from`..`to` 以区段记号 `s` 设置样式（空格分隔，见[文本](/notes/tern/elements/text/)）；`fx` 是一个区段效果（`shimmer`、`pulse`）；`blob` 是你发送过的图像 blob 的 id（如 [       ](/notes/tern/elements/data/#image)），该区段代表它，比如绘制成一个记号的附件：复制该区段就复制图像（[本机编辑](#native-editing-edit-and-undo)）。空区段被忽略；重叠的条目按顺序合并记号。`typo` 标记一个拼写错误 |
+| `decor` | `{ {from, to, s, fx?, blob?} }` | `{}` | 装饰：UTF-16 区段 `from`..`to` 以区段记号 `s` 设置样式（空格分隔，见[文本](/notes/tern/elements/text/)）；`fx` 是一个区段效果（`shimmer`、`pulse`）；`blob` 是你发送过的图像 blob 的 id（如 [`image`](/notes/tern/elements/data/#image)），该区段代表它，比如绘制成一个记号的附件：复制该区段就复制图像（[本机编辑](#native-editing-edit-and-undo)）。空区段被忽略；重叠的条目按顺序合并记号。`typo` 标记一个拼写错误 |
 | `ghost` | string | `""` | 绘制在插入符之后右侧的暗淡内联补全后缀 |
 | `placeholder` | string 或 spans | `""` | 在 `text` 为空（且没有 `ghost`）时显示的暗淡文本；区段记号可为它设置样式（`em` 表示斜体）。它的纯文本也是 `aria-placeholder` |
 | `prompt` | spans | 无 | 第一行之前的区段（`> `，一个 shell 提示符） |
@@ -754,7 +754,7 @@ select 在 `col` 中保持 `align-self: flex-start`，并且在每种区域（�
 
 Tern 在节点被绘制期间记住那份打开状态和挑选，并在你的 `open` 或 `value` 相对它最后绘制的内容发生变化之前，把它们画在你的属性之上：把 `change` 镜像到 `value`、把 `toggle` 镜像到 `open`，你就一直是所有者。在打开的组合框的搜索行中点击会让它保持打开（键在那里输入）。一个被禁用的 select，以及处于已关闭面板或以 `listen = false` 打开的面板上的任何 select，绘制但什么都不打开、什么都不发送。
 
-**输入到组合框。** 搜索行是画出来的，不是原生字段，与 [        ](/notes/tern/elements/lists/#picker) 的那行完全一样：你的 `key` 处理器持有查询和它的插入符，把它们作为 `query` 和 `cursor` 送回来，并自己过滤 `options`（Tern 标记的是同一文本）。用 input 类型的[键处理器](#input)作为编辑查询的模型；搜索行中不提供 ⌘C、选区和输入法合成。一个典型的键盘模型：
+**输入到组合框。** 搜索行是画出来的，不是原生字段，与 [`picker`](/notes/tern/elements/lists/#picker) 的那行完全一样：你的 `key` 处理器持有查询和它的插入符，把它们作为 `query` 和 `cursor` 送回来，并自己过滤 `options`（Tern 标记的是同一文本）。用 input 类型的[键处理器](#input)作为编辑查询的模型；搜索行中不提供 ⌘C、选区和输入法合成。一个典型的键盘模型：
 
 | 键 | 关闭时 | 打开时 |
 | --- | --- | --- |
@@ -1339,7 +1339,7 @@ TSX（TypeScript SDK）中相同的内容：
 
 ## `switch`
 
-Tern 外观的一个开/关设置，与 Tern 自己的设置里用的开关相同。点击开关或它的标签会立即翻转它并发送 `change`；你的程序保持状态并以 `on` 回应。当一项选择立即生效（换行、跟随输出、遥测）时用它；对随表单提交的选择，用 [     复选框](/notes/tern/elements/el/)。
+Tern 外观的一个开/关设置，与 Tern 自己的设置里用的开关相同。点击开关或它的标签会立即翻转它并发送 `change`；你的程序保持状态并以 `on` 回应。当一项选择立即生效（换行、跟随输出、遥测）时用它；对随表单提交的选择，用 [`el` 复选框](/notes/tern/elements/el/)。
 
 三种外观：`default` 是 kit 的 36×22 开关，带 `label`（及其下方的 `hint`）时它填满所在行成为一个设置行：文字在左，开关在右。`compact` 是 26×15 的开关，标签在它右边，用于密集列表和工具栏。`segment` 是双态的分段控件，Off | On，在等宽区域里也读得清楚；`labels` 重命名两侧。
 
@@ -1456,7 +1456,7 @@ Tern 外观的一个按钮：一个标签、一个可选的前导图标，以及
 | --- | --- | --- | --- |
 | `text` | string | `""` | 标签。带 `icon` 时为空画出一个仅图标按钮：给它 `title` 或 `aria` |
 | `icon` | 图标名 | 无 | [Tern 的图标集](/notes/tern/elements/data/#icon-names)中的前导图标：14px，`sm` 时 12px |
-| `keys` | `{ string }` | 无 | 标签之后的键帽，命名方式与 [     ](/notes/tern/elements/data/#kbd) 相同。只用于显示：键由你的程序处理。没有 `title` 时，工具提示是标签和键（`Refresh  R`） |
+| `keys` | `{ string }` | 无 | 标签之后的键帽，命名方式与 [`kbd`](/notes/tern/elements/data/#kbd) 相同。只用于显示：键由你的程序处理。没有 `title` 时，工具提示是标签和键（`Refresh  R`） |
 | `variant` | `"default"` \| `"primary"` \| `"quiet"` \| `"danger"` | `"default"` | 外观（下文）。其他值按 `default` 读取 |
 | `size` | `"sm"` \| `"md"` | `"md"` | `md` 高 28px，用于头部、条栏和表单；`sm` 高 22px，用于行和内联使用 |
 | `on` | boolean | `false` | 一个按下的切换：类 `on`，`aria-pressed="true"`，以强调色调绘制 |
@@ -1624,12 +1624,12 @@ TSX（TypeScript SDK）中相同的内容：
 | `variant` | 外观 | 用途 |
 | --- | --- | --- |
 | `joined` | 所有子节点共享一个 `--l2` 细线环和 8px 的外侧圆角，它们之间是 `--l2` 细线分隔；子节点失去自己的环和内圆角。`on` 的子节点染 `--accent` 12%，`danger` 的染 `--bad` 7%，`primary` 的保留渐变 | 相关的动作（撤销/重做）、步进器（← 今天 →）、由 `on` 切换组成的视图切换 |
-| `split` | 两个子节点的 `joined`：动作，然后是一个 28px（`sm` 时 22px）的菜单部分，画成 `--t3`：一个仅图标的 `chev` 按钮，或一个 [      ](/notes/tern/elements/lists/#menu) 节点（它的触发器画成该部分，它的菜单从那里打开，所以选项不需要程序往返）。两个 `primary` 子节点（一个 `trigger = "primary"` 的 `menu` 也算）读作一个药丸：渐变横跨动作部分，菜单部分持有它的末色，中间被一条 28% 的 `--grad-ink` 细线分开 | 带选项的动作：Deploy ▾、Run ▾ |
+| `split` | 两个子节点的 `joined`：动作，然后是一个 28px（`sm` 时 22px）的菜单部分，画成 `--t3`：一个仅图标的 `chev` 按钮，或一个 [`menu`](/notes/tern/elements/lists/#menu) 节点（它的触发器画成该部分，它的菜单从那里打开，所以选项不需要程序往返）。两个 `primary` 子节点（一个 `trigger = "primary"` 的 `menu` 也算）读作一个药丸：渐变横跨动作部分，菜单部分持有它的末色，中间被一条 28% 的 `--grad-ink` 细线分开 | 带选项的动作：Deploy ▾、Run ▾ |
 | `toolbar` | 一个柔和的井（`--t1` 5%，10px 圆角，3px 内边距）装着彼此相距 4px 的素按钮：26px 见方的图标按钮（`sm` 时 22px），`--t3` 图标，悬停 `--l2`；`on` 的按钮在 14% 强调色调上画 `--accent` | 窗格的工具条：轮廓、查找、预览、更多 |
 
 每个分段有自己的悬停和按压色调（按压以着色代替缩放，所以邻居不动）；被禁用的分段以 45% 不透明度绘制（工具栏中 40%），忙碌的显示按钮的旋转指示。
 
-**子节点：** `button` 节点，按顺序；`split` 组的最后一个子节点可以是一个 [      ](/notes/tern/elements/lists/#menu)。其他类型画在这一行里但不被重新设计样式。
+**子节点：** `button` 节点，按顺序；`split` 组的最后一个子节点可以是一个 [`menu`](/notes/tern/elements/lists/#menu)。其他类型画在这一行里但不被重新设计样式。
 
 **事件：** 没有自己的。每个子节点像单独的 [`button`](#button) 那样发送它的 `action`（`{ ev = "action", id = "<the button's id>", act = … }`）；被禁用和忙碌的子节点什么也不发送。`menu` 部分发送 `menu` 类型的 `toggle` 和 `action` 事件。
 
@@ -1657,7 +1657,7 @@ TSX（TypeScript SDK）中相同的内容：
 
 ## `field`
 
-一个带标签的表单行：标签、控件（或几个），以及一条直到你的程序说出了问题之前是帮助文字的线。任何控件需要一个名字时用它：面板中的表单、设置列表、对话框的字段。它是纯粹的布局和状态：子节点是普通控件（[`input`](#input)、[`editor`](#editor)、[`select`](#select)、[`date`](#date)、[`otp`](#otp)、[`switch`](#switch)、按钮、[    ](/notes/tern/elements/el/) 复选框），保留自己的属性和事件。字段只画它们周围的文字，并在 `error` 或 `warning` 时以红或琥珀色圈住坐在里面的那个控件，所以你从不需要在控件本身上设一个错误属性。
+一个带标签的表单行：标签、控件（或几个），以及一条直到你的程序说出了问题之前是帮助文字的线。任何控件需要一个名字时用它：面板中的表单、设置列表、对话框的字段。它是纯粹的布局和状态：子节点是普通控件（[`input`](#input)、[`editor`](#editor)、[`select`](#select)、[`date`](#date)、[`otp`](#otp)、[`switch`](#switch)、按钮、[`el`](/notes/tern/elements/el/) 复选框），保留自己的属性和事件。字段只画它们周围的文字，并在 `error` 或 `warning` 时以红或琥珀色圈住坐在里面的那个控件，所以你从不需要在控件本身上设一个错误属性。
 
 三种外观，每种 `variant` 一个：
 

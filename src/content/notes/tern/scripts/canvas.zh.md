@@ -28,7 +28,7 @@ published: true
 | `canvas draw <x,y> <x,y> …` | 在第一个点按下，用当前工具拖过其余各点。 |
 | `canvas rect <x> <y> <w> <h>` | 画一个矩形（矩形工具，然后一次拖动）。 |
 | `canvas text <x> <y> "<text>"` | 用文本工具点击并键入文本。 |
-| `canvas key <chord>` | 按其 id 运行一个画布组合键（`undo`、`group`、`copy`、`zoom_to_fit`；参见 [          ](/notes/tern/reference/actions/#canvas-blocks-canvas)），或按下画布自己接收的一个键：`escape`、`delete`、`enter`、`space`、`tab`、`left`、`right`、`up`、`down`。 |
+| `canvas key <chord>` | 按其 id 运行一个画布组合键（`undo`、`group`、`copy`、`zoom_to_fit`；参见 [`canvas.*`](/notes/tern/reference/actions/#canvas-blocks-canvas)），或按下画布自己接收的一个键：`escape`、`delete`、`enter`、`space`、`tab`、`left`、`right`、`up`、`down`。 |
 | `canvas select-all` | 选中所有形状。 |
 | `canvas look clean\|mono\|sketch` | 设置画布的外观风格。 |
 

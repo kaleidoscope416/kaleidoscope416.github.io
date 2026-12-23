@@ -196,7 +196,7 @@ return ui.node("row", { gap = "md", align = "baseline" }, {
 
 圆角盒子，带一条由 `tone` 染色的细线描边、一个头部行和一个主体：即一块面板。头部从左到右显示：图标（`icon`，否则由 `role` 推断）、头部内容、弱化的 `meta`，然后在其右端是 `end` 子节点（你的控件）、状态徽标和一个折叠箭头。主体在列中容纳其余子节点，子节点之间是 `--sf-inner-gap`（8px），并缩进到与头部文本对齐：有图标时 `padding: 0 12px 10px 36px`，没有时 `0 12px 10px`（`noic` 类；omp 自己的卡片保留其内边距）。在一个应用中，卡片是一个对象（所选项的详情、一条确认条、一个错误），绝不是包住表格、`stats` 条或另一张卡片的框；什么东西放在哪里，见[设计视图](/notes/tern/guides/design/#cards)。
 
-**头部控件。** `end` 指定卡片自己的一个子节点（按 id，与 `head` 一样）；Tern 把它画在头部右侧而不是主体里：一排 [        ](/notes/tern/elements/input/#button)、分段式 [      ](/notes/tern/elements/lists/#tabs)、一个 [       ](/notes/tern/elements/data/#badge)。点击它绝不会折叠可折叠卡片。`meta` 是绘制在头部内容之后的文字，颜色 `--t3`（无衬线区域中为 12.5px 无衬线字体），与之相距 8px：计数、版本号、"2 分钟前更新"。
+**头部控件。** `end` 指定卡片自己的一个子节点（按 id，与 `head` 一样）；Tern 把它画在头部右侧而不是主体里：一排 [`button`](/notes/tern/elements/input/#button)、分段式 [`tabs`](/notes/tern/elements/lists/#tabs)、一个 [`badge`](/notes/tern/elements/data/#badge)。点击它绝不会折叠可折叠卡片。`meta` 是绘制在头部内容之后的文字，颜色 `--t3`（无衬线区域中为 12.5px 无衬线字体），与之相距 8px：计数、版本号、"2 分钟前更新"。
 
 `end` 是 Luau 关键字，所以该属性写作 `["end"] = …`。各 SDK 为 `end`（以及 `head`）接受一个节点：它会把该节点作为键为 `end`（或 `head`）的卡片子节点加入，并发送其 id。
 
@@ -234,7 +234,7 @@ return ui.col({
 
 **角色图标。** `icon` 直接指定头部图标（[图标名](/notes/tern/elements/data/#icon-names)），优先于角色推断的图标。没有它时，`role` 决定图标：`lens.<family>…` 角色按 family 映射（`lens.git.log` → branch，未知 family → terminal），`omp.tool.<tool>…` 按 tool 映射（未知 tool → plug），其他角色按其第二个点号分隔段——当 Tern 有该名字的图标时（`omp.user` → user，`plugin.search.results` → search，`plugin.bash` → terminal）。已知名字包括 `bash`、`shell`、`edit`、`read`、`search`、`web`、`todo`、`task`、`user` 和 `error`。多数插件角色不指定图标（`plugin.ci.job` 读到的是 `ci`），因此图标占位保持隐藏。图标取色调色（中性或未设色调的卡片用 `--t3`）。
 
-**状态徽标。** `status` 是 `pending`（时钟，"等待中"）、`running`（脉动圆点，"运行中"）、`done`（对勾，"完成"）、`error`（叉号，"失败"）或 `cancelled`（停止，"已取消"）之一。其他值不显示徽标。卡片自己不绘制计时器：需要在头部放一个 [         ](/notes/tern/elements/motion/#elapsed) 节点。
+**状态徽标。** `status` 是 `pending`（时钟，"等待中"）、`running`（脉动圆点，"运行中"）、`done`（对勾，"完成"）、`error`（叉号，"失败"）或 `cancelled`（停止，"已取消"）之一。其他值不显示徽标。卡片自己不绘制计时器：需要在头部放一个 [`elapsed`](/notes/tern/elements/motion/#elapsed) 节点。
 
 所有色调，其中部分带状态：
 
@@ -294,7 +294,7 @@ return {
 
 **折叠状态是本地的。** 用户的翻转立即生效，无需往返，并由节点的 `key` 在其兄弟节点之间记忆（没有 key 时用其 id），不是整个表面范围。删除后重新添加一张 id 不同但 key 相同、位于同一父级下的卡片，会保留折叠状态；相同 key 在另一父级下有独立状态。`collapsed` 属性设定初始状态；一旦用户翻转，本地状态占优，直到你的视图发送一个*不同*的 `collapsed` 值将其重置（再次发送相同的值没有任何效果）。程序会收到 `toggle` 事件。
 
-**内部预览。** 自带 `preview` 的类型（`ansi`、`code`）只在折叠状态下应用它：在展开的可折叠卡片、section 或 [      ](/notes/tern/elements/work/#tool) 内（树上最近的一个），它们的预览让位、完整显示；一旦该容器折叠（通过点击或程序的 `collapsed`），它们又重新截断。该容器处于折叠状态时，它们的按钮显示"展开"，替代"还有 N 行" / "更早的 N 行"，并打开该容器（`toggle` 事件，等同点击头部），而不是只展开自己的块。
+**内部预览。** 自带 `preview` 的类型（`ansi`、`code`）只在折叠状态下应用它：在展开的可折叠卡片、section 或 [`tool`](/notes/tern/elements/work/#tool) 内（树上最近的一个），它们的预览让位、完整显示；一旦该容器折叠（通过点击或程序的 `collapsed`），它们又重新截断。该容器处于折叠状态时，它们的按钮显示"展开"，替代"还有 N 行" / "更早的 N 行"，并打开该容器（`toggle` 事件，等同点击头部），而不是只展开自己的块。
 
 **构建方式：** `tern.ui.card(head, children)`（见 [UI 构建器](/notes/tern/reference/ui/#layout)），然后在 `p` 上设置属性，或 `tern.ui.node("card", { head = …, status = "running", collapsible = true }, children)`。
 
@@ -476,7 +476,7 @@ return { main = ui.col({ env("env", false), env("env2", true) }) }
 
 ## `split`
 
-用户可调整大小的窗格：每个子节点是一个窗格，两个窗格之间有一个供指针拖动的手柄。当两三个视图共享空间、且应由用户决定各占多少时用它：文件列表与文件并排、查询与其结果上下排布、会话与详情并排。固定布局用带 `basis` 的 `row` 或 `col`；一次只显示一个视图则用 [      ](/notes/tern/elements/lists/#tabs)。
+用户可调整大小的窗格：每个子节点是一个窗格，两个窗格之间有一个供指针拖动的手柄。当两三个视图共享空间、且应由用户决定各占多少时用它：文件列表与文件并排、查询与其结果上下排布、会话与详情并排。固定布局用带 `basis` 的 `row` 或 `col`；一次只显示一个视图则用 [`tabs`](/notes/tern/elements/lists/#tabs)。
 
 三种外观。`hairline`（默认）是一个带框盒子，窗格之间有一条 1px 分隔线；悬停分隔线时它会染色并显示一个握把，按住时变成强调色，并出现一个玻璃质感的提示气泡显示两个窗格的占比。`gutter` 让每个窗格成为独立卡片，相距 6px，间隙中有虚线握把。`tiles` 让每个窗格成为相距 8px 的卡片，间隙本身就是手柄：悬停时其中出现一条强调色线，按住时保持显示。
 
@@ -546,7 +546,7 @@ return {
 
 `value` 中每个窗格一个比例（四位小数），按实际绘制测量，因此已应用最小值。双击任何手柄会把所有窗格恢复到 `sizes`，若有变化则发送带这些值的 `change`。
 
-窗格立即跟随指针，split 通过 `key` 保留用户的占比，直到程序发送的 `sizes` 与上一次绘制的不同；那时 `sizes` 胜出。要持久化布局，保存 `value`，下次作为 `sizes` 传入；若双击应回到某个默认值，则另存一份默认。已关闭的表面或以 `listen = false` 打开的表面上的 split（见[表面](/notes/tern/protocol/surfaces/#open-and-close)）会绘制手柄，但不能移动，也不发送任何事件。在 [canvas](/notes/tern/reference/api-window/#canvas-cx) 中，Tern 直接把 `value` 保留为 split 的 `sizes`，并通过 [                ](/notes/tern/reference/events/#canvas_resized) 通知拥有该窗口的插件。
+窗格立即跟随指针，split 通过 `key` 保留用户的占比，直到程序发送的 `sizes` 与上一次绘制的不同；那时 `sizes` 胜出。要持久化布局，保存 `value`，下次作为 `sizes` 传入；若双击应回到某个默认值，则另存一份默认。已关闭的表面或以 `listen = false` 打开的表面上的 split（见[表面](/notes/tern/protocol/surfaces/#open-and-close)）会绘制手柄，但不能移动，也不发送任何事件。在 [canvas](/notes/tern/reference/api-window/#canvas-cx) 中，Tern 直接把 `value` 保留为 split 的 `sizes`，并通过 [`canvas_resized`](/notes/tern/reference/events/#canvas_resized) 通知拥有该窗口的插件。
 
 ```lua
 -- event(state, ev, cx)
@@ -679,7 +679,7 @@ if ev.ev == "scroll" and ev.id == "main.chat" and ev.value.top < 200 and not sta
 end
 ```
 
-**键盘：** 节点从不获得焦点。程序用 [         操作](/notes/tern/protocol/documents/#frame-ops)对其 id（或其中任何节点）滚动盒子：`"page-up"`、`"page-down"`、`"line-up"`、`"line-down"`、`"start"`、`"end"`。区块中用 `cx:frame({ { "scroll", "main.log", "page-up" } })`。`"end"` 重新固定一个固定视图（用户发送消息时这样做）。`pinned` 直接设定固定状态。
+**键盘：** 节点从不获得焦点。程序用 [`scroll` 操作](/notes/tern/protocol/documents/#frame-ops)对其 id（或其中任何节点）滚动盒子：`"page-up"`、`"page-down"`、`"line-up"`、`"line-down"`、`"start"`、`"end"`。区块中用 `cx:frame({ { "scroll", "main.log", "page-up" } })`。`"end"` 重新固定一个固定视图（用户发送消息时这样做）。`pinned` 直接设定固定状态。
 
 **无障碍：** 固定视图的滚动器是 `role="log"`（新子节点以礼貌方式播报）。徽标和药丸是按钮，按其功能命名（"下方还有 4 行，向下滚动"、"2 条新消息，跳到最新"），不显示时对辅助技术隐藏；滚动条是装饰性的。
 
@@ -714,7 +714,7 @@ end
 
 ## `empty`
 
-窗格、卡片、列表或放置目标在还没有内容时显示的东西。它用标题说明缺了什么，用一行弱化文字说明原因（或该做什么），并把填充它的操作作为自己的子节点，通常是一个 [        ](/notes/tern/elements/input/#button)。用它在缺少数据的视图位置显示，而不是摆在旁边；保留视图的 key，空状态和内容就在同一位置轮流出现。
+窗格、卡片、列表或放置目标在还没有内容时显示的东西。它用标题说明缺了什么，用一行弱化文字说明原因（或该做什么），并把填充它的操作作为自己的子节点，通常是一个 [`button`](/notes/tern/elements/input/#button)。用它在缺少数据的视图位置显示，而不是摆在旁边；保留视图的 key，空状态和内容就在同一位置轮流出现。
 
 它是每个视图都有的[四种状态](/notes/tern/guides/design/#the-four-states)之一（加载、空、错误、成功）：`tone = "error"` 使它成为整个窗格的错误状态，子节点中带一个"重试"按钮。
 

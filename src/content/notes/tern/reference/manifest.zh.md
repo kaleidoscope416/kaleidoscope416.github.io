@@ -222,7 +222,7 @@ CSS 解析错误不是清单错误：样式表照常安装，窗口记录 `plugi
 
 ### 本地化
 
-翻译文件名为 `<locale>.toml` 或 `<locale>.json`（例如 `ja.toml` 或 `fr-CA.json`）。VM 把它们加载进 [           ](/notes/tern/reference/api-shared/#localization)。`locales` 相对包根，并在该目录存在时默认为 `locales/`。`default_locale` 是一个语言标签，用作 `tern.i18n` 中消息的兜底。
+翻译文件名为 `<locale>.toml` 或 `<locale>.json`（例如 `ja.toml` 或 `fr-CA.json`）。VM 把它们加载进 [`tern.i18n`](/notes/tern/reference/api-shared/#localization)。`locales` 相对包根，并在该目录存在时默认为 `locales/`。`default_locale` 是一个语言标签，用作 `tern.i18n` 中消息的兜底。
 
 把本地化元数据直接放在 `plugin.toml` 里：
 
@@ -242,7 +242,7 @@ title = "ポッド"
 
 ## `[[blocks]]`
 
-每个表声明一种 block 类型，kind 为 `<plugin>.<id>`。host 入口必须用 [                   ](/notes/tern/reference/api-host/#ternblockdefine) 定义它；声明则是面板、"打开方式"菜单和路由决策在每个副本上看到的东西。
+每个表声明一种 block 类型，kind 为 `<plugin>.<id>`。host 入口必须用 [`tern.block.define`](/notes/tern/reference/api-host/#ternblockdefine) 定义它；声明则是面板、"打开方式"菜单和路由决策在每个副本上看到的东西。
 
 | 键 | 类型 | 必需 | 默认 | 规则与含义 |
 | --- | --- | --- | --- | --- |
@@ -275,7 +275,7 @@ title = "ポッド"
 
 ## `[[lenses]]`
 
-每个表声明一个命令 lens，id 为 `plugin.<plugin>.<id>`，以及它认领的、针对命令行的 glob。host 入口必须用 [                  ](/notes/tern/reference/api-host/#ternlensdefine) 定义它。
+每个表声明一个命令 lens，id 为 `plugin.<plugin>.<id>`，以及它认领的、针对命令行的 glob。host 入口必须用 [`tern.lens.define`](/notes/tern/reference/api-host/#ternlensdefine) 定义它。
 
 | 键 | 类型 | 必需 | 默认 | 规则与含义 |
 | --- | --- | --- | --- | --- |

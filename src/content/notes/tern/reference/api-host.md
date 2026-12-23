@@ -100,7 +100,7 @@ key reaches `key`, a click in the focused field does nothing and no prompt
 reaches the block.
 
 `mode` is not a handler: it is the surface's
-[      ](/notes/tern/protocol/surfaces/#open-and-close). `"screen"`, the default,
+[`mode`](/notes/tern/protocol/surfaces/#open-and-close). `"screen"`, the default,
 fills the pane; `"inline"` grows down the pane like a terminal transcript,
 `main` scrolling with the pane's scrollback while `dock` stays at its bottom.
 An inline block starts on a cleared pane. Clearing the pane (Clear screen and
@@ -117,7 +117,7 @@ or they cannot prompt it.
 
 `font` is not a handler either: `"sans"` draws the block's regions in the UI
 face (`"mono"`, the default, in the terminal's), as a TSP surface's
-[      ](/notes/tern/protocol/surfaces/#open-and-close) does. Apps should use it; see
+[`font`](/notes/tern/protocol/surfaces/#open-and-close) does. Apps should use it; see
 [Designing Views](/notes/tern/guides/design/#typography).
 
 `init` receives:
@@ -204,7 +204,7 @@ last view stays on screen:
 | `c` not a list | ``<id>: `c` must be a list, got …`` |
 | Two siblings with the same key | `<id>: duplicate child key "<key>"` |
 
-Build nodes with [         ](/notes/tern/reference/ui/). See [Building Views](/notes/tern/guides/views/).
+Build nodes with [`tern.ui`](/notes/tern/reference/ui/). See [Building Views](/notes/tern/guides/views/).
 
 ### `Key`
 
@@ -253,7 +253,7 @@ changes) does not:
 | `select` | A node's `select` action runs | `id`, `item` |
 | `activate` | A node's `activate` action runs (double-click, Enter) | `id`, `item` |
 | `toggle` | A collapsible node is opened or closed (Tern flips it locally) | `id`, `key`, `collapsed` |
-| `input` | A `slider` with `input = true` reaches a new value while dragged ([        ](/notes/tern/elements/input/#slider)) | `id`, `value` |
+| `input` | A `slider` with `input = true` reaches a new value while dragged ([`slider`](/notes/tern/elements/input/#slider)) | `id`, `value` |
 | `focus` | A click asks for the keys in an `editor` or `input` | `id` |
 | `edit` | Native editing in an editor | `id`, `from`, `to`, `text`, `cursor`, `len` |
 | `undo` | ⌃Z (⌘Z on macOS) under native editing | `id` |
@@ -604,7 +604,7 @@ gives each event's fields and when it fires.
 ### Messages from the window half
 
 A plugin's window half reaches its host half on any host with
-[                           ](/notes/tern/reference/api-window/#sessions-and-hosts-cx): the
+[`cx.hosts:send(host, data)`](/notes/tern/reference/api-window/#sessions-and-hosts-cx): the
 host's `message` hooks hear `ev.data` (what the window sent, through
 JSON) and `ev.window` (the sending window's key, absent for this machine's
 own window when no daemon serves its panes), and `cx` sends their effects
@@ -811,7 +811,7 @@ Offers widget `id` to the widget bar of every window attached to this host:
 windows on this machine and windows on other machines that show its panes
 (remote hosts), the phone's included. The spec, the view `render` returns,
 the `<plugin>/<id>` name, the styles and the errors are the window half's
-([                    ](/notes/tern/reference/api-window/#ternchromewidget)); what differs is
+([`tern.chrome.widget`](/notes/tern/reference/api-window/#ternchromewidget)); what differs is
 where `render` runs and when:
 
 - It runs here, on the plugin's worker, so it reads what the host half

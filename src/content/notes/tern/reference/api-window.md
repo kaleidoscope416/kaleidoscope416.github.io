@@ -614,7 +614,7 @@ headings, tabs, meters, bar charts and sliders.
 
 ##### Card charts
 
-A row's `chart` draws the [        element](/notes/tern/elements/motion/#chart)'s `bars` or `spark` from the same series:
+A row's `chart` draws the [`chart` element](/notes/tern/elements/motion/#chart)'s `bars` or `spark` from the same series:
 
 | Chart field | Meaning |
 | --- | --- |
@@ -625,7 +625,7 @@ A row's `chart` draws the [        element](/notes/tern/elements/motion/#chart)'
 
 ##### Card sliders
 
-A row's `slider` is Tern's slider over a track of steps, as a view's [         element](/notes/tern/elements/input/#slider) takes it, the value's text beside the track:
+A row's `slider` is Tern's slider over a track of steps, as a view's [`slider` element](/notes/tern/elements/input/#slider) takes it, the value's text beside the track:
 
 | Slider field | Meaning |
 | --- | --- |
@@ -1173,7 +1173,7 @@ for its items, independent of Settings › Agents › Notifications.
 
 A click brings Tern forward, this window in front, on `pane` when it is still
 open (switching tab and session), then runs the plugin's
-[                     ](/notes/tern/reference/events/#notification_action) handlers with
+[`notification_action`](/notes/tern/reference/events/#notification_action) handlers with
 `{id, pane?}`. Posting nothing while Tern is active keeps one event from
 notifying twice: the plugin's view in the window already shows it.
 
@@ -1387,7 +1387,7 @@ images (no blob transport). State survives daemon restarts; reloading a
 plugin does not reset its canvases.
 
 Clicks and drag releases that send `action` events reach the owner in that
-window. Register [               ](/notes/tern/reference/events/#canvas_action) with
+window. Register [`canvas_action`](/notes/tern/reference/events/#canvas_action) with
 `tern.on("canvas_action", function(ev, cx) ... end)`. The first truthy return
 consumes the action; no handler or all falsy returns toast
 `Nothing handles “<act>” here`. Toggle and selection are local.
@@ -1395,7 +1395,7 @@ consumes the action; no handler or all falsy returns toast
 the same action without a pointer, after the calling handler returns, for
 example from a test command.
 
-A [       ](/notes/tern/elements/layout/#split) in a canvas follows the user's
+A [`split`](/notes/tern/elements/layout/#split) in a canvas follows the user's
 drag. When they let go of a handle that moved (or double-click one back to
 `sizes`), the canvas keeps the new shares as that split's `sizes`, in every
 window: `get` reads them, and the split keeps them when the canvas is
@@ -1790,12 +1790,12 @@ softer one. The badge sits in the margin right of the message when there is
 room, else after the range's last line. Notes belong to this window and the
 plugin that set them: they go when the pane closes or the plugin reloads or
 turns off, so a plugin that keeps them sets them again from its own store
-in `window_start` ([         ](/notes/tern/reference/api-shared/#ternkv)). Carly can't set
+in `window_start` ([`tern.kv`](/notes/tern/reference/api-shared/#ternkv)). Carly can't set
 notes.
 
 A plain click on a note's text (one that selected nothing) or on its badge,
 and the pointer coming onto it or leaving it, deliver
-[            ](/notes/tern/reference/events/#annotation) to the plugin's window half:
+[`annotation`](/notes/tern/reference/events/#annotation) to the plugin's window half:
 `{pane, id, act}`, `act` being `"click"`, `"enter"` or `"leave"`.
 
 ```lua
@@ -2105,7 +2105,7 @@ cx.sessions:switch(session.id)
 
 `:send(host, data, {timeout_ms?})` sends `data` (anything JSON holds) to
 this plugin's host half on `host` (nil: the current host), whose
-[          hooks](/notes/tern/reference/api-host/#messages-from-the-window-half) answer it,
+[`message` hooks](/notes/tern/reference/api-host/#messages-from-the-window-half) answer it,
 and returns an `Awaitable` of that answer. So a window plugin runs commands
 on, or asks anything of, every host it is attached to through its own host
 half there, which runs where that host's panes and processes do; no block
@@ -2338,7 +2338,7 @@ positive numbers raises ``size must be {w, h}: …``. When the float lands but
 its size can't be worked out yet (the window has not laid out, or no terminal
 has measured its cell), `float` returns `true` and why the size was not
 applied. Calling `float(pane, nil, nil, {size = …})` on a float resizes it in
-place. The [             ](/notes/tern/reference/events/#float_moved) event says where the user
+place. The [`float_moved`](/notes/tern/reference/events/#float_moved) event says where the user
 drops a float they drag.
 
 `park` takes a block out of its tab into its session's deck of parked panes,

@@ -169,7 +169,7 @@ nothing, and the editor offers to remove it). The spec:
 | --- | --- | --- |
 | `name` | yes | The widget's name in the editor's gallery. |
 | `description` | no | A line under the name in the gallery. |
-| `icon` | no | A Tern icon name, or one of the package's own ([         ](/notes/tern/reference/manifest/#icons)), which wins, drawn before the widget; an unknown name raises. |
+| `icon` | no | A Tern icon name, or one of the package's own ([`[icons]`](/notes/tern/reference/manifest/#icons)), which wins, drawn before the widget; an unknown name raises. |
 | `styles` | no | The styles the user may pick, its default first: `text`, `bar`, `ring`, `graph`. Default `{ "text" }`; an unknown word raises. |
 | `render` | yes | `(pane: StatusPaneInfo?) -> WidgetView?`: what the widget shows for the focused pane (`nil` when none is), a [formatter](#formatters). |
 

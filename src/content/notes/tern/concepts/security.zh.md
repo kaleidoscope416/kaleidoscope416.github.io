@@ -100,7 +100,7 @@ Tern 不签名也不校验插件包。数据集（dataset）声明只经由该 A
 
 - 用 `tern plugin link DIR` 开发插件：Tern 从你的检出加载它，并在每次保存时重载；`tern plugin unlink ID` 可再次移除。参见[分发](/notes/tern/guides/distribution/)。
 - 把面板输出、命令行、文件名和透镜输入当作不可信文本。绝不要未经引号转义就用它们拼 `cx:run` 或 `tern.pane.write` 字符串，因为那段文本会在用户的 shell 里运行；优先使用带参数向量的 `tern.process.run`。
-- 把密钥放在 `tern.kv` 和数据目录之外，它们是普通文件：用 `tern.secrets` 存储（window 半），它把每个插件的密钥保存在系统钥匙串中属于自己的账户下。参见 [              ](/notes/tern/reference/api-window/#ternsecrets)。
+- 把密钥放在 `tern.kv` 和数据目录之外，它们是普通文件：用 `tern.secrets` 存储（window 半），它把每个插件的密钥保存在系统钥匙串中属于自己的账户下。参见 [`tern.secrets`](/notes/tern/reference/api-window/#ternsecrets)。
 - 在 README 里说明插件运行哪些程序、联系哪些服务器、写哪些文件，方便用户快速审查。
 
 ## 相关页面

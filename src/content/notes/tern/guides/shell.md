@@ -143,7 +143,7 @@ it).
 ### Asking the terminal
 
 To know for certain, ask the terminal itself with the surface protocol's
-[       ](/notes/tern/protocol/handshake/): Tern answers it with `"term":"tern"`
+[`hello`](/notes/tern/protocol/handshake/): Tern answers it with `"term":"tern"`
 before the reply to the `ESC [ c` every terminal answers, so a terminal
 that isn't Tern costs nothing more than that reply. For a POSIX shell:
 

@@ -106,7 +106,7 @@ tern.secrets.set("api.token", token):next(function(_, err, cx)
 end)
 ```
 
-Host halves don't have it. See [              ](/notes/tern/reference/api-window/#ternsecrets).
+Host halves don't have it. See [`tern.secrets`](/notes/tern/reference/api-window/#ternsecrets).
 
 ## Processes: `tern.process.run`
 
@@ -163,7 +163,7 @@ context's budget, as hook `process` (an awaitable's `:next` callback as hook
 A process outlives a reload. The callback of a VM that a reload dropped
 never runs; the process runs on (its `timeout_ms` too), and when it ends
 the plugin's new VM hears it as the
-[               event](/notes/tern/reference/events/#unload-and-process_exit)
+[`process_exit` event](/notes/tern/reference/events/#unload-and-process_exit)
 with its pid, status and the last 64 KiB of each stream. On Unix the same
 holds across a daemon upgrade in place: the new daemon takes the host
 half's processes over. A plugin that supervises a program should stop it
@@ -272,7 +272,7 @@ When the VM goes (a reload, the plugin turned off, a daemon upgrade in
 place), the child's stdin closes after what was queued, its callbacks go
 with the VM, and it runs on: its output is read and dropped, and its end
 reaches the plugin's new VM as a
-[               event](/notes/tern/reference/events/#unload-and-process_exit).
+[`process_exit` event](/notes/tern/reference/events/#unload-and-process_exit).
 A child that ends at the end of its input stops by itself then; any other
 keeps running beside the copy your reloaded plugin starts. Stop the
 children you supervise in a `tern.on("unload")` handler with

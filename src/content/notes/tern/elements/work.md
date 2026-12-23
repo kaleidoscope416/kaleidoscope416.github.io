@@ -1188,7 +1188,7 @@ it drops the header and the avatar (the column stays, so the run lines up), sits
 under the previous one and, in `bubble`, tightens the bubble's corner on its side. In
 `flat` a continued row shows its `time` in the avatar gutter on hover.
 
-**Avatar.** `avatar` names one of the node's children (an [        ](/notes/tern/elements/data/#avatar)
+**Avatar.** `avatar` names one of the node's children (an [`avatar`](/notes/tern/elements/data/#avatar)
 node, or an `icon` or `image`); it is drawn in the avatar slot, sized by the variant
 (20px in `auto`, 28px in `bubble`, 32px in `flat`), and is not part of the body. In
 `auto` the slot sits beside the name; in `bubble` and `flat` it heads the left
@@ -1812,7 +1812,7 @@ slides instead of redrawing.
 `.pf-preview` after section `<id>` (a preview of what the section sets; it is not
 drawn while that section isn't shown). `slot = "editor"` puts it in `.pf-editor`, a
 glass card over the page (for an editor with no native control). `slot = "search"`
-puts an [       ](/notes/tern/elements/input/#input) in the nav's search field (`.pf-field`) in place of
+puts an [`input`](/notes/tern/elements/input/#input) in the nav's search field (`.pf-field`) in place of
 the drawn query: an input like any other, so a click places its caret, Tern selects
 in it natively and sends its edits as `edit` events (with the `edit` feature), and
 keys still reach your `key` handler. Keep `query` in step with its text. Any other

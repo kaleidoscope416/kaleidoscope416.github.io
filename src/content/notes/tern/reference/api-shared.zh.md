@@ -60,7 +60,7 @@ type RuntimeInfo = {
 
 ## 本地化
 
-`tern.i18n` 在两种上下文以及 Carly 中都可用。每个 VM 都有自己的消息包。若包的 [          目录](/notes/tern/reference/manifest/#localization)存在，它会自动从中加载 `<locale>.toml` 和 `<locale>.json` 目录。
+`tern.i18n` 在两种上下文以及 Carly 中都可用。每个 VM 都有自己的消息包。若包的 [`locales` 目录](/notes/tern/reference/manifest/#localization)存在，它会自动从中加载 `<locale>.toml` 和 `<locale>.json` 目录。
 
 ```lua
 local i18n = tern.i18n
@@ -91,7 +91,7 @@ local text = i18n.t("inbox.unread", { count = 3 })
 `default_locale` 及其父级，最后才回退到英语。
 `load_dir` 拒绝绝对路径、`..`，以及逃出包的符号链接。它至多读取 64 个区域文件，每个至多 512 KiB。
 
-在运行中的宿主插件里响应区域变化，见[宿主          事件](/notes/tern/reference/events/#locale)。
+在运行中的宿主插件里响应区域变化，见[宿主 `locale` 事件](/notes/tern/reference/events/#locale)。
 
 ## 日志
 
@@ -313,7 +313,7 @@ tern.kv.set: (key: string, value: any) -> ()
 ```
 
 `<data>/kv.json` 中 JSON 值的持久映射。它是一个普通文件：
-窗口半边把凭据保存在 [              ](/notes/tern/reference/api-window/#ternsecrets)。
+窗口半边把凭据保存在 [`tern.secrets`](/notes/tern/reference/api-window/#ternsecrets)。
 
 | 函数 | 行为 |
 | --- | --- |
@@ -432,7 +432,7 @@ type ProcessResult = {
 
 每个进程还会得到 `TERN_PLUGIN_DATA` 设为 `tern.plugin.data`。窗口
 上下文中它还会得到 `TERN_WINDOW_KEY` 设为该窗口的键
-（[                 ](/notes/tern/reference/api-window/#window-cx)），因此它运行的
+（[`cx:window_key()`](/notes/tern/reference/api-window/#window-cx)），因此它运行的
 `tern …` 命令作用于该窗口的会话；`opts.env` 可覆盖任一者。
 
 在 macOS 和 Linux 上，进程以用户的登录 shell
@@ -451,7 +451,7 @@ type ProcessResult = {
 非零退出不是错误：检查 `status`。VM 被丢弃时（重载、原地守护进程升级）待定回调
 被丢弃；进程本身继续运行到结束，`timeout_ms` 也包括在内，插件的新
 VM 以
-[               事件](/notes/tern/reference/events/#unload-and-process_exit)听到该结束
+[`process_exit` 事件](/notes/tern/reference/events/#unload-and-process_exit)听到该结束
 （pid、status、每个流的最后 64 KiB）。失败的宿主回调会向每个窗口弹出提示。
 
 ```lua
@@ -541,7 +541,7 @@ end
 
 生成它的 VM 消失时（重载、原地守护进程升级），子进程的 stdin 在排队的写完后关闭，其回调被丢弃；
 子进程继续运行，其输出被读取并丢弃，插件的新 VM
-以 [               事件](/notes/tern/reference/events/#unload-and-process_exit)听到它的结束
+以 [`process_exit` 事件](/notes/tern/reference/events/#unload-and-process_exit)听到它的结束
 （pid、status、每个流的最后 64 KiB）。原地守护进程升级
 像 `run` 的子进程一样交接它。
 

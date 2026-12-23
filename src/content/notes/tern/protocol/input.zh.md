@@ -100,7 +100,7 @@ Tern 扣住内容期间，原生编辑退到一旁。带 `mode` 或 `readonly` �
 | 任何其他名字 | 程序 | `{"ev":"action","id","act","value?","item?","mods?","checked?","values?"}` |
 
 - `click` 和 `dblclick` 给节点 `.sf-act` 和指向手光标。打开链接的点击（⌘ 点击，或在 Settings › General › Links 设为普通点击打开时的普通点击）会打开它而不运行 `click`。
-- `menu` 列出上下文菜单项，标签从操作名得来（`open-file` 读作 Open file），除非列表点名了 `copy`，否则追加上 Tern 的 Copy（`{"id": "copy", "hidden": true}` 把它去掉）。条目也可以是 `"-"`（分隔符）、`{"header"}`（小节标题）或一个带有 [      ](/notes/tern/elements/lists/#menu) 行字段的条目对象：`id`（操作）、`label`、`icon`、`keys`、`detail`、`checked`、`radio`、`disabled`、`danger`、`hidden`（不显示）和 `items`（一个子菜单）。选它时像点击那样运行该操作，不带 `mods`；勾选或单选行的操作还携带 `checked`，它的新状态。
+- `menu` 列出上下文菜单项，标签从操作名得来（`open-file` 读作 Open file），除非列表点名了 `copy`，否则追加上 Tern 的 Copy（`{"id": "copy", "hidden": true}` 把它去掉）。条目也可以是 `"-"`（分隔符）、`{"header"}`（小节标题）或一个带有 [`menu`](/notes/tern/elements/lists/#menu) 行字段的条目对象：`id`（操作）、`label`、`icon`、`keys`、`detail`、`checked`、`radio`、`disabled`、`danger`、`hidden`（不显示）和 `items`（一个子菜单）。选它时像点击那样运行该操作，不带 `mods`；勾选或单选行的操作还携带 `checked`，它的新状态。
 - `toggle` 的 `key` 仍是裸的节点 `key` prop（如果有的话）；事件不用父级限定它。Tern 以该键在该节点的兄弟之间记住这个局部折叠，而不是整个 surface。一次 `del` 接一次 `add`，带新的节点 id 和同一父节点下相同的 key，会保留折叠；另一个父节点下的相同 key 有独立状态。没有 key 时，局部状态使用节点 id。
 - `outside` 在一次按压（任何按钮或手指）从节点之外开始时运行，可发生在 surface 的 `main` 或 `dock` 内任何地方，但 dock 的 composer 除外：那里的按压写入该节点，所以算作内部，overlay 和菜单上的按压也一样。在 `modal` overlay 内、其背景上或其卡片内的按压，只为该 overlay 自己的、落在其外的节点运行它（overlay 本身在其卡片内，所以背景按压运行该 overlay 的 `outside`）：模态挡住 `main` 和 dock。它在每次这样的按压上运行，所以要让重复无害（只取消仍然聚焦者的焦点）。滚动不运行它。
 - 对一个 `list` 的 `item` 上的 `select` 和 `activate`，`id` 是列表，`item` 是该项；对 `table` 行，`id` 是表格，`item` 是行的 `id`；对下面其他挑选东西的 kind（导航项、面包屑、预设、帧、建议、问题），`id` 是节点，`item` 是被挑中的东西；对任何其他节点，两者都是节点 id。

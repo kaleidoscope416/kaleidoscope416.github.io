@@ -165,7 +165,7 @@ return ui.stats({
 
 ## `table`
 
-命名列之下的行网格，带小号无衬线表头和行间发丝线。行以 `id` 为键，因此单元格变化的行就地修补，其余行保持挂载。设了 `selectable` 后行可点选，如同原生应用的表格；表头可排序，设了 `multi` 后用户可一次选中多行统一操作；单元格可放置带状态点或图标的文本、徽章、小按钮、迷你图或量表。单元格以区域字体绘制：在 [              ](/notes/tern/protocol/surfaces/#open-and-close) 区域中是无衬线（标记 `mono` 的列加等宽数字）。
+命名列之下的行网格，带小号无衬线表头和行间发丝线。行以 `id` 为键，因此单元格变化的行就地修补，其余行保持挂载。设了 `selectable` 后行可点选，如同原生应用的表格；表头可排序，设了 `multi` 后用户可一次选中多行统一操作；单元格可放置带状态点或图标的文本、徽章、小按钮、迷你图或量表。单元格以区域字体绘制：在 [`font: "sans"`](/notes/tern/protocol/surfaces/#open-and-close) 区域中是无衬线（标记 `mono` 的列加等宽数字）。
 
 **列宽。** Tern 测量每列的自然宽度：其最宽单元格（以单元格字体的单元格计；中文、日文、韩文等宽字符计两格；量表或迷你图单元格计 8 格，按钮单元格为其标签加内边距）加上 14px 单元格内边距，或其表头按绘制宽度计，取较宽者。当各列放不下表格宽度时，列会隐藏，`priority` 最低者先隐藏（缺省 priority 为 `0`；并列时先隐藏最右列），直到剩余列放得下或只剩一列。此项测试中，`grow` 列至多按 24 个字符宽计：过长的 `grow` 列会截断其单元格，而不是把其他列挤出去。剩余宽度按份额比例分给 `grow` 列；没有任何 `grow` 列时表格保持自然宽度。当可见列仍溢出时，`grow` 列先让出宽度（每列降到 24 个字符），随后所有列按比例收缩。表格尺寸变化时重新计算。
 
@@ -178,13 +178,13 @@ return ui.stats({
 | `{ text = …, dot = tone }` | 文本，前面是一个 6px 的色调颜色状态点 |
 | `{ text = …, icon = name, tone = tone }` | 文本，前面是一个 12px 图标，用色调颜色（无色调时 `--t3`） |
 | `{ badge = { text, tone? } }` | 一个 [`badge`](#badge)，高 18px |
-| `{ button = { text, act, … } }` | `sm` 尺寸的 [        ](/notes/tern/elements/input/#button) |
-| `{ spark = { values, … } }` | 文本高度的迷你图，按 [       ](/notes/tern/elements/motion/#chart) 元素绘制 `spark` 的方式绘制 |
-| `{ meter = { … } }` | 横跨单元格的细条，读法与 [       ](/notes/tern/elements/motion/#meter) 元素对相同属性的解释一致 |
+| `{ button = { text, act, … } }` | `sm` 尺寸的 [`button`](/notes/tern/elements/input/#button) |
+| `{ spark = { values, … } }` | 文本高度的迷你图，按 [`chart`](/notes/tern/elements/motion/#chart) 元素绘制 `spark` 的方式绘制 |
+| `{ meter = { … } }` | 横跨单元格的细条，读法与 [`meter`](/notes/tern/elements/motion/#meter) 元素对相同属性的解释一致 |
 
 迷你图和量表自然宽度为 8 格，在 `grow` 列中随列宽伸展。悬停带 `title` 的单元格会显示它。一切都在行的固定高度内，行永不增高。
 
-**可选取行。** 设 `selectable = true` 后行接受指针：悬停时染成 `--l1` 并显示手形指针；单击发送 `select`，双击发送 `activate`，二者均以表格 id 作为 `id`、行 `id` 作为 `item`。选择状态由你维护：把行的 id 作为 `selected` 发回去，行会绘制在中性选择底板上，无强调色染层也无前置竖条（如同选中的 [      ](/notes/tern/elements/lists/#item) 行）。`selected` 变化时，若表格在屏内，该行会滚动进入视野（最近的滚动容器移动）；表格已滚出视野则保持不动，因此从别处设置的选择不会把页面拉回它那里。`selected` 在没有 `selectable` 时也能绘制，适合只通过键盘移动的选择。带 `disabled` 的行淡化为 `--t4` 且不发送任何东西：无 `select`、无 `activate`、无菜单。
+**可选取行。** 设 `selectable = true` 后行接受指针：悬停时染成 `--l1` 并显示手形指针；单击发送 `select`，双击发送 `activate`，二者均以表格 id 作为 `id`、行 `id` 作为 `item`。选择状态由你维护：把行的 id 作为 `selected` 发回去，行会绘制在中性选择底板上，无强调色染层也无前置竖条（如同选中的 [`list`](/notes/tern/elements/lists/#item) 行）。`selected` 变化时，若表格在屏内，该行会滚动进入视野（最近的滚动容器移动）；表格已滚出视野则保持不动，因此从别处设置的选择不会把页面拉回它那里。`selected` 在没有 `selectable` 时也能绘制，适合只通过键盘移动的选择。带 `disabled` 的行淡化为 `--t4` 且不发送任何东西：无 `select`、无 `activate`、无菜单。
 
 **排序。** Tern 绘制，顺序由程序决定：Tern 从不自行重排行。给某列设 `sortable = true`，给表格设 `sort = { col, dir }`。排序列的表头用强调色绘制箭头，`"desc"` 朝下、`"asc"` 朝上；其他可排序表头悬停时显示淡淡的箭头。点击可排序表头即按它排序：若已按它排则反向，否则升序。箭头立即转向，表格发送 `action` `sort`，`value = { col, dir }`。你把行排序后重新发送，并把 `sort` 设为你排序的依据。你发送的 `sort` 仅在与上次发送的不同时才盖过用户的点击，因此一个只改其他内容的帧不会移动用户放置的箭头。
 
@@ -199,7 +199,7 @@ return ui.stats({
 
 **行操作。** 按钮单元格的点击发送 `action`，带其 `act` 和行作为 `item`，且不会选中该行。行的 `menu` 列出右键操作，各以同样方式发送，其后是 Copy row（复制行：该行的各单元格，制表符分隔）。这些来自表格节点，因此一个处理器即可服务所有行。
 
-**时长。** 没有经过时间的单元格：把时长写成文本（`4m 12s`），随它增长重新发送视图；差分视图只修补变化的单元格。[         ](/notes/tern/elements/motion/#elapsed) 元素用于表格之外。
+**时长。** 没有经过时间的单元格：把时长写成文本（`4m 12s`），随它增长重新发送视图；差分视图只修补变化的单元格。[`elapsed`](/notes/tern/elements/motion/#elapsed) 元素用于表格之外。
 
 **长表格。** 长表格只挂载靠近可视区域的行（行有固定步长：一行加 6px，行高取区域的：sans 区域为 18px）；未挂载的行仍保留其在滚动高度中的位置。复制整个视图仍会捕获每一行。
 
@@ -256,9 +256,9 @@ return ui.stats({
 
 `BadgeCell` 是 `{ badge = { text, tone?, title? } }`：一个带该文本、色调和工具提示的 [`badge`](#badge)，高 18px。
 
-`ButtonCell` 是 `{ button = { text, act, icon?, keys?, variant?, disabled? } }`：`size = "sm"` 的 [        ](/notes/tern/elements/input/#button)。`act` 是其点击发送的操作（未设时为 `"click"`）；`icon`、`keys`、`variant` 和 `disabled` 的读法同 `button` 元素。
+`ButtonCell` 是 `{ button = { text, act, icon?, keys?, variant?, disabled? } }`：`size = "sm"` 的 [`button`](/notes/tern/elements/input/#button)。`act` 是其点击发送的操作（未设时为 `"click"`）；`icon`、`keys`、`variant` 和 `disabled` 的读法同 `button` 元素。
 
-`BarAction` 是 `{ act, text?, icon?, keys?, variant?, disabled?, title? }`：选择栏中 `size = "sm"` 的 [        ](/notes/tern/elements/input/#button)。`act` 是其点击发送的操作（未设时为 `"click"`）；其余读法同 `button` 元素。禁用或忙状态的按钮不发送任何东西。
+`BarAction` 是 `{ act, text?, icon?, keys?, variant?, disabled?, title? }`：选择栏中 `size = "sm"` 的 [`button`](/notes/tern/elements/input/#button)。`act` 是其点击发送的操作（未设时为 `"click"`）；其余读法同 `button` 元素。禁用或忙状态的按钮不发送任何东西。
 
 形状不同的单元格表格绘制其 `text`（或其内部那个表格的 `text`）；数字和布尔值按字面绘制。
 
@@ -316,7 +316,7 @@ return ui.stats({
 { ev = "action", id = "main.services", act = "restart", value = { "billing", "web" } }
 ```
 
-`id` 是表格节点，`item` 是行的 `id`。禁用的行既不发 `select` 也不发 `activate`；禁用的按钮单元格不发送任何东西。在同时 `multi` 且 `selectable` 的表格上，行点击在 `change` 之后发送 `select`。在以 [              ](/notes/tern/protocol/surfaces/#open-and-close) 关闭或打开的表面上，表头、行、表头框和选择栏绘制但既不切换也不发送。其余情况下 `actions` 与任意节点上一样有效。
+`id` 是表格节点，`item` 是行的 `id`。禁用的行既不发 `select` 也不发 `activate`；禁用的按钮单元格不发送任何东西。在同时 `multi` 且 `selectable` 的表格上，行点击在 `change` 之后发送 `select`。在以 [`listen:false`](/notes/tern/protocol/surfaces/#open-and-close) 关闭或打开的表面上，表头、行、表头框和选择栏绘制但既不切换也不发送。其余情况下 `actions` 与任意节点上一样有效。
 
 **键盘：** 行从不获得焦点；按键发给你的程序，由程序通过属性驱动表格：Space 用 `picked`（切换光标行）、⌘A（全选）和 Esc（清空），↑/↓ 的光标行用 `selected`，排序按键用 `sort`。在 `hint` 中写明这些按键，让用户能找到。
 
@@ -942,7 +942,7 @@ SDK 为除 `app-*` 之外的每个图标命名，`app-*` 跟随 Tern 认识的�
 
 ## `avatar`
 
-人物、机器人、组织、仓库或模型提供商的小标识。默认的 `circle` 在从 `seed` 选出的双色渐变上绘制 `text` 的首字母（相同种子总是得到相同颜色，且这正是 [        ](/notes/tern/elements/lists/#picker) 绘制的标识，因此一个人在 Tern 中处处看起来一致）。`square` 是以种子色调染色的方圆瓦片，其首字母用该色调的墨色：它适合事物而非人（机器人、组织、仓库、CI）。两者都可用 `icon` 代替首字母（任何 Tern 图标，或 `provider:<id>` 标志，在安静的凹槽上以自己的颜色显示），并在给出 `blob` 时把图片盖在脸上。`status` 色调会在右下角加一个小点，用表面颜色描边，使其在脸上可读。没有 `text`、`icon` 或 `blob` 时绘制一个安静的人形。
+人物、机器人、组织、仓库或模型提供商的小标识。默认的 `circle` 在从 `seed` 选出的双色渐变上绘制 `text` 的首字母（相同种子总是得到相同颜色，且这正是 [`picker`](/notes/tern/elements/lists/#picker) 绘制的标识，因此一个人在 Tern 中处处看起来一致）。`square` 是以种子色调染色的方圆瓦片，其首字母用该色调的墨色：它适合事物而非人（机器人、组织、仓库、CI）。两者都可用 `icon` 代替首字母（任何 Tern 图标，或 `provider:<id>` 标志，在安静的凹槽上以自己的颜色显示），并在给出 `blob` 时把图片盖在脸上。`status` 色调会在右下角加一个小点，用表面颜色描边，使其在脸上可读。没有 `text`、`icon` 或 `blob` 时绘制一个安静的人形。
 
 把它放在它所代表的名字之前，位于行、列表行或消息头部；把它调整为与旁边文本相称（正文旁 `sm`，行中 `md`，头部 `lg`）。不要把名字放进标识里：`text` 只用于首字母和工具提示。同时表示多个人时，用 [`avatars`](#avatars)。
 
@@ -1199,11 +1199,11 @@ tern.block.define("graph", {
 
 ## `carousel`
 
-在左右滑动的轨道上一次显示一张的幻灯片。用于一组同类的东西，用户翻看而不是并排阅读：一次运行产生的截图、一组渲染或图表、可供挑选的备选设计。它的子元素就是幻灯片：通常是 [`image`](#image) 节点，但任何节点都行（一个 `card`、一条 `md` 笔记、一行 `stats`）。超过十几张幻灯片，或用户需要比较它们时，改用 [`table`](#table)、[      ](/notes/tern/elements/lists/#list) 或卡片网格。
+在左右滑动的轨道上一次显示一张的幻灯片。用于一组同类的东西，用户翻看而不是并排阅读：一次运行产生的截图、一组渲染或图表、可供挑选的备选设计。它的子元素就是幻灯片：通常是 [`image`](#image) 节点，但任何节点都行（一个 `card`、一条 `md` 笔记、一行 `stats`）。超过十几张幻灯片，或用户需要比较它们时，改用 [`table`](#table)、[`list`](/notes/tern/elements/lists/#list) 或卡片网格。
 
 三种外观。`peek`（默认）显示当前幻灯片，下一张在右缘窥入，幻灯片上有一个玻璃质感的 `2 / 5` 计数器，其下是说明行：幻灯片的 `title`（否则其 `alt`）和两个小的上一张/下一张按钮。它在聊天或日志中表现良好，窥视部分无需任何装饰就能表示“还有更多”。`arrows` 在幻灯片边缘上放置圆形玻璃箭头按钮，其下有页码圆点，是熟悉的画廊样式。`strip` 在幻灯片下放置一条缩略图胶片：`image` 幻灯片用自己的图片缩放显示；其他任何幻灯片用一个带图标的通用瓦片。当前缩略图以强调色描边。
 
-导航是本地且立即的，如 [    ](/notes/tern/elements/el/#el) 控件：箭头、说明行按钮、圆点、缩略图、点击窥视中的幻灯片或横向双指触控板滑动都会立即移动轨道（0.32 秒滑行；在 Tern 的减少动态效果或系统设置下改为直接切换），程序收到 `change` 和新下标。用户选择的位置保持不变，直到程序的 `index` 改变——它优先；把 `change` 镜像进 `index` 的程序始终是所有者。没有 `loop` 时两端停止：端点处的箭头淡出，说明行按钮变暗。设 `loop` 后最后一张滑向第一张，第一张滑回最后一张。
+导航是本地且立即的，如 [`el`](/notes/tern/elements/el/#el) 控件：箭头、说明行按钮、圆点、缩略图、点击窥视中的幻灯片或横向双指触控板滑动都会立即移动轨道（0.32 秒滑行；在 Tern 的减少动态效果或系统设置下改为直接切换），程序收到 `change` 和新下标。用户选择的位置保持不变，直到程序的 `index` 改变——它优先；把 `change` 镜像进 `index` 的程序始终是所有者。没有 `loop` 时两端停止：端点处的箭头淡出，说明行按钮变暗。设 `loop` 后最后一张滑向第一张，第一张滑回最后一张。
 
 **构建：** `tern.ui.node("carousel", { variant = "arrows", index = 0 }, { …slides })`。
 
@@ -1234,7 +1234,7 @@ tern.block.define("graph", {
 { ev = "change", id = "main.shots", value = 2 } -- the index now shown
 ```
 
-已显示幻灯片的移动、程序通过 `index` 做的移动，以及没有 `loop` 时越过一个端点，都不发送。以 [              ](/notes/tern/protocol/surfaces/#open-and-close) 关闭或打开的表面上的轮播会绘制但不移动、不发送。
+已显示幻灯片的移动、程序通过 `index` 做的移动，以及没有 `loop` 时越过一个端点，都不发送。以 [`listen:false`](/notes/tern/protocol/surfaces/#open-and-close) 关闭或打开的表面上的轮播会绘制但不移动、不发送。
 
 **键盘：** 轮播从不接受焦点。要从键盘步进，在你的程序中处理按键（←/→、Home/End）并设置 `index`；用[按键图例](/notes/tern/guides/design/#a-key-legend)展示这些按键。
 
@@ -1538,7 +1538,7 @@ ui.col({
 { ev = "action", id = "main.report", act = "remove" }
 ```
 
-以 [              ](/notes/tern/protocol/surfaces/#open-and-close) 关闭或打开的表面上的附件绘制但不发送，且移除时不淡出。
+以 [`listen:false`](/notes/tern/protocol/surfaces/#open-and-close) 关闭或打开的表面上的附件绘制但不发送，且移除时不淡出。
 
 **键盘：** 附件从不接受焦点。在你的程序中驱动键盘选择（比如输入框中的 Backspace 移除最后一个 pill：移除该节点）。
 
