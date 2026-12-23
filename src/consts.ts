@@ -8,8 +8,8 @@ export const SITE_URL =
 export const SITE_AVATAR = `${SITE_URL.replace(/\/$/, '')}/favicon.png`;
 
 export const PORTRAIT: { light: string; dark?: string } | undefined = {
-  light: '/portrait-light.webp',
-  dark: '/portrait-dark.webp',
+  light: '/portrait-light.webp?v=2',
+  dark: '/portrait-dark.webp?v=2',
 };
 
 export const LINKS: { label: string; labelZh?: string; href: string }[] = [
