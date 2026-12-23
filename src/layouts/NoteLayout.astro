@@ -30,24 +30,75 @@ const {
   prev,
   next,
 } = Astro.props;
+const hasSidebar = Astro.slots.has('sidebar');
 ---
 
-<BaseLayout headProps={{ title, titleZh, titleEn, description, image }}>
-  <NoteHeader {title} {titleZh} {titleEn} {pubDate} {updatedDate} />
+<BaseLayout headProps={{ title, titleZh, titleEn, description, image }} wide={hasSidebar}>
+  <div class:list={['note-shell', { 'has-sidebar': hasSidebar }]}>
+    {hasSidebar && (
+      <aside class='note-sidebar' aria-label='Documentation navigation'>
+        <slot name='sidebar' />
+      </aside>
+    )}
+    <div class='note-content'>
+      <NoteHeader {title} {titleZh} {titleEn} {pubDate} {updatedDate} />
 
-  <TableOfContents {headings} {headingsZh} {headingsEn} />
+      <TableOfContents {headings} {headingsZh} {headingsEn} />
 
-  <article>
-    <slot />
-  </article>
+      <article>
+        <slot />
+      </article>
 
-  <NoteNav {prev} {next} />
+      <NoteNav {prev} {next} />
+    </div>
+  </div>
 </BaseLayout>
 
 <style>
   @media (prefers-reduced-motion: no-preference) {
     :global(html) {
       scroll-behavior: smooth;
+    }
+  }
+
+  .note-shell.has-sidebar {
+    display: grid;
+    grid-template-columns: 15em minmax(0, 42em);
+    gap: clamp(1.25em, 2.5vw, 2.5em);
+    align-items: start;
+  }
+
+  .note-sidebar {
+    position: sticky;
+    top: 2em;
+    max-height: calc(100vh - 4em);
+    overflow-y: auto;
+    padding-inline-end: 0.5em;
+    scrollbar-width: thin;
+    scrollbar-color: var(--theme-code-block) transparent;
+  }
+
+  @media (width <= 900px) {
+    .note-shell.has-sidebar {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5em;
+    }
+
+    .note-sidebar {
+      position: static;
+      max-height: 18em;
+      padding-block-end: 0.75em;
+      border-bottom: 1px solid var(--theme-code-block);
+    }
+  }
+
+  @media print {
+    .note-sidebar {
+      display: none;
+    }
+
+    .note-shell.has-sidebar {
+      display: block;
     }
   }
 

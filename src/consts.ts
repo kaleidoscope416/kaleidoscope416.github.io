@@ -5,7 +5,7 @@ export const SITE_DESCRIPTION_ZH =
   'kaleidoscope416 的个人笔记与技术文章。';
 export const SITE_URL =
   process.env.SITE_URL || 'https://kaleidoscope416.github.io';
-export const SITE_AVATAR = `${SITE_URL.replace(/\/$/, '')}/favicon.png`;
+export const SITE_AVATAR = `${SITE_URL.replace(/\/$/, '')}/favicon.png?v=2`;
 
 export const PORTRAIT: { light: string; dark?: string } | undefined = {
   light: '/portrait-light.webp?v=2',
